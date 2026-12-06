@@ -1,0 +1,70 @@
+import { type CardBoxes } from "@cardanvil/frame-kit";
+
+/**
+ * Where everything sits on the card.
+ *
+ * Absolute pixels on the 3264 x 4440 canvas — the full printed sheet *including
+ * bleed*, 2.72 x 3.7 in at 1200 DPI, so `y: 0` is in the bleed. The source PSD
+ * is that same sheet, so its coordinates carry over 1:1.
+ *
+ * Starting values came from the PSD's reference and text layers (see
+ * `frame-kit psd assets`, `boxes.draft.ts`). This template shares its text
+ * layers with Crimson Fang's and Double Feature's, so each box keeps the offset
+ * from the PSD's ink that Crimson Fang's tuned box has. Untuned beyond that.
+ * Font sizes are the PSD's effective type size in px x 0.75. `fontSize` is in
+ * points; the renderer converts.
+ *
+ * The bars, the text box and the P/T plates are all pale, so the card's text is
+ * black; only the collector line, in the black border, is white.
+ */
+export const boxes: CardBoxes = {
+  /** The PSD's `Art Frame`, which tucks a few pixels under the window's edge. */
+  art: { x: 365, y: 588, width: 2535, height: 1875 },
+
+  /** Right-aligned; its right edge is the PSD's `Mana Cost` layer's. */
+  mana: { x: 376, y: 358, width: 2532, height: 177, fontSize: 55 },
+  /** BelerenProxy Bold 156 px in the PSD. */
+  title: { x: 386, y: 374, width: 2300, height: 172, fontSize: 117 },
+  /** BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. */
+  type: { x: 381, y: 2534, width: 2200, height: 144, fontSize: 99 },
+
+  /** `Expansion Reference`: the symbol is fitted to its height, right-aligned. */
+  setSymbol: { x: 2598, y: 2524, width: 300, height: 172 },
+
+  /**
+   * `Textbox Reference`, from the PSD's rules ink at its left, inset as much
+   * at its right. PlantinMTPro 150 px in the PSD.
+   */
+  rules: { x: 453, y: 2781, width: 2359, height: 1146, fontSize: 112 },
+
+  /**
+   * The plate, which Card Anvil wraps the rules text around. Its centre is the
+   * PSD's `Power / Toughness` ink centre.
+   */
+  pt: { x: 2452, y: 3881, width: 468, height: 211, fontSize: 102 },
+
+  /** The PSD's `Legal` group: white, in the black border under the frame. */
+  collectorInfo: {
+    x: 323,
+    y: 4039,
+    width: 2000,
+    height: 150,
+    fontSize: 50,
+    color: "white",
+  },
+
+  /**
+   * A nicknamed card's real name, under the P/T plate (whose solid art ends at
+   * y 4133). Right-aligned to the plate's right edge so a long name runs left,
+   * into the border, rather than off the card.
+   */
+  nicknameTitle: {
+    x: 1998,
+    y: 4150,
+    width: 1000,
+    height: 70,
+    fontSize: 50,
+    color: "white",
+    textAlign: "right",
+  },
+};
