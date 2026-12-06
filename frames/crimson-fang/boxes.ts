@@ -37,8 +37,19 @@ export const boxes: CardBoxes = {
    * Covers the plate, wings and all, because Card Anvil wraps the rules text
    * around this box rather than around the plate image. Its centre is the
    * PSD's `Power / Toughness` ink centre, so the text still lands there.
+   *
+   * Black, said outright: every plate here is light, the vehicle's included
+   * (it is the artifact plate), and Card Anvil otherwise draws a vehicle's P/T
+   * white, for M15's dark vehicle plate.
    */
-  pt: { x: 2415, y: 3835, width: 599, height: 376, fontSize: 112 },
+  pt: {
+    x: 2415,
+    y: 3835,
+    width: 599,
+    height: 376,
+    fontSize: 112,
+    color: "black",
+  },
 
   /** The PSD's `Legal` group: white, in the black border under the frame. */
   collectorInfo: {
