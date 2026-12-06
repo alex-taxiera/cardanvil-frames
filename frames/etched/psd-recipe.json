@@ -1,0 +1,164 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "etched",
+  "tables": {
+    "colors": [
+      { "c": "w", "C": "W", "pin": "#fcfeff" },
+      { "c": "u", "C": "U", "pin": "#0075be" },
+      { "c": "b", "C": "B", "pin": "#272624" },
+      { "c": "r", "C": "R", "pin": "#ef3827" },
+      { "c": "g", "C": "G", "pin": "#007b43" },
+      { "c": "m", "C": "Gold", "pin": "#f6d262" },
+      { "c": "a", "C": "Artifact", "pin": "#c2d2dd" },
+      { "c": "c", "C": "Colorless", "pin": "#c2d2dd" },
+      { "c": "l", "C": "Land", "pin": "#887862" }
+    ],
+    "ptColors": [
+      { "c": "w", "C": "W" },
+      { "c": "u", "C": "U" },
+      { "c": "b", "C": "B" },
+      { "c": "r", "C": "R" },
+      { "c": "g", "C": "G" },
+      { "c": "m", "C": "Gold" },
+      { "c": "a", "C": "Artifact" },
+      { "c": "c", "C": "Colorless" },
+      { "c": "l", "C": "Land" },
+      { "c": "v", "C": "Vehicle" }
+    ]
+  },
+  "baseline": {
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "Legendary Shadows",
+      "Pinlines/Shape/Legendary"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Textbox/{C}", "Name & Title Boxes/{C}"],
+      "fill": [{ "layer": "Pinlines", "color": "{pin}" }]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": [
+        "Textbox/{C}",
+        "Name & Title Boxes/{C}",
+        "Pinlines/Shape/Legendary",
+        "Legendary Shadows"
+      ],
+      "enableMask": ["Pinlines/Shape/Normal"],
+      "fill": [{ "layer": "Pinlines", "color": "{pin}" }]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "ptColors",
+      "hide": [
+        "Pinlines",
+        "Textbox",
+        "Name & Title Boxes",
+        "Border",
+        "Outline"
+      ],
+      "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "mask/body",
+      "hide": ["Textbox", "Name & Title Boxes", "Border", "Outline"]
+    },
+    {
+      "name": "mask/textbox",
+      "hide": ["Pinlines", "Name & Title Boxes", "Border", "Outline"]
+    },
+    {
+      "name": "mask/bars",
+      "hide": ["Pinlines", "Textbox", "Border", "Outline"]
+    },
+    {
+      "name": "mask/border",
+      "hide": ["Pinlines", "Textbox", "Name & Title Boxes", "Outline"]
+    },
+    {
+      "name": "ref/w",
+      "show": [
+        "Textbox/W",
+        "Name & Title Boxes/W",
+        "PT Box/W",
+        "Text and Icons/Card Name",
+        "Text and Icons/Mana Cost",
+        "Text and Icons/Typeline",
+        "Text and Icons/Power / Toughness",
+        "Text and Icons/Rules Text - Creature",
+        "Text and Icons/Expansion Reference",
+        "Legal/Artist",
+        "Legal/Set"
+      ],
+      "fill": [{ "layer": "Pinlines", "color": "#fcfeff" }]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/etched",
+    "artWindow": [364, 596, 2536, 1854],
+    "sheets": [
+      { "from": "base/{c}", "to": "regular/base/{c}.png", "each": "colors" }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "ptColors",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "base/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "rules": { "union": ["mask/textbox"] },
+      "titleAndType": { "union": ["mask/bars"] },
+      "pinlines": {
+        "union": ["mask/body"],
+        "minus": ["rules", "titleAndType"]
+      },
+      "border": {
+        "union": ["mask/border"],
+        "minus": ["pinlines", "rules", "titleAndType"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "titleAndType": "regular/masks/titleAndType.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": { "layer": "Art Frame" },
+      "fullArt": { "layer": "Full Art Frame" },
+      "setSymbol": { "layer": "Text and Icons/Expansion Reference" },
+      "rules": { "layer": "Text and Icons/Textbox Reference" },
+      "rulesText": { "layer": "Text and Icons/Rules Text - Creature" },
+      "title": { "layer": "Text and Icons/Card Name" },
+      "mana": { "layer": "Text and Icons/Mana Cost" },
+      "type": { "layer": "Text and Icons/Typeline" },
+      "typeShifted": { "layer": "Text and Icons/Typeline Shift" },
+      "pt": { "layer": "Text and Icons/Power / Toughness" },
+      "ptReference": { "layer": "Text and Icons/PT Reference" },
+      "artist": { "layer": "Legal/Artist" },
+      "set": { "layer": "Legal/Set" }
+    }
+  }
+}
