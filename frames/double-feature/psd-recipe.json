@@ -1,0 +1,362 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "double-feature",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      },
+      {
+        "c": "v",
+        "C": "Vehicle"
+      }
+    ],
+    "ptColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colourless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      },
+      {
+        "c": "v",
+        "C": "Vehicle"
+      }
+    ],
+    "pairs": [
+      {
+        "P": "WU",
+        "a": "w",
+        "b": "u"
+      },
+      {
+        "P": "UB",
+        "a": "u",
+        "b": "b"
+      },
+      {
+        "P": "BR",
+        "a": "b",
+        "b": "r"
+      },
+      {
+        "P": "RG",
+        "a": "r",
+        "b": "g"
+      },
+      {
+        "P": "GW",
+        "a": "g",
+        "b": "w"
+      },
+      {
+        "P": "WB",
+        "a": "w",
+        "b": "b"
+      },
+      {
+        "P": "UR",
+        "a": "u",
+        "b": "r"
+      },
+      {
+        "P": "BG",
+        "a": "b",
+        "b": "g"
+      },
+      {
+        "P": "RW",
+        "a": "r",
+        "b": "w"
+      },
+      {
+        "P": "GU",
+        "a": "g",
+        "b": "u"
+      }
+    ],
+    "sheetColors": [
+      {
+        "c": "w"
+      },
+      {
+        "c": "u"
+      },
+      {
+        "c": "b"
+      },
+      {
+        "c": "r"
+      },
+      {
+        "c": "g"
+      },
+      {
+        "c": "a"
+      },
+      {
+        "c": "c"
+      },
+      {
+        "c": "l"
+      },
+      {
+        "c": "v"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["Background", "Legendary Crown", "PT Box", "Color Indicator"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Hollow Crown Shadow",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Background/{C}"]
+    },
+    {
+      "name": "pair/{P}",
+      "each": "pairs",
+      "show": ["Background/{P}"]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": ["Background/{C}", "Legendary Crown/{C}"]
+    },
+    {
+      "name": "crown-only/{c}",
+      "each": "colors",
+      "hide": ["Border", "Textbox"],
+      "show": ["Legendary Crown/{C}"]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "ptColors",
+      "hide": ["Border", "Textbox"],
+      "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "mask/background-{c}",
+      "each": "colors",
+      "hide": ["Border", "Textbox"],
+      "show": ["Background/{C}"]
+    },
+    {
+      "name": "mask/textbox",
+      "hide": ["Border"],
+      "show": ["Textbox"]
+    },
+    {
+      "name": "mask/border",
+      "hide": ["Textbox"],
+      "show": ["Border"]
+    },
+    {
+      "name": "ref/w",
+      "show": [
+        "Background/W",
+        "PT Box/W",
+        "Text and Icons/Card Name",
+        "Text and Icons/Mana Cost",
+        "Text and Icons/Typeline",
+        "Text and Icons/Power / Toughness",
+        "Text and Icons/Rules Text - Creature",
+        "Legal/Artist",
+        "Legal/Set"
+      ]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/double-feature",
+    "artWindow": [384, 622, 2501, 1867],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "sheetColors"
+      },
+      {
+        "from": "base/m",
+        "to": "regular/base/m.png",
+        "artWindow": false
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "ptColors",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "base/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "rules": {
+        "union": ["mask/textbox"]
+      },
+      "title": {
+        "union": ["mask/background-w"],
+        "minus": ["rules"],
+        "rect": [340, 378, 2570, 244]
+      },
+      "type": {
+        "union": ["mask/background-w"],
+        "minus": ["rules"],
+        "rect": [340, 2489, 2570, 263]
+      },
+      "titleAndType": {
+        "union": ["title", "type"]
+      },
+      "pinlines": {
+        "union": ["mask/background-w"],
+        "minus": ["rules", "titleAndType"]
+      },
+      "border": {
+        "union": ["mask/border"],
+        "minus": ["pinlines", "rules", "titleAndType"]
+      }
+    },
+    "compareMasks": {
+      "goldBackground": ["mask/background-m", "mask/background-w"],
+      "landBackground": ["mask/background-l", "mask/background-w"]
+    },
+    "rightHalf": {
+      "each": "pairs",
+      "pair": "pair/{P}",
+      "a": "base/{a}",
+      "b": "base/{b}",
+      "within": ["pinlines", "rules"],
+      "maxRms": 3
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "titleAndType": "regular/masks/titleAndType.png",
+      "title": "regular/masks/title.png",
+      "type": "regular/masks/type.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "typeShifted": {
+        "layer": "Text and Icons/Typeline Shift"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "ptReference": {
+        "layer": "Text and Icons/PT Reference"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}
