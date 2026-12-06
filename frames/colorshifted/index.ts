@@ -6,6 +6,7 @@ import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
 import * as land from "./regular/land";
 import * as masks from "./regular/masks";
+import * as nickname from "./regular/nickname";
 import * as pt from "./regular/pt";
 
 /**
@@ -33,17 +34,32 @@ import * as pt from "./regular/pt";
  * frame with them. Colourless and vehicle cards take the Artifact frame. A
  * hybrid gets gold bars, as the template draws its two-colour cards. There is
  * no gold crown, so a legendary gold card has none.
+ *
+ * The template has no nickname banner either, so a nicknamed card takes
+ * Etched's (`regular/nickname`, M15's banner with hard edges), its strip
+ * re-coloured to each sheet's pinline band, the flat colour between the title
+ * bar and the art window. Colourless cards, colourless lands included, take the
+ * Artifact sheet's, as their frame is the Artifact frame.
  */
 
 /** Where the crowns and P/T plates were cut from the sheet (see report.json). */
 const crownConfig = { x: 195, y: 183 };
 const ptImage = { x: 2402, y: 3881 };
 
+/**
+ * The pinline band under the title bar runs from y 540 to 561, and the art
+ * window's black outline starts at 562. The banner's strip (its rows 12-24)
+ * ends on the band's last row and its black edge starts on the outline's first,
+ * as on Etched. Centred on the card, as M15's is.
+ */
+const nicknameConfig = { x: 377, y: 537 };
+
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage },
-  frameAssets: { base, land, pt, crown: { base: crowns } },
+  frameAssets: { base, land, pt, crown: { base: crowns }, nickname },
   masks,
   crownConfig,
+  nicknameConfig,
   hybridTitleMask: "titleAndType",
 };
 

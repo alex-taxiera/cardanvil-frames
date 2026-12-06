@@ -64,6 +64,19 @@ export const boxes: CardBoxes = {
   },
 
   /**
+   * A nicknamed card's real name, in the borrowed M15 banner: Etched's box,
+   * at the same offset from the banner (31 px below its top).
+   */
+  nicknameTitle: {
+    x: 580,
+    y: 568,
+    width: 2106,
+    height: 140,
+    fontSize: 70,
+    color: "white",
+  },
+
+  /**
    * Proxyshop's colorshifted collector line: the long paintbrush, then the
    * artist in Matrix Bold, and nothing else. It sits on the frame's bottom
    * strip, not the border, so it ignores the border settings. It is black,
