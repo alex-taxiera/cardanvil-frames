@@ -1,0 +1,751 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "phyrexian",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "sheetColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
+    ],
+    "landColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "landSheetColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      }
+    ],
+    "maskColors": [
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "pairs": [
+      {
+        "P": "WU",
+        "a": "w",
+        "b": "u"
+      },
+      {
+        "P": "UB",
+        "a": "u",
+        "b": "b"
+      },
+      {
+        "P": "BR",
+        "a": "b",
+        "b": "r"
+      },
+      {
+        "P": "RG",
+        "a": "r",
+        "b": "g"
+      },
+      {
+        "P": "GW",
+        "a": "g",
+        "b": "w"
+      },
+      {
+        "P": "WB",
+        "a": "w",
+        "b": "b"
+      },
+      {
+        "P": "UR",
+        "a": "u",
+        "b": "r"
+      },
+      {
+        "P": "BG",
+        "a": "b",
+        "b": "g"
+      },
+      {
+        "P": "RW",
+        "a": "r",
+        "b": "w"
+      },
+      {
+        "P": "GU",
+        "a": "g",
+        "b": "u"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": [
+      "Pinlines & Textbox",
+      "Land Pinlines & Textbox",
+      "PT Box",
+      "Color Indicator"
+    ],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "Border/Legendary Border"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "land/{c}",
+      "each": "landColors",
+      "show": ["Land Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "pair/{P}",
+      "each": "pairs",
+      "show": ["Pinlines & Textbox/{P}"]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "colors",
+      "hide": ["Border"],
+      "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "mask/pinlines-{c}",
+      "each": "colors",
+      "hide": ["Border"],
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "mask/land-w",
+      "hide": ["Border"],
+      "show": ["Land Pinlines & Textbox/W"]
+    },
+    {
+      "name": "border/normal",
+      "hide": ["Border/Full Art Border"],
+      "show": ["Border/Normal Border"]
+    },
+    {
+      "name": "border/fullart",
+      "hide": ["Border/Normal Border"],
+      "show": ["Border/Full Art Border"]
+    },
+    {
+      "name": "ref/w",
+      "show": [
+        "Pinlines & Textbox/W",
+        "PT Box/W",
+        "Legal",
+        "Text and Icons/Card Name",
+        "Text and Icons/Mana Cost",
+        "Text and Icons/Typeline",
+        "Text and Icons/Power / Toughness",
+        "Text and Icons/Rules Text - Creature"
+      ]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/phyrexian",
+    "artWindow": [367, 592, 2530, 1868],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "sheetColors"
+      },
+      {
+        "from": "land/l",
+        "to": "regular/base/l.png"
+      },
+      {
+        "from": "land/{c}",
+        "to": "regular/land/{c}.png",
+        "each": "landSheetColors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "colors",
+        "group": "pt"
+      }
+    ],
+    "masks": {
+      "titleStep01": {
+        "union": ["mask/pinlines-w"],
+        "rect": [487, 326, 2396, 1]
+      },
+      "titleStep02": {
+        "union": ["mask/pinlines-w"],
+        "rect": [362, 327, 2541, 2]
+      },
+      "titleStep03": {
+        "union": ["mask/pinlines-w"],
+        "rect": [557, 329, 2104, 1]
+      },
+      "titleStep04": {
+        "union": ["mask/pinlines-w"],
+        "rect": [358, 330, 2550, 6]
+      },
+      "titleStep05": {
+        "union": ["mask/pinlines-w"],
+        "rect": [353, 336, 2555, 1]
+      },
+      "titleStep06": {
+        "union": ["mask/pinlines-w"],
+        "rect": [353, 337, 2560, 5]
+      },
+      "titleStep07": {
+        "union": ["mask/pinlines-w"],
+        "rect": [348, 342, 2565, 3]
+      },
+      "titleStep08": {
+        "union": ["mask/pinlines-w"],
+        "rect": [348, 345, 2570, 4]
+      },
+      "titleStep09": {
+        "union": ["mask/pinlines-w"],
+        "rect": [343, 349, 2575, 4]
+      },
+      "titleStep10": {
+        "union": ["mask/pinlines-w"],
+        "rect": [343, 353, 2580, 4]
+      },
+      "titleStep11": {
+        "union": ["mask/pinlines-w"],
+        "rect": [338, 357, 2585, 5]
+      },
+      "titleStep12": {
+        "union": ["mask/pinlines-w"],
+        "rect": [338, 362, 2590, 4]
+      },
+      "titleStep13": {
+        "union": ["mask/pinlines-w"],
+        "rect": [333, 366, 2595, 7]
+      },
+      "titleStep14": {
+        "union": ["mask/pinlines-w"],
+        "rect": [333, 373, 2600, 3]
+      },
+      "titleStep15": {
+        "union": ["mask/pinlines-w"],
+        "rect": [328, 376, 2605, 10]
+      },
+      "titleStep16": {
+        "union": ["mask/pinlines-w"],
+        "rect": [328, 386, 2610, 4]
+      },
+      "titleStep17": {
+        "union": ["mask/pinlines-w"],
+        "rect": [323, 390, 2615, 14]
+      },
+      "titleStep18": {
+        "union": ["mask/pinlines-w"],
+        "rect": [323, 404, 2620, 4]
+      },
+      "titleStep19": {
+        "union": ["mask/pinlines-w"],
+        "rect": [319, 408, 2624, 75]
+      },
+      "titleStep20": {
+        "union": ["mask/pinlines-w"],
+        "rect": [319, 483, 2619, 2]
+      },
+      "titleStep21": {
+        "union": ["mask/pinlines-w"],
+        "rect": [324, 485, 2614, 16]
+      },
+      "titleStep22": {
+        "union": ["mask/pinlines-w"],
+        "rect": [329, 501, 2604, 13]
+      },
+      "titleStep23": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 514, 2599, 1]
+      },
+      "titleStep24": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 515, 2594, 9]
+      },
+      "titleStep25": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 524, 2589, 1]
+      },
+      "titleStep26": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 525, 2584, 8]
+      },
+      "titleStep27": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 533, 2579, 2]
+      },
+      "titleStep28": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 535, 2574, 6]
+      },
+      "titleStep29": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 541, 2569, 2]
+      },
+      "titleStep30": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 543, 2564, 7]
+      },
+      "titleStep31": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 550, 2559, 2]
+      },
+      "titleStep32": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 552, 2554, 6]
+      },
+      "titleStep33": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 558, 2549, 1]
+      },
+      "titleStep34": {
+        "union": ["mask/pinlines-w"],
+        "rect": [358, 559, 2545, 4]
+      },
+      "titleStep35": {
+        "union": ["mask/pinlines-w"],
+        "rect": [364, 563, 2401, 1]
+      },
+      "title": {
+        "union": [
+          "titleStep01",
+          "titleStep02",
+          "titleStep03",
+          "titleStep04",
+          "titleStep05",
+          "titleStep06",
+          "titleStep07",
+          "titleStep08",
+          "titleStep09",
+          "titleStep10",
+          "titleStep11",
+          "titleStep12",
+          "titleStep13",
+          "titleStep14",
+          "titleStep15",
+          "titleStep16",
+          "titleStep17",
+          "titleStep18",
+          "titleStep19",
+          "titleStep20",
+          "titleStep21",
+          "titleStep22",
+          "titleStep23",
+          "titleStep24",
+          "titleStep25",
+          "titleStep26",
+          "titleStep27",
+          "titleStep28",
+          "titleStep29",
+          "titleStep30",
+          "titleStep31",
+          "titleStep32",
+          "titleStep33",
+          "titleStep34",
+          "titleStep35"
+        ]
+      },
+      "typeStep01": {
+        "union": ["mask/pinlines-w"],
+        "rect": [359, 2492, 2319, 1]
+      },
+      "typeStep02": {
+        "union": ["mask/pinlines-w"],
+        "rect": [359, 2493, 2548, 4]
+      },
+      "typeStep03": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 2497, 2553, 2]
+      },
+      "typeStep04": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 2499, 2558, 5]
+      },
+      "typeStep05": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 2504, 2563, 2]
+      },
+      "typeStep06": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 2506, 2568, 5]
+      },
+      "typeStep07": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 2511, 2573, 3]
+      },
+      "typeStep08": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 2514, 2578, 4]
+      },
+      "typeStep09": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 2518, 2583, 5]
+      },
+      "typeStep10": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 2523, 2588, 4]
+      },
+      "typeStep11": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 2527, 2593, 7]
+      },
+      "typeStep12": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 2534, 2598, 3]
+      },
+      "typeStep13": {
+        "union": ["mask/pinlines-w"],
+        "rect": [329, 2537, 2603, 9]
+      },
+      "typeStep14": {
+        "union": ["mask/pinlines-w"],
+        "rect": [329, 2546, 2608, 4]
+      },
+      "typeStep15": {
+        "union": ["mask/pinlines-w"],
+        "rect": [324, 2550, 2613, 12]
+      },
+      "typeStep16": {
+        "union": ["mask/pinlines-w"],
+        "rect": [324, 2562, 2618, 5]
+      },
+      "typeStep17": {
+        "union": ["mask/pinlines-w"],
+        "rect": [319, 2567, 2623, 25]
+      },
+      "typeStep18": {
+        "union": ["mask/pinlines-w"],
+        "rect": [319, 2592, 2624, 55]
+      },
+      "typeStep19": {
+        "union": ["mask/pinlines-w"],
+        "rect": [324, 2647, 2619, 1]
+      },
+      "typeStep20": {
+        "union": ["mask/pinlines-w"],
+        "rect": [324, 2648, 2614, 17]
+      },
+      "typeStep21": {
+        "union": ["mask/pinlines-w"],
+        "rect": [329, 2665, 2604, 12]
+      },
+      "typeStep22": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 2677, 2599, 1]
+      },
+      "typeStep23": {
+        "union": ["mask/pinlines-w"],
+        "rect": [334, 2678, 2594, 10]
+      },
+      "typeStep24": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 2688, 2589, 1]
+      },
+      "typeStep25": {
+        "union": ["mask/pinlines-w"],
+        "rect": [339, 2689, 2584, 7]
+      },
+      "typeStep26": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 2696, 2579, 2]
+      },
+      "typeStep27": {
+        "union": ["mask/pinlines-w"],
+        "rect": [344, 2698, 2574, 7]
+      },
+      "typeStep28": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 2705, 2569, 2]
+      },
+      "typeStep29": {
+        "union": ["mask/pinlines-w"],
+        "rect": [349, 2707, 2564, 7]
+      },
+      "typeStep30": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 2714, 2554, 7]
+      },
+      "typeStep31": {
+        "union": ["mask/pinlines-w"],
+        "rect": [354, 2721, 2549, 2]
+      },
+      "typeStep32": {
+        "union": ["mask/pinlines-w"],
+        "rect": [359, 2723, 2544, 4]
+      },
+      "type": {
+        "union": [
+          "typeStep01",
+          "typeStep02",
+          "typeStep03",
+          "typeStep04",
+          "typeStep05",
+          "typeStep06",
+          "typeStep07",
+          "typeStep08",
+          "typeStep09",
+          "typeStep10",
+          "typeStep11",
+          "typeStep12",
+          "typeStep13",
+          "typeStep14",
+          "typeStep15",
+          "typeStep16",
+          "typeStep17",
+          "typeStep18",
+          "typeStep19",
+          "typeStep20",
+          "typeStep21",
+          "typeStep22",
+          "typeStep23",
+          "typeStep24",
+          "typeStep25",
+          "typeStep26",
+          "typeStep27",
+          "typeStep28",
+          "typeStep29",
+          "typeStep30",
+          "typeStep31",
+          "typeStep32"
+        ]
+      },
+      "titleAndType": {
+        "union": ["title", "type"]
+      },
+      "rules": {
+        "union": ["mask/pinlines-w"],
+        "minus": ["titleAndType"],
+        "rect": [327, 2764, 2616, 1244]
+      },
+      "pinlines": {
+        "union": ["mask/pinlines-w"],
+        "minus": ["titleAndType", "rules"]
+      },
+      "border": {
+        "union": ["border/normal", "border/fullart"],
+        "minus": ["mask/pinlines-w"]
+      }
+    },
+    "compareMasks": {
+      "uLayer": ["mask/pinlines-u", "mask/pinlines-w"],
+      "bLayer": ["mask/pinlines-b", "mask/pinlines-w"],
+      "rLayer": ["mask/pinlines-r", "mask/pinlines-w"],
+      "gLayer": ["mask/pinlines-g", "mask/pinlines-w"],
+      "mLayer": ["mask/pinlines-m", "mask/pinlines-w"],
+      "aLayer": ["mask/pinlines-a", "mask/pinlines-w"],
+      "cLayer": ["mask/pinlines-c", "mask/pinlines-w"],
+      "lLayer": ["mask/pinlines-l", "mask/pinlines-w"],
+      "landLayer": ["mask/land-w", "mask/pinlines-w"]
+    },
+    "rightHalf": {
+      "each": "pairs",
+      "pair": "pair/{P}",
+      "a": "base/{a}",
+      "b": "base/{b}",
+      "within": ["pinlines", "rules"],
+      "maxRms": 3
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "titleAndType": "regular/masks/titleAndType.png",
+      "title": "regular/masks/title.png",
+      "type": "regular/masks/type.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "typeShifted": {
+        "layer": "Text and Icons/Typeline Shift"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "ptReference": {
+        "layer": "Text and Icons/PT Reference"
+      },
+      "collectorTop": {
+        "layer": "Legal/Collector/Top"
+      },
+      "collectorBottom": {
+        "layer": "Legal/Collector/Bottom"
+      }
+    }
+  }
+}

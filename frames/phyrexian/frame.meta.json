@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
+  "id": "com.github.alex-taxiera.phyrexian",
+  "entry": "./index.ts",
+  "export": "phyrexianFrame",
+  "author": {
+    "name": "Alex Taxiera"
+  },
+  "license": "CC-BY-4.0"
+}
