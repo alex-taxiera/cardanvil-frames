@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores(["dist", "**/*.tsbuildinfo", ".psd-export", "tools/**/*.jsx"]),
+  globalIgnores(["dist", "**/*.tsbuildinfo", ".psd-export"]),
   {
     files: ["**/*.ts"],
     extends: [
@@ -24,7 +24,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["scripts/**/*.js", "tools/**/*.js"],
+    files: ["scripts/**/*.js"],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
   },

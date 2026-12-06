@@ -249,21 +249,37 @@ ones.
 
 ## Converting a Photoshop template
 
-To build a frame from a layered `.psd`, such as a Proxyshop template, use the importer in
-[`tools/psd-import/`](tools/psd-import/README.md). It drives Photoshop to export the art, then builds
-the frame's sheets, crops and masks from a recipe. `frames/crimson-fang` was made this way, from
-`tools/psd-import/recipes/crimson-fang.json`. It needs Windows with Photoshop installed.
+To build a frame from a layered `.psd`, such as a Proxyshop template, use `frame-kit psd`. It drives
+Photoshop to export the art, then builds the frame's sheets, crops and masks from a JSON recipe.
+`frames/crimson-fang` was made this way, from `frames/crimson-fang/psd-recipe.json`:
+
+```sh
+pnpm psd export frames/crimson-fang/psd-recipe.json --psd <crimson-fang.psd> --dump
+pnpm psd assets frames/crimson-fang/psd-recipe.json
+```
+
+`export` needs Windows with Photoshop and the template's fonts installed; `assets` runs anywhere.
+Renders and reports go to `.psd-export/`, which is git-ignored. `pnpm exec frame-kit psd --help`
+lists every option, and the
+[frame-kit README](https://github.com/Card-Anvil/frames/tree/trunk/packages/frame-kit#frame-kit-psd)
+describes the recipe.
+
+### With an AI agent
+
+frame-kit ships agent skills, and this repository loads them through
+[TanStack Intent](https://tanstack.com/intent): `AGENTS.md` tells an agent to run
+`pnpm exec intent list` and load the skill that matches the task. The `psd-import` skill covers
+writing a recipe, exporting, reading the report, and turning the draft boxes into `boxes.ts`.
 
 ## Commands
 
-| Command                     | What it does                  |
-| --------------------------- | ----------------------------- |
-| `pnpm new-frame`            | Scaffold a new frame          |
-| `pnpm studio`               | Edit boxes visually           |
-| `pnpm validate`             | Check every frame             |
-| `pnpm build`                | Pack every frame into `dist/` |
-| `pnpm watch`                | Repack into `dist/` on save   |
-| `pnpm typecheck`            | Type-check                    |
-| `pnpm lint` / `pnpm format` | Tidy the code                 |
-| `pnpm psd:export`           | Export a PSD's layers         |
-| `pnpm psd:post`             | Build frame assets from them  |
+| Command                               | What it does                        |
+| ------------------------------------- | ----------------------------------- |
+| `pnpm new-frame`                      | Scaffold a new frame                |
+| `pnpm studio`                         | Edit boxes visually                 |
+| `pnpm validate`                       | Check every frame                   |
+| `pnpm build`                          | Pack every frame into `dist/`       |
+| `pnpm watch`                          | Repack into `dist/` on save         |
+| `pnpm typecheck`                      | Type-check                          |
+| `pnpm lint` / `pnpm format`           | Tidy the code                       |
+| `pnpm psd export` / `pnpm psd assets` | Build art from a Photoshop template |
