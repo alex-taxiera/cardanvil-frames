@@ -3,3 +3,5 @@
 *.jpeg
 dist
 pnpm-lock.yaml
+.psd-export/
+tools/**/*.jsx
