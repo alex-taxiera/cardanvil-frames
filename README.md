@@ -247,6 +247,13 @@ is the reference for what every field does, and
 [Card Anvil's own frames](https://github.com/Card-Anvil/frames) are worked examples of the harder
 ones.
 
+## Converting a Photoshop template
+
+To build a frame from a layered `.psd`, such as a Proxyshop template, use the importer in
+[`tools/psd-import/`](tools/psd-import/README.md). It drives Photoshop to export the art, then builds
+the frame's sheets, crops and masks from a recipe. `frames/crimson-fang` was made this way, from
+`tools/psd-import/recipes/crimson-fang.json`. It needs Windows with Photoshop installed.
+
 ## Commands
 
 | Command                     | What it does                  |
@@ -258,3 +265,5 @@ ones.
 | `pnpm watch`                | Repack into `dist/` on save   |
 | `pnpm typecheck`            | Type-check                    |
 | `pnpm lint` / `pnpm format` | Tidy the code                 |
+| `pnpm psd:export`           | Export a PSD's layers         |
+| `pnpm psd:post`             | Build frame assets from them  |
