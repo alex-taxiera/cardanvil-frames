@@ -8,7 +8,7 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  * is that same sheet, so its coordinates carry over 1:1.
  *
  * Starting values came from the PSD's reference and text layers (see
- * tools/psd-import, `boxes.draft.ts`): each text box is centred on the ink of
+ * `frame-kit psd assets`, `boxes.draft.ts`): each text box is centred on the ink of
  * the PSD's sample text, and font sizes are the PSD's effective type size in
  * px x 0.75. Positions were then matched to Proxyshop renders of the same
  * cards, measured on the ink. `fontSize` is in points; the renderer converts.

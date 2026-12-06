@@ -3,6 +3,21 @@
 Guide for coding agents working in this repository. Read [README.md](README.md) first — it is the
 author's guide and this file does not repeat it.
 
+<!-- intent-skills:start -->
+
+## Skill Loading
+
+Use the repository’s installed Intent. If it is unavailable, report the missing dependency instead of downloading a replacement.
+Before editing files for a substantial task:
+
+- Run `pnpm exec intent list` from the workspace root to see available local skills.
+- If a listed skill matches the task, run `pnpm exec intent load <package>#<skill>` before changing files.
+- Use the loaded `SKILL.md` guidance while making the change.
+- Monorepos: when working across packages, run the skill check from the workspace root and prefer the local skill for the package being changed.
+- Multiple matches: prefer the most specific local skill for the package or concern you are changing; load additional skills only when the task spans multiple packages or concerns.
+
+<!-- intent-skills:end -->
+
 ## What this is
 
 A repository of custom [Card Anvil](https://github.com/Card-Anvil) card frames, made from
@@ -82,6 +97,20 @@ repo alongside a person:
 The studio refuses to edit anything it cannot trace to a literal, and verifies
 the literal against the loaded frame before writing, so a value it cannot
 account for is left alone rather than guessed at.
+
+## Converting a Photoshop template
+
+To build a frame's art from a layered `.psd`, such as a Proxyshop template, load the
+`@cardanvil/frame-kit#psd-import` skill first (`pnpm exec intent load @cardanvil/frame-kit#psd-import`).
+It covers the recipe, `pnpm psd export` and `pnpm psd assets`, and what to check in the report.
+
+- `pnpm psd export` needs Windows with Photoshop and the template's fonts installed. If they are
+  missing, say so rather than working around it.
+- Keep the recipe next to the frame, as `frames/<slug>/psd-recipe.json`; Crimson Fang's is the
+  worked example. `.psd-export/` is scratch and git-ignored. Never commit the PSD.
+- The command writes art only. Barrels and `boxes.ts` are still written by hand, and
+  `boxes.draft.ts` is a starting point for them. Re-running `pnpm psd assets` overwrites every
+  asset the recipe names, so put fixes in the recipe, not in the PNGs.
 
 ## Adding a frame
 

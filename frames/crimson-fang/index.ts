@@ -13,7 +13,8 @@ import * as frontDfcIcons from "./transform/icons/front";
 
 /**
  * Crimson Vow's showcase frame, converted from Investigamer's Crimson Fang
- * Proxyshop template (`crimson-fang.psd`) with tools/psd-import.
+ * Proxyshop template (`crimson-fang.psd`) with `frame-kit psd`, from
+ * `psd-recipe.json`.
  *
  * Every image is a composite exported from the PSD itself. The two-colour
  * blend mask (`rightHalf`) is solved from the PSD's own two-colour layers, so

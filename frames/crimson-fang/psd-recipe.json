@@ -1,63 +1,190 @@
 {
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
   "frame": "crimson-fang",
   "tables": {
     "colors": [
-      { "c": "w", "C": "W" },
-      { "c": "u", "C": "U" },
-      { "c": "b", "C": "B" },
-      { "c": "r", "C": "R" },
-      { "c": "g", "C": "G" },
-      { "c": "m", "C": "Gold" },
-      { "c": "a", "C": "Artifact" },
-      { "c": "c", "C": "Colorless" }
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
     ],
     "landColors": [
-      { "c": "w", "C": "W" },
-      { "c": "u", "C": "U" },
-      { "c": "b", "C": "B" },
-      { "c": "r", "C": "R" },
-      { "c": "g", "C": "G" },
-      { "c": "m", "C": "Gold" }
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      }
     ],
     "bars": [
-      { "C": "W" },
-      { "C": "U" },
-      { "C": "B" },
-      { "C": "R" },
-      { "C": "G" },
-      { "C": "Gold" },
-      { "C": "Artifact" },
-      { "C": "Colorless" },
-      { "C": "Land" }
+      {
+        "C": "W"
+      },
+      {
+        "C": "U"
+      },
+      {
+        "C": "B"
+      },
+      {
+        "C": "R"
+      },
+      {
+        "C": "G"
+      },
+      {
+        "C": "Gold"
+      },
+      {
+        "C": "Artifact"
+      },
+      {
+        "C": "Colorless"
+      },
+      {
+        "C": "Land"
+      }
     ],
     "pairs": [
-      { "P": "WU", "a": "w", "b": "u" },
-      { "P": "UB", "a": "u", "b": "b" },
-      { "P": "BR", "a": "b", "b": "r" },
-      { "P": "RG", "a": "r", "b": "g" },
-      { "P": "GW", "a": "g", "b": "w" },
-      { "P": "WB", "a": "w", "b": "b" },
-      { "P": "UR", "a": "u", "b": "r" },
-      { "P": "BG", "a": "b", "b": "g" },
-      { "P": "RW", "a": "r", "b": "w" },
-      { "P": "GU", "a": "g", "b": "u" }
+      {
+        "P": "WU",
+        "a": "w",
+        "b": "u"
+      },
+      {
+        "P": "UB",
+        "a": "u",
+        "b": "b"
+      },
+      {
+        "P": "BR",
+        "a": "b",
+        "b": "r"
+      },
+      {
+        "P": "RG",
+        "a": "r",
+        "b": "g"
+      },
+      {
+        "P": "GW",
+        "a": "g",
+        "b": "w"
+      },
+      {
+        "P": "WB",
+        "a": "w",
+        "b": "b"
+      },
+      {
+        "P": "UR",
+        "a": "u",
+        "b": "r"
+      },
+      {
+        "P": "BG",
+        "a": "b",
+        "b": "g"
+      },
+      {
+        "P": "RW",
+        "a": "r",
+        "b": "w"
+      },
+      {
+        "P": "GU",
+        "a": "g",
+        "b": "u"
+      }
     ],
     "frontDfc": [
-      { "v": "convertdfc" },
-      { "v": "sunmoondfc" },
-      { "v": "compasslanddfc" },
-      { "v": "originpwdfc" },
-      { "v": "mooneldrazidfc" },
-      { "v": "upsidedowndfc" }
+      {
+        "v": "convertdfc"
+      },
+      {
+        "v": "sunmoondfc"
+      },
+      {
+        "v": "compasslanddfc"
+      },
+      {
+        "v": "originpwdfc"
+      },
+      {
+        "v": "mooneldrazidfc"
+      },
+      {
+        "v": "upsidedowndfc"
+      }
     ],
     "backDfc": [
-      { "v": "convertdfc" },
-      { "v": "sunmoondfc" },
-      { "v": "compasslanddfc" },
-      { "v": "originpwdfc" },
-      { "v": "mooneldrazidfc" },
-      { "v": "upsidedowndfc" },
-      { "v": "fandfc" }
+      {
+        "v": "convertdfc"
+      },
+      {
+        "v": "sunmoondfc"
+      },
+      {
+        "v": "compasslanddfc"
+      },
+      {
+        "v": "originpwdfc"
+      },
+      {
+        "v": "mooneldrazidfc"
+      },
+      {
+        "v": "upsidedowndfc"
+      },
+      {
+        "v": "fandfc"
+      }
     ]
   },
   "post": {
@@ -65,8 +192,15 @@
     "canvas": [3264, 4440],
     "artWindow": [520, 760, 2225, 1550],
     "sheets": [
-      { "from": "base/{c}", "to": "regular/base/{c}.png", "each": "colors" },
-      { "from": "base/l", "to": "regular/base/l.png" },
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "colors"
+      },
+      {
+        "from": "base/l",
+        "to": "regular/base/l.png"
+      },
       {
         "from": "land/{c}",
         "to": "regular/land/{c}.png",
@@ -114,8 +248,13 @@
       }
     ],
     "masks": {
-      "pinlines": { "union": ["mask/background", "mask/background-gold"] },
-      "rules": { "union": ["mask/textbox"], "minus": ["pinlines"] },
+      "pinlines": {
+        "union": ["mask/background", "mask/background-gold"]
+      },
+      "rules": {
+        "union": ["mask/textbox"],
+        "minus": ["pinlines"]
+      },
       "titleAndType": {
         "union": [
           "mask/bars-W",
@@ -130,8 +269,14 @@
         ],
         "minus": ["pinlines", "rules"]
       },
-      "title": { "union": ["titleAndType"], "rect": [0, 0, 3264, 1500] },
-      "type": { "union": ["titleAndType"], "rect": [0, 1500, 3264, 2940] },
+      "title": {
+        "union": ["titleAndType"],
+        "rect": [0, 0, 3264, 1500]
+      },
+      "type": {
+        "union": ["titleAndType"],
+        "rect": [0, 1500, 3264, 2940]
+      },
       "border": {
         "union": ["mask/border"],
         "minus": ["pinlines", "rules", "titleAndType"]
@@ -162,21 +307,51 @@
       "border": "regular/masks/border.png"
     },
     "boxes": {
-      "art": { "layer": "Art Frame" },
-      "fullArt": { "layer": "Full Art Frame" },
-      "setSymbol": { "layer": "Text and Icons/Expansion Reference" },
-      "rules": { "layer": "Text and Icons/Textbox Reference" },
-      "rulesText": { "layer": "Text and Icons/Rules Text - Creature" },
-      "title": { "layer": "Text and Icons/Card Name" },
-      "titleShifted": { "layer": "Text and Icons/Card Name Shift" },
-      "mana": { "layer": "Text and Icons/Mana Cost" },
-      "type": { "layer": "Text and Icons/Typeline" },
-      "typeShifted": { "layer": "Text and Icons/Typeline Shift" },
-      "pt": { "layer": "Text and Icons/Power / Toughness" },
-      "ptReference": { "layer": "Text and Icons/PT Reference" },
-      "artist": { "layer": "Legal/Artist" },
-      "set": { "layer": "Legal/Set" },
-      "dfcIcon": { "layer": "Text and Icons/Transform" }
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "titleShifted": {
+        "layer": "Text and Icons/Card Name Shift"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "typeShifted": {
+        "layer": "Text and Icons/Typeline Shift"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "ptReference": {
+        "layer": "Text and Icons/PT Reference"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      },
+      "dfcIcon": {
+        "layer": "Text and Icons/Transform"
+      }
     }
   },
   "baseline": {
