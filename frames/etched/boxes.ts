@@ -67,11 +67,11 @@ export const boxes: CardBoxes = {
 
   /**
    * A nicknamed card's real name, in the borrowed M15 banner: M15's own box,
-   * moved up with the banner (12 px higher here than on M15).
+   * moved up with the banner (14 px higher here than on M15).
    */
   nicknameTitle: {
     x: 580,
-    y: 594,
+    y: 592,
     width: 2106,
     height: 140,
     fontSize: 70,
