@@ -16,9 +16,11 @@ import * as frontDfcIcons from "./transform/icons/front";
  * Proxyshop template (`crimson-fang.psd`) with `frame-kit psd`, from
  * `psd-recipe.json`.
  *
- * Every image is a composite exported from the PSD itself. The two-colour
- * blend mask (`rightHalf`) is solved from the PSD's own two-colour layers, so
- * gold and hybrid cards match what Proxyshop draws.
+ * Every image is a composite exported from the PSD itself. Two-colour cards
+ * blend through Card Anvil's shared `rightHalf`, as its crowns and nickname
+ * banners do, so they all split in one place. The recipe still solves the
+ * PSD's own blend from its two-colour layers, to check the art and to carve
+ * gold-only ornaments out of the colour masks, but ships no mask of it.
  */
 
 /** Where the crowns and PT plates were cut from the sheet (see report.json). */
