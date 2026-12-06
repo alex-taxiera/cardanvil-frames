@@ -26,9 +26,15 @@ import * as pt from "./regular/pt";
  * sheets; dual lands take Land title bars through `titleAndType`.
  *
  * The template has no nickname banner, so a nicknamed card borrows M15's
- * (`regular/nickname`, copied from Card-Anvil/frames' frame-m15): its strip
- * colours are within a few values of this frame's for every colour but
- * artifact, colourless and land, and its inside is translucent black.
+ * (`regular/nickname`, from Card-Anvil/frames' frame-m15), recoloured: every
+ * pixel of M15's banner is its strip colour scaled toward black, so each was
+ * re-tinted to the same scale of this frame's body colour (the recipe's
+ * `pin`), keeping its alpha. Its translucent black inside is unchanged. Its
+ * anti-aliased edges were then snapped to whole pixels (colour to strip or
+ * black, alpha to clear, the inside's 179, or opaque), because this frame's
+ * own edges are hard and a soft grey edge shows against a light body. Clear
+ * pixels carry the colour of their nearest visible one, so a resample that
+ * does not premultiply alpha cannot draw a dark line along the strip's edge.
  */
 
 /** Where the crowns and P/T plates were cut from the sheet (see report.json). */
@@ -37,10 +43,10 @@ const ptImage = { x: 2408, y: 3840 };
 
 /**
  * The banner's coloured strip (rows 12-24) ends where the body band under the
- * title bar does, at y 587, and its black edge lands on the art outline.
- * Centred on the card, as M15's is.
+ * title bar does, at y 585, and its black edge starts on the art outline's
+ * first row, 586. Centred on the card, as M15's is.
  */
-const nicknameConfig = { x: 377, y: 563 };
+const nicknameConfig = { x: 377, y: 561 };
 
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage },
