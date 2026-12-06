@@ -24,7 +24,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@cardanvil/frame-kit": "^0.8.0"
+    "@cardanvil/frame-kit": "^0.10.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
