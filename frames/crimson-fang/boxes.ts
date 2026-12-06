@@ -60,6 +60,21 @@ export const boxes: CardBoxes = {
     fontSize: 50,
     color: "white",
   },
+
+  /**
+   * A nicknamed card's real name, under the P/T plate, on the same line as the
+   * collector info's second line. Right-aligned to the plate's right edge so a
+   * long name runs left, into the border, rather than off the card.
+   */
+  nicknameTitle: {
+    x: 2005,
+    y: 4192,
+    width: 1000,
+    height: 70,
+    fontSize: 50,
+    color: "white",
+    textAlign: "right",
+  },
 };
 
 /**
