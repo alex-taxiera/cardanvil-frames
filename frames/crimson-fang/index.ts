@@ -69,7 +69,7 @@ export const crimsonFangFrame = {
   description:
     "The Crimson Vow showcase frame, adapted from Investigamer's Crimson Fang Proxyshop template.",
   previewImage: preview,
-  tags: ["Custom", "Showcase"],
+  tags: ["Showcase", "Innistrad Fang"],
   config: {
     layouts: {
       normal: regular,
