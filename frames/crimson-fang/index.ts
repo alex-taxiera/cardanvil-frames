@@ -1,7 +1,7 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import { boxes, transformBackBoxes, transformBoxes } from "./boxes";
-import preview from "./preview.png";
+import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
 import * as land from "./regular/land";
