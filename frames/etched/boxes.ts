@@ -10,8 +10,9 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  * Starting values came from the PSD's reference and text layers (see
  * `frame-kit psd assets`, `boxes.draft.ts`): each text box is centred on the
  * ink of the PSD's sample text, and font sizes are the PSD's effective type
- * size in px x 0.75. `fontSize` is in points; the renderer converts. Every
- * line of text on this frame is white, as in the PSD.
+ * size in px x 0.75. Positions were then matched to Proxyshop renders of the
+ * same cards, measured on the ink. `fontSize` is in points; the renderer
+ * converts. Every line of text on this frame is white, as in the PSD.
  */
 export const boxes: CardBoxes = {
   /** `Art Frame` in the PSD. The frame art is transparent inside it. */
@@ -21,8 +22,8 @@ export const boxes: CardBoxes = {
   mana: { x: 380, y: 354, width: 2532, height: 177, fontSize: 55 },
   /** BelerenProxy Bold in the PSD. */
   title: {
-    x: 392,
-    y: 367,
+    x: 385,
+    y: 366,
     width: 2300,
     height: 172,
     fontSize: 117,
@@ -30,8 +31,8 @@ export const boxes: CardBoxes = {
   },
   /** BelerenProxy Bold in the PSD; stops short of the set symbol. */
   type: {
-    x: 401,
-    y: 2542,
+    x: 398,
+    y: 2538,
     width: 2240,
     height: 144,
     fontSize: 99,
@@ -53,12 +54,12 @@ export const boxes: CardBoxes = {
 
   /**
    * Covers the plate, because Card Anvil wraps the rules text around this box
-   * rather than around the plate image. Its centre is the PSD's
-   * `Power / Toughness` ink centre, so the text lands there.
+   * rather than around the plate image. Its centre is where Proxyshop centres
+   * the P/T ink, which puts its top 3 px below the plate's.
    */
   pt: {
     x: 2408,
-    y: 3840,
+    y: 3843,
     width: 616,
     height: 266,
     fontSize: 119,
@@ -80,11 +81,11 @@ export const boxes: CardBoxes = {
 
   /** The PSD's `Legal` group: white, in the black border under the frame. */
   collectorInfo: {
-    x: 330,
-    y: 4060,
+    x: 327,
+    y: 4037,
     width: 2000,
     height: 160,
-    fontSize: 55,
+    fontSize: 50,
     color: "white",
   },
 };
