@@ -10,7 +10,9 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  * Starting values came from the PSD's reference and text layers (see
  * `frame-kit psd assets`, `boxes.draft.ts`): each text box is centred on the
  * ink of the PSD's sample text, and font sizes are the PSD's effective type
- * size in px x 0.75. `fontSize` is in points; the renderer converts.
+ * size in px x 0.75. Positions were then matched to Proxyshop renders of the
+ * same cards, measured on the ink. `fontSize` is in points; the renderer
+ * converts.
  */
 export const boxes: CardBoxes = {
   /**
@@ -23,19 +25,22 @@ export const boxes: CardBoxes = {
   mana: { x: 380, y: 330, width: 2532, height: 177, fontSize: 55 },
   /** BelerenProxy Bold in the PSD, white with a hard black drop shadow. */
   title: {
-    x: 380,
-    y: 346,
-    width: 2200,
+    x: 367,
+    y: 339,
+    width: 2213,
     height: 172,
     fontSize: 117,
     color: "white",
     shadow: true,
   },
-  /** BelerenProxy Bold in the PSD; stops short of the set symbol. */
+  /**
+   * BelerenProxy Bold in the PSD; stops short of the set symbol. Any narrower
+   * and Card Anvil cuts off the end of a long type line rather than fitting it.
+   */
   type: {
-    x: 380,
-    y: 2542,
-    width: 2200,
+    x: 385,
+    y: 2532,
+    width: 2240,
     height: 144,
     fontSize: 99,
     color: "white",
@@ -46,16 +51,16 @@ export const boxes: CardBoxes = {
   setSymbol: { x: 2590, y: 2516, width: 300, height: 174 },
 
   /** `Textbox Reference`, a little inset. PlantinMTPro in the PSD. */
-  rules: { x: 400, y: 2790, width: 2464, height: 1110, fontSize: 112 },
+  rules: { x: 392, y: 2790, width: 2472, height: 1110, fontSize: 112 },
 
   /**
    * Covers the plate, because Card Anvil wraps the rules text around this box
-   * rather than around the plate image. Its centre is the PSD's
-   * `Power / Toughness` ink centre, so the text lands there.
+   * rather than around the plate image. Its centre is where Proxyshop centres
+   * the P/T ink.
    */
   pt: {
-    x: 2421,
-    y: 3886,
+    x: 2426,
+    y: 3883,
     width: 560,
     height: 270,
     fontSize: 119,
@@ -95,7 +100,7 @@ export const boxes: CardBoxes = {
    */
   collectorInfo: {
     x: 326,
-    y: 3996,
+    y: 3989,
     width: 2050,
     height: 234,
     fontSize: 78,
