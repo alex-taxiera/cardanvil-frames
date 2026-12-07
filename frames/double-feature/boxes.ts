@@ -9,9 +9,11 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  *
  * Starting values came from the PSD's reference and text layers (see
  * `frame-kit psd assets`, `boxes.draft.ts`). This template shares its text
- * layers with Crimson Fang's, so each box keeps the offset from the PSD's ink
- * that Crimson Fang's tuned box has. Font sizes are the PSD's effective type
- * size in px x 0.75. `fontSize` is in points; the renderer converts.
+ * layers with Crimson Fang's, so each box started from the offset from the
+ * PSD's ink that Crimson Fang's tuned box has; positions were then matched to
+ * Proxyshop renders of the same cards, measured on the ink. Font sizes are the
+ * PSD's effective type size in px x 0.75. `fontSize` is in points; the
+ * renderer converts.
  *
  * Every piece of text in the PSD is white: the bars, the text box and the P/T
  * plates are all black.
@@ -21,7 +23,7 @@ export const boxes: CardBoxes = {
   art: { x: 384, y: 622, width: 2501, height: 1867 },
 
   /** Right-aligned; its right edge is the PSD's `Mana Cost` layer's. */
-  mana: { x: 380, y: 378, width: 2532, height: 177, fontSize: 55 },
+  mana: { x: 380, y: 375, width: 2532, height: 177, fontSize: 55 },
   /** BelerenProxy Bold 156 px in the PSD. */
   title: {
     x: 386,
@@ -33,9 +35,9 @@ export const boxes: CardBoxes = {
   },
   /** BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. */
   type: {
-    x: 393,
+    x: 385,
     y: 2559,
-    width: 2280,
+    width: 2288,
     height: 144,
     fontSize: 99,
     color: "white",
@@ -55,23 +57,24 @@ export const boxes: CardBoxes = {
   },
 
   /**
-   * The plate, which Card Anvil wraps the rules text around. Its centre is the
-   * PSD's `Power / Toughness` ink centre. Every plate is dark, the vehicle's
+   * Covers the plate (art from x 2487, y 3882), because Card Anvil wraps the
+   * rules text around this box rather than around the plate image. Its centre
+   * is where Proxyshop centres the P/T ink. Every plate is dark, the vehicle's
    * included, so the text is white throughout.
    */
   pt: {
-    x: 2493,
-    y: 3881,
-    width: 468,
-    height: 211,
+    x: 2487,
+    y: 3882,
+    width: 480,
+    height: 213,
     fontSize: 119,
     color: "white",
   },
 
   /** The PSD's `Legal` group: white, in the black border under the frame. */
   collectorInfo: {
-    x: 324,
-    y: 4057,
+    x: 327,
+    y: 4059,
     width: 2000,
     height: 150,
     fontSize: 50,
@@ -85,7 +88,7 @@ export const boxes: CardBoxes = {
    */
   nicknameTitle: {
     x: 1954,
-    y: 4140,
+    y: 4142,
     width: 1000,
     height: 70,
     fontSize: 50,
