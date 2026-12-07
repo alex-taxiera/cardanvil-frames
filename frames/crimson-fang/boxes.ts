@@ -34,9 +34,11 @@ export const boxes: CardBoxes = {
   rules: { x: 428, y: 2795, width: 2422, height: 1225, fontSize: 112 },
 
   /**
-   * Covers the plate, wings and all, because Card Anvil wraps the rules text
-   * around this box rather than around the plate image. Its centre is the
-   * PSD's `Power / Toughness` ink centre, so the text still lands there.
+   * Covers the plate (612 x 355 at `ptImage`), wings and all, because Card
+   * Anvil wraps the rules text around this box rather than around the plate
+   * image. The text is centred in the box, so the box's centre, 2722, 4028, is
+   * where Proxyshop's P/T ink is centred; that is why it runs past the plate's
+   * right and bottom edges, into the border, where nothing wraps against it.
    *
    * Black, said outright: every plate here is light, the vehicle's included
    * (it is the artifact plate), and Card Anvil otherwise draws a vehicle's P/T
@@ -45,8 +47,8 @@ export const boxes: CardBoxes = {
   pt: {
     x: 2415,
     y: 3835,
-    width: 599,
-    height: 376,
+    width: 614,
+    height: 386,
     fontSize: 112,
     color: "black",
   },
@@ -67,7 +69,7 @@ export const boxes: CardBoxes = {
    * long name runs left, into the border, rather than off the card.
    */
   nicknameTitle: {
-    x: 2005,
+    x: 2027,
     y: 4192,
     width: 1000,
     height: 70,
