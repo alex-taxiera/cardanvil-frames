@@ -6,6 +6,7 @@ import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
 import * as land from "./regular/land";
 import * as masks from "./regular/masks";
+import body from "./regular/masks/pinlines.png";
 import * as nickname from "./regular/nickname";
 import * as pt from "./regular/pt";
 
@@ -19,6 +20,13 @@ import * as pt from "./regular/pt";
  * through Card Anvil's shared `rightHalf`, as its crowns and nickname banners
  * do, so all three split in one place; the frame ships no `rightHalf` of its
  * own, though Proxyshop's blend sits a little further left.
+ *
+ * An artifact's body, crown and nickname banner are the artifact colour
+ * whatever its colours, as on the printed cards and in Proxyshop, and so is its
+ * P/T plate (Proxyshop draws that in the card's colours), except a vehicle's,
+ * which is the vehicle plate. Only its text box and bars take the card's
+ * colours. The body is the `pinlines` mask, which Card Anvil fills with the
+ * card's colours, so `sectionColors` says otherwise.
  *
  * The text box follows the pinlines, as Proxyshop's does, so a gold pair splits
  * both across its two colours and keeps gold title bars. Proxyshop draws a mono
@@ -48,6 +56,36 @@ const ptImage = { x: 2408, y: 3840 };
  */
 const nicknameConfig = { x: 377, y: 561 };
 
+/**
+ * An artifact's or vehicle's body, crown and nickname banner in the artifact
+ * colour, and an artifact's P/T plate; a vehicle keeps the vehicle plate, as
+ * printed (ACR Jackdaw). An artifact land's frame colour is the land's, so it
+ * keeps its colours.
+ */
+const artifactSections: LayoutConfig["sectionColors"] = [
+  {
+    sections: ["pinlines", "crown", "nickname"],
+    color: "a",
+    when: { frameColor: ["a", "v"] },
+  },
+  { sections: ["pt"], color: "a", when: { frameColor: "a" } },
+];
+
+/**
+ * The body in the artifact colour (the recipe's `pin` for `a`), for Card
+ * Anvil releases older than frame contract 1.15, which drop
+ * `sectionColors`. On a newer one the body is already that colour and this
+ * paints it again, changing nothing. The body is one flat colour, so painting
+ * its mask is exactly the artifact sheet's body.
+ */
+const artifactBody = {
+  src: body,
+  x: 0,
+  y: 0,
+  color: "#c2d2dd",
+  when: { frameColor: ["a", "v"] },
+} as const;
+
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage },
   frameAssets: { base, land, pt, crown: { base: crowns }, nickname },
@@ -55,6 +93,8 @@ const regular: LayoutConfig = {
   crownConfig,
   nicknameConfig,
   hybridTitleMask: "titleAndType",
+  sectionColors: artifactSections,
+  tintedImages: [artifactBody],
 };
 
 export const etchedFrame = {
