@@ -1,6 +1,7 @@
 {
   "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
   "id": "com.github.alex-taxiera.etched",
+  "private": true,
   "entry": "./index.ts",
   "export": "etchedFrame",
   "author": {
