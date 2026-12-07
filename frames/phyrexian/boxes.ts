@@ -9,10 +9,11 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  *
  * Starting values came from the PSD's reference and text layers (see
  * `frame-kit psd assets`, `boxes.draft.ts`). This template shares its text
- * layers with Crimson Fang's and Double Feature's, so each box keeps the offset
- * from the PSD's ink that Crimson Fang's tuned box has. Untuned beyond that.
- * Font sizes are the PSD's effective type size in px x 0.75. `fontSize` is in
- * points; the renderer converts.
+ * layers with Crimson Fang's and Double Feature's, so each box started from
+ * the offset from the PSD's ink that Crimson Fang's tuned box has; positions
+ * were then matched to Proxyshop renders of the same cards, measured on the
+ * ink. Font sizes are the PSD's effective type size in px x 0.75. `fontSize`
+ * is in points; the renderer converts.
  *
  * The bars, the text box and the P/T plates are all pale, so the card's text is
  * black; only the collector line, in the black border, is white.
@@ -22,11 +23,15 @@ export const boxes: CardBoxes = {
   art: { x: 365, y: 588, width: 2535, height: 1875 },
 
   /** Right-aligned; its right edge is the PSD's `Mana Cost` layer's. */
-  mana: { x: 376, y: 358, width: 2532, height: 177, fontSize: 55 },
+  mana: { x: 376, y: 354, width: 2532, height: 177, fontSize: 55 },
   /** BelerenProxy Bold 156 px in the PSD. */
   title: { x: 386, y: 374, width: 2300, height: 172, fontSize: 117 },
-  /** BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. */
-  type: { x: 381, y: 2534, width: 2200, height: 144, fontSize: 99 },
+  /**
+   * BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. Any
+   * narrower and Card Anvil cuts off the end of a long type line rather than
+   * fitting it.
+   */
+  type: { x: 373, y: 2534, width: 2252, height: 144, fontSize: 99 },
 
   /** `Expansion Reference`: the symbol is fitted to its height, right-aligned. */
   setSymbol: { x: 2598, y: 2524, width: 300, height: 172 },
@@ -38,14 +43,17 @@ export const boxes: CardBoxes = {
   rules: { x: 453, y: 2781, width: 2359, height: 1146, fontSize: 112 },
 
   /**
-   * The plate, which Card Anvil wraps the rules text around. Its centre is the
-   * PSD's `Power / Toughness` ink centre.
+   * Covers the plate, because Card Anvil wraps the rules text around this box
+   * rather than around the plate image: from its art's left wing (x 2342) and
+   * top edge (y 3842). The text is centred in the box, so its centre, 2686,
+   * 3988.5, is where Proxyshop centres the P/T ink; that is why it runs a little
+   * past the plate's right edge, over the border.
    */
-  pt: { x: 2452, y: 3881, width: 468, height: 211, fontSize: 102 },
+  pt: { x: 2342, y: 3842, width: 688, height: 293, fontSize: 102 },
 
   /** The PSD's `Legal` group: white, in the black border under the frame. */
   collectorInfo: {
-    x: 323,
+    x: 326,
     y: 4039,
     width: 2000,
     height: 150,
