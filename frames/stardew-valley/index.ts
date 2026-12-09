@@ -2,6 +2,7 @@ import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import * as base from "./base";
 import { boxes, extraShortBoxes, shortBoxes } from "./boxes";
+import divider from "./divider/divider.png";
 import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
 import * as nickname from "./nickname";
@@ -14,8 +15,9 @@ import * as short from "./short";
  * with `frame-kit psd` from `psd-recipe.json`.
  *
  * The PSD divides the mana cost from the title with a bar at a fixed place,
- * which holds one symbol. The frame leaves it out and lets the cost run
- * right-aligned along the title bar instead.
+ * which holds one symbol. The frame draws that bar beside the cost instead
+ * (`manaSlot`), so it moves left as the cost widens and the cost runs
+ * right-aligned along the title bar. A card with no cost has no bar.
  *
  * The art is one colour scheme for every card, so each barrel maps every
  * colour to the same image. It is full art: the title bar, type line, rules
@@ -35,11 +37,38 @@ import * as short from "./short";
  * fonts.
  */
 
+/**
+ * The PSD's `Mana DIVIDER`, one white strip painted twice: the dark bar 15 px
+ * left of the cost, spanning the title bar's inner border, and its light
+ * bevel beside it, the tan's height.
+ */
+const manaDivider = [
+  {
+    src: divider,
+    x: -15,
+    y: 240,
+    width: 11,
+    height: 132,
+    color: "#9e4123",
+    manaSlot: true,
+  },
+  {
+    src: divider,
+    x: -26,
+    y: 251,
+    width: 11,
+    height: 110,
+    color: "#dc7f45",
+    manaSlot: true,
+  },
+] as const;
+
 const shared = {
   frameAssets: { base, pt, nickname },
   // An art pixel higher than the PSD puts it, over the title bar's dark
   // bottom edge, so the tab opens out of the bar as on the printed cards.
   nicknameConfig: { x: 275, y: 405 },
+  tintedImages: manaDivider,
 } satisfies Partial<LayoutConfig>;
 
 const regular: LayoutConfig = { ...shared, boxes };
