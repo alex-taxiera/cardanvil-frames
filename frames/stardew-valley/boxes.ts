@@ -85,7 +85,7 @@ export const boxes = {
   /** On the tab under the title, drawn only for nicknamed cards. */
   nicknameTitle: {
     x: 318,
-    y: 418,
+    y: 408,
     width: 404,
     height: 60,
     fontSize: 48, // 4 px pixels
