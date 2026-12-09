@@ -34,9 +34,10 @@ export const boxes = {
 
   /**
    * Right-aligned across the title bar, so a long cost grows left and the
-   * title shrinks to clear it. Symbols are drawn as tall as the box.
+   * title shrinks to clear it. Symbols are drawn as tall as the box. Its right
+   * edge keeps the PSD's 15 px inside the tan, the bar's gap on the left.
    */
-  mana: { x: 262, y: 262, width: 1665, height: 88, fontSize: 40 },
+  mana: { x: 262, y: 262, width: 1660, height: 88, fontSize: 40 },
   title: {
     x: 262,
     y: 251,
