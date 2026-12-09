@@ -81,9 +81,15 @@ const typeLineDash = {
 
 const shared = {
   frameAssets: { base, pt, nickname },
-  // An art pixel higher than the PSD puts it, over the title bar's dark
-  // bottom edge, so the tab opens out of the bar as on the printed cards.
-  nicknameConfig: { x: 275, y: 405 },
+  // The tab hugs the true name: its 44 px ends as drawn, and the middle,
+  // the same in every column, stretched to span the name an art pixel clear.
+  // It sits an art pixel higher than the PSD puts it, over the title bar's
+  // dark bottom edge, so it opens out of the bar as on the printed cards.
+  nicknameConfig: {
+    x: 275,
+    y: 405,
+    fitToName: { left: 44, right: 44, padding: 11 },
+  },
   tintedImages: manaDivider,
   typeLineDash,
 };
