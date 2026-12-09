@@ -19,6 +19,9 @@ import * as short from "./short";
  * (`manaSlot`), so it moves left as the cost widens and the cost runs
  * right-aligned along the title bar. A card with no cost has no bar.
  *
+ * The type line has the same bar in place of the em dash between its types
+ * and subtypes (`typeLineDash`), as the game's cards do.
+ *
  * The art is one colour scheme for every card, so each barrel maps every
  * colour to the same image. It is full art: the title bar, type line, rules
  * box and bottom band sit over the card's art, and the rules box is 70% opaque.
@@ -33,8 +36,8 @@ import * as short from "./short";
  * (https://fontstruct.com/fontstructions/show/1254619), shipped unmodified with
  * the designer's written permission. Its own licence (`font/license.txt`)
  * forbids redistribution, so that permission is what lets it ship; it covers
- * ASCII only, so a type line's dash and curly quotes fall back to Card Anvil's
- * fonts.
+ * ASCII only, so curly quotes, and a type line's dash where the bar is not
+ * drawn, fall back to Card Anvil's fonts.
  */
 
 /**
@@ -63,13 +66,27 @@ const manaDivider = [
   },
 ] as const;
 
+/**
+ * The PSD's `Set DIVIDER` in place of the type line's dash, the same strip
+ * painted twice: the light bevel the tan's height, and the dark bar beside it
+ * spanning the type bar's inner border. `y` is from the type box's top, so
+ * it fits each rules-box height.
+ */
+const typeLineDash = {
+  images: [
+    { src: divider, x: 0, y: -11, width: 11, height: 143, color: "#dc7f45" },
+    { src: divider, x: 11, y: -22, width: 11, height: 165, color: "#9e4123" },
+  ],
+} as const;
+
 const shared = {
   frameAssets: { base, pt, nickname },
   // An art pixel higher than the PSD puts it, over the title bar's dark
   // bottom edge, so the tab opens out of the bar as on the printed cards.
   nicknameConfig: { x: 275, y: 405 },
   tintedImages: manaDivider,
-} satisfies Partial<LayoutConfig>;
+  typeLineDash,
+};
 
 const regular: LayoutConfig = { ...shared, boxes };
 
