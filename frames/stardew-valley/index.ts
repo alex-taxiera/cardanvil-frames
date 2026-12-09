@@ -12,6 +12,10 @@ import * as short from "./short";
  * A pixel-art frame from the SDV half of "TMNT & SDV Pixel.psd", converted
  * with `frame-kit psd` from `psd-recipe.json`.
  *
+ * The PSD divides the mana cost from the title with a bar at a fixed place,
+ * which holds one symbol. The frame leaves it out and lets the cost run
+ * right-aligned along the title bar instead.
+ *
  * The art is one colour scheme for every card, so each barrel maps every
  * colour to the same image. It is full art: the title bar, type line, rules
  * box and bottom band sit over the card's art, and the rules box is 70% opaque.
