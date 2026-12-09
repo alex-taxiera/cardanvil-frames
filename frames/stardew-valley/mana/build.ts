@@ -8,208 +8,198 @@
  * coin's dark edge below it (`s`) and an icon, drawn one on another, each in a
  * color of the frame's choosing (see `manaSymbols.font` in `../index.ts`).
  *
- * Every glyph is drawn on one grid of 50 font units, 22 to the em. A face is
- * 18 pixels square, its edge two more below, and each glyph advances 20.
+ * Every glyph is drawn on one grid of 50 font units, 19 to the em. The face is
+ * a disc 15 pixels across, its edge two more below, and each glyph advances
+ * 17. An icon keeps to the 13 x 13 inside the disc, so at least a pixel of the
+ * disc's color shows all round it, as on the Stardew Valley Secret Lair cards.
  *
- * The art is redrawn from the Stardew Valley Secret Lair cards' symbols. The
- * digits, X, Y and Z are RRDome's, copied pixel for pixel from the frame's
- * "Stardew Valley" font (see `../font/readme.txt`).
+ * The icons are redrawn after those cards' symbols. The digits, X, Y and Z
+ * are RRDome's, from the frame's "Stardew Valley" font (see
+ * `../font/readme.txt`), each drawn as it is there, scaled up whole until it
+ * fills the inside of the disc.
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const UNIT = 50;
-const UNITS_PER_EM = 22 * UNIT;
-const ADVANCE = 20 * UNIT;
-const ASCENT = 880;
-const DESCENT = 220;
-/** The face's top, in font units: its 18 rows run down to -100. */
-const FACE_TOP = 800;
-const FACE = 18;
+const UNITS_PER_EM = 19 * UNIT;
+const ADVANCE = 17 * UNIT;
+const ASCENT = 800;
+const DESCENT = 150;
+/** Where the face's first column and top row start, in font units. */
+const FACE_LEFT = UNIT;
+const FACE_TOP = 700;
+const FACE = 15;
 
 /** One pixel row per string, top first: `#` is drawn, anything else is not. */
 type Art = readonly string[];
 
-/** A disc 18 pixels across, as each row's run of pixels. */
+/** The disc, as each row's first and last pixel. */
 const DISC_ROWS: readonly (readonly [number, number])[] = [
-  [6, 11],
-  [4, 13],
-  [3, 14],
-  [2, 15],
-  [1, 16],
-  [1, 16],
-  [0, 17],
-  [0, 17],
-  [0, 17],
-  [0, 17],
-  [0, 17],
-  [0, 17],
-  [1, 16],
-  [1, 16],
-  [2, 15],
-  [3, 14],
-  [4, 13],
-  [6, 11],
+  [5, 9],
+  [3, 11],
+  [2, 12],
+  [1, 13],
+  [1, 13],
+  [0, 14],
+  [0, 14],
+  [0, 14],
+  [0, 14],
+  [0, 14],
+  [1, 13],
+  [1, 13],
+  [2, 12],
+  [3, 11],
+  [5, 9],
 ];
 
-const disc: Art = DISC_ROWS.map(([from, to]) =>
-  Array.from({ length: FACE }, (_, x) =>
-    x >= from && x <= to ? "#" : ".",
-  ).join(""),
+function inDisc(x: number, y: number): boolean {
+  const row = DISC_ROWS[y];
+  return row !== undefined && x >= row[0] && x <= row[1];
+}
+
+/** Inside the disc by a pixel: the disc's color shows on all four sides. */
+function insideDisc(x: number, y: number): boolean {
+  return (
+    inDisc(x, y) &&
+    inDisc(x - 1, y) &&
+    inDisc(x + 1, y) &&
+    inDisc(x, y - 1) &&
+    inDisc(x, y + 1)
+  );
+}
+
+const disc: Art = Array.from({ length: FACE }, (_, y) =>
+  Array.from({ length: FACE }, (_, x) => (inDisc(x, y) ? "#" : ".")).join(""),
 );
 
 /** The coin's edge: the disc two pixels lower, where the disc does not cover it. */
 const edge: Art = Array.from({ length: FACE + 2 }, (_, y) =>
-  Array.from({ length: FACE }, (_, x) => {
-    const lower = DISC_ROWS[y - 2];
-    const face = DISC_ROWS[y];
-    const inLower = lower !== undefined && x >= lower[0] && x <= lower[1];
-    const inFace = face !== undefined && x >= face[0] && x <= face[1];
-    return inLower && !inFace ? "#" : ".";
-  }).join(""),
+  Array.from({ length: FACE }, (_, x) =>
+    inDisc(x, y - 2) && !inDisc(x, y) ? "#" : ".",
+  ).join(""),
 );
 
-/** The icons, each on the 18 x 18 face. */
+/** The icons, each on the 15 x 15 face. */
 const icons: Record<string, Art> = {
   w: [
-    "..................",
-    "........#.........",
-    "........#....#....",
-    ".........#..##....",
-    "..##.....#.#......",
-    "...#...####.......",
-    "....#.######......",
-    ".....########.....",
-    "...##########.##..",
-    ".##..##########...",
-    ".....########.....",
-    "......######.#....",
-    ".......####...#...",
-    "......#.#.....##..",
-    "....##..#.........",
-    "....#....#........",
-    ".........#........",
-    "..................",
+    "...............",
+    "......#........",
+    "......#....#...",
+    "..##...#..##...",
+    "...#...#.#.....",
+    "....#.###......",
+    ".....#####..##.",
+    "...#########...",
+    ".##..#####.....",
+    "......###.#....",
+    ".....#.#...#...",
+    "...##..#...##..",
+    "...#....#......",
+    "........#......",
+    "...............",
   ],
   u: [
-    "..................",
-    "..................",
-    ".........#........",
-    "........##........",
-    "........##........",
-    ".......####.......",
-    ".......####.......",
-    "......######......",
-    "......######......",
-    ".....########.....",
-    ".....######.#.....",
-    ".....######.#.....",
-    ".....########.....",
-    "......######......",
-    ".......####.......",
-    "..................",
-    "..................",
-    "..................",
+    "...............",
+    ".......#.......",
+    ".......#.......",
+    "......###......",
+    "......###......",
+    ".....#####.....",
+    ".....#####.....",
+    "....#######....",
+    "....#####.#....",
+    "....#####.#....",
+    "....#######....",
+    ".....#####.....",
+    "......###......",
+    "...............",
+    "...............",
   ],
   b: [
-    "..................",
-    "..................",
-    "......######......",
-    "....##########....",
-    "...############...",
-    "...############...",
-    "...############...",
-    "...##...##...##...",
-    "...##...##...##...",
-    "....####..####....",
-    ".....###..###.....",
-    "......######......",
-    "......#.##.#......",
-    "......######......",
-    ".......####.......",
-    "..................",
-    "..................",
-    "..................",
+    "...............",
+    ".....#####.....",
+    "...#########...",
+    "..###########..",
+    "..###########..",
+    "..###########..",
+    "..##...#...##..",
+    "..##...#...##..",
+    "...####.####...",
+    "....###.###....",
+    ".....#####.....",
+    ".....#.#.#.....",
+    ".....#####.....",
+    "...............",
+    "...............",
   ],
   r: [
-    "..................",
-    "........###.......",
-    "....##....###.....",
-    "...##...##..##....",
-    ".........#..##....",
-    "........##..###...",
-    "............####..",
-    ".......#.....###..",
-    ".....###...#.###..",
-    "....######..####..",
-    "...#######..###...",
-    "...########.##....",
-    "...############...",
-    "...###########....",
-    "....#########.....",
-    "......####........",
-    "..................",
-    "..................",
+    "...............",
+    ".....####......",
+    "...##....##....",
+    "..#....##..#...",
+    ".......#...##..",
+    "......##...###.",
+    "....#.....####.",
+    "...###...####..",
+    "..#####.#####..",
+    ".###########...",
+    "..##########...",
+    "..#########....",
+    "....#######....",
+    "......###......",
+    "...............",
   ],
   g: [
-    "..................",
-    "......######......",
-    "....##########....",
-    "...############...",
-    "..##############..",
-    "..##############..",
-    ".################.",
-    ".################.",
-    ".#######.########.",
-    ".####.###.#.#####.",
-    "..####.####.####..",
-    "....##..####..##..",
-    ".......####.......",
-    ".......####.......",
-    ".......####.......",
-    ".....########.....",
-    "..................",
-    "..................",
+    "...............",
+    ".....#####.....",
+    "...#########...",
+    "..###########..",
+    "..###########..",
+    ".#############.",
+    ".######.######.",
+    ".####.###.####.",
+    "..###.###.###..",
+    "...##.###.##...",
+    "......###......",
+    "......###......",
+    "....#######....",
+    "...............",
+    "...............",
   ],
   c: [
-    "..................",
-    "..................",
-    "........##........",
-    ".......####.......",
-    "......##..##......",
-    ".....##....##.....",
-    "....##......##....",
-    "...##...##...##...",
-    "..##...####...##..",
-    "..##...####...##..",
-    "...##...##...##...",
-    "....##......##....",
-    ".....##....##.....",
-    "......##..##......",
-    ".......####.......",
-    "........##........",
-    "..................",
-    "..................",
+    "...............",
+    ".......#.......",
+    "......###......",
+    ".....##.##.....",
+    "....##...##....",
+    "...##..#..##...",
+    "..##..###..##..",
+    ".##..#####..##.",
+    "..##..###..##..",
+    "...##..#..##...",
+    "....##...##....",
+    ".....##.##.....",
+    "......###......",
+    ".......#.......",
+    "...............",
   ],
   t: [
-    "..................",
-    "..................",
-    "..................",
-    "......###....#....",
-    "....########.#....",
-    "....##########....",
-    "....##....####....",
-    "...###....#####...",
-    "....##...#####....",
-    "....###...........",
-    "....###...........",
-    ".....###..........",
-    ".....###..........",
-    "......##..........",
-    "..................",
-    "..................",
-    "..................",
-    "..................",
+    "...............",
+    "...............",
+    "....#####......",
+    "...#######.#...",
+    "..###...#####..",
+    "..###....###...",
+    "..###.....#....",
+    "..###..........",
+    "...###.........",
+    "...###.........",
+    "....###........",
+    "....###........",
+    ".....##........",
+    "...............",
+    "...............",
   ],
 };
 
@@ -358,90 +348,8 @@ const letters: Record<string, Art> = {
   ],
 };
 
-/** `art` set side by side, one blank pixel between. */
-function beside(...arts: Art[]): Art {
-  const height = Math.max(...arts.map((art) => art.length));
-  return Array.from({ length: height }, (_, y) =>
-    arts.map((art) => art[y] ?? ".".repeat(art[0]?.length ?? 0)).join("."),
-  );
-}
-
-/** `art` centered on the face, its top on row `top`; left of center when odd. */
-function onFace(art: Art, top: number): Art {
-  const width = art[0]?.length ?? 0;
-  const left = Math.floor((FACE - width) / 2);
-  return Array.from({ length: FACE }, (_, y) => {
-    const row = art[y - top];
-    return row === undefined
-      ? ".".repeat(FACE)
-      : ".".repeat(left) + row + ".".repeat(FACE - left - width);
-  });
-}
-
-function letter(char: string): Art {
-  const art = letters[char];
-  if (!art) {
-    throw new Error(`No art for "${char}"`);
-  }
-  return art;
-}
-
-/**
- * The rows of each of RRDome's letters drawn twice to stand it 14 pixels
- * tall, nearly the disc's height: its straight strokes, so its diagonals keep
- * their steps.
- */
-const TALL_ROWS: Record<string, readonly number[]> = {
-  "0": [1, 2, 3, 4, 5],
-  "1": [2, 3, 4, 5, 6],
-  "2": [1, 2, 2, 3, 7],
-  "3": [1, 2, 5, 6, 7],
-  "4": [1, 2, 6, 7, 8],
-  "5": [1, 2, 4, 5, 6],
-  "6": [1, 2, 3, 5, 6],
-  "7": [1, 2, 4, 6, 7],
-  "8": [1, 2, 4, 5, 6],
-  "9": [1, 2, 3, 5, 6],
-  X: [0, 1, 7, 8],
-  Y: [0, 1, 7, 8],
-  Z: [1, 1, 7, 8],
-};
-
-/** RRDome's letter, stood 14 pixels tall (see `TALL_ROWS`). */
-function tall(char: string): Art {
-  const repeats = TALL_ROWS[char] ?? [];
-  return letter(char).flatMap((row, y) => [
-    row,
-    ...repeats.filter((repeat) => repeat === y).map(() => row),
-  ]);
-}
-
-/** A number's icon: its tall digits side by side, from the face's third row. */
-function numberIcon(value: number): Art {
-  return onFace(beside(...String(value).split("").map(tall)), 2);
-}
-
-/** Every glyph: the character it is typed as, and its art. */
-const glyphs: [string, Art][] = [
-  ["o", disc],
-  ["s", edge],
-  ...Object.entries(icons),
-  ...Array.from({ length: 10 }, (_, n): [string, Art] => [
-    String(n),
-    numberIcon(n),
-  ]),
-  // 10 to 20 as single letters, as Manadings has them: A is 10, K is 20.
-  ...Array.from({ length: 11 }, (_, n): [string, Art] => [
-    String.fromCharCode(0x41 + n),
-    numberIcon(10 + n),
-  ]),
-  ["x", onFace(tall("X"), 2)],
-  ["y", onFace(tall("Y"), 2)],
-  ["z", onFace(tall("Z"), 2)],
-];
-
 /* ------------------------------------------------------------------------ */
-/* The font file: a TrueType font of rectangles.                             */
+/* Pixels to outlines.                                                       */
 /* ------------------------------------------------------------------------ */
 
 interface Rect {
@@ -451,39 +359,46 @@ interface Rect {
   y1: number;
 }
 
+/** Where art is drawn: its pixels' size and its top left, in face pixels. */
+interface Placement {
+  size: number;
+  left: number;
+  top: number;
+}
+
+const ON_FACE: Placement = { size: 1, left: 0, top: 0 };
+
 /**
  * The art's pixels as rectangles in font units: each row's runs, a run merged
  * with the same run in the rows below it.
  */
-function rects(art: Art): Rect[] {
+function rects(art: Art, { size, left, top }: Placement = ON_FACE): Rect[] {
+  const width = art[0]?.length ?? 0;
   for (const row of art) {
-    if (row.length !== FACE) {
+    if (row.length !== width) {
       throw new Error(
-        `A row is ${String(row.length)} pixels, not ${String(FACE)}: "${row}"`,
+        `Rows of ${String(width)} and ${String(row.length)} pixels: "${row}"`,
       );
     }
   }
+  const unit = size * UNIT;
+  const x = (column: number) =>
+    Math.round(FACE_LEFT + left * UNIT + column * unit);
+  const y = (row: number) => Math.round(FACE_TOP - top * UNIT - row * unit);
   const open = new Map<string, Rect>();
   const done: Rect[] = [];
-  art.forEach((row, y) => {
+  art.forEach((line, row) => {
     const runs = new Set<string>();
-    for (const match of row.matchAll(/#+/g)) {
+    for (const match of line.matchAll(/#+/g)) {
       const from = match.index;
       const to = from + match[0].length;
       const key = `${String(from)}:${String(to)}`;
       runs.add(key);
-      const top = FACE_TOP - y * UNIT;
-      const below = top - UNIT;
       const rect = open.get(key);
       if (rect) {
-        rect.y0 = below;
+        rect.y0 = y(row + 1);
       } else {
-        open.set(key, {
-          x0: UNIT + from * UNIT,
-          x1: UNIT + to * UNIT,
-          y0: below,
-          y1: top,
-        });
+        open.set(key, { x0: x(from), x1: x(to), y0: y(row + 1), y1: y(row) });
       }
     }
     for (const [key, rect] of open) {
@@ -495,6 +410,112 @@ function rects(art: Art): Rect[] {
   });
   return [...done, ...open.values()];
 }
+
+/** An icon's outlines, once it is checked to keep inside the disc. */
+function icon(name: string, art: Art): Rect[] {
+  art.forEach((line, y) => {
+    for (const match of line.matchAll(/#/g)) {
+      if (!insideDisc(match.index, y)) {
+        throw new Error(
+          `"${name}" leaves no disc beside its pixel at (${String(match.index)}, ${String(y)})`,
+        );
+      }
+    }
+  });
+  return rects(art);
+}
+
+function letter(char: string): Art {
+  const art = letters[char];
+  if (!art) {
+    throw new Error(`No art for "${char}"`);
+  }
+  return art;
+}
+
+/** `arts` side by side, one blank pixel between. */
+function beside(...arts: Art[]): Art {
+  const height = Math.max(...arts.map((art) => art.length));
+  return Array.from({ length: height }, (_, y) =>
+    arts.map((art) => art[y] ?? ".".repeat(art[0]?.length ?? 0)).join("."),
+  );
+}
+
+/**
+ * `art` centered on the face at the largest size, in steps of a hundredth,
+ * that keeps every pixel inside the disc: as tall as the 13 pixels inside it
+ * at most, and less when its corners would reach the rim.
+ */
+function filling(art: Art): Rect[] {
+  const height = art.length;
+  const width = art[0]?.length ?? 0;
+  const center = FACE / 2;
+  const fits = (size: number) =>
+    art.every((line, row) =>
+      Array.from(line).every((pixel, column) => {
+        if (pixel !== "#") {
+          return true;
+        }
+        const x0 = center - (width * size) / 2 + column * size;
+        const y0 = center - (height * size) / 2 + row * size;
+        // Every face pixel this one covers, by more than a hair.
+        for (let y = Math.floor(y0 + 0.01); y < y0 + size - 0.01; y++) {
+          for (let x = Math.floor(x0 + 0.01); x < x0 + size - 0.01; x++) {
+            if (!insideDisc(x, y)) {
+              return false;
+            }
+          }
+        }
+        return true;
+      }),
+    );
+  for (
+    let hundredths = Math.floor((1300 / height) | 0);
+    hundredths > 0;
+    hundredths--
+  ) {
+    const size = hundredths / 100;
+    if (fits(size)) {
+      return rects(art, {
+        size,
+        left: center - (width * size) / 2,
+        top: center - (height * size) / 2,
+      });
+    }
+  }
+  throw new Error("Art too big for the face");
+}
+
+/** A number's icon: RRDome's digits side by side, filling the disc. */
+function numberIcon(value: number): Rect[] {
+  return filling(beside(...String(value).split("").map(letter)));
+}
+
+/** Every glyph: the character it is typed as, and its outlines. */
+const glyphs: [string, Rect[]][] = [
+  ["o", rects(disc)],
+  ["s", rects(edge)],
+  ...Object.entries(icons).map(([name, art]): [string, Rect[]] => [
+    name,
+    icon(name, art),
+  ]),
+  ...Array.from({ length: 10 }, (_, n): [string, Rect[]] => [
+    String(n),
+    numberIcon(n),
+  ]),
+  // 10 to 20 as single letters, as Manadings has them: A is 10, K is 20.
+  ...Array.from({ length: 11 }, (_, n): [string, Rect[]] => [
+    String.fromCharCode(0x41 + n),
+    numberIcon(10 + n),
+  ]),
+  ["x", filling(letter("X"))],
+  ["y", filling(letter("Y"))],
+  ["z", filling(letter("Z"))],
+];
+
+/* ------------------------------------------------------------------------ */
+/* The font file: a TrueType font of rectangles.                             */
+/* ------------------------------------------------------------------------ */
 
 /** Big-endian byte writer. */
 class Bytes {
@@ -669,7 +690,7 @@ function buildFont(): Uint8Array {
   const glyphList: Glyph[] = [
     { char: undefined, rects: [] }, // .notdef
     { char: " ", rects: [] },
-    ...glyphs.map(([char, art]) => ({ char, rects: rects(art) })),
+    ...glyphs.map(([char, outlines]) => ({ char, rects: outlines })),
   ];
   const all = glyphList.flatMap((g) => g.rects);
   const xMin = Math.min(...all.map((r) => r.x0));
