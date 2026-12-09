@@ -9,7 +9,8 @@
  * color of the frame's choosing (see `manaSymbols.font` in `../index.ts`).
  *
  * Every glyph is drawn on one grid of 50 font units, 22 to the em. A face is
- * 18 pixels square, its edge two more below, and each glyph advances 20.
+ * 18 pixels square, its edge two more below and one to the left, and each
+ * glyph advances 20.
  *
  * The art is redrawn from the Stardew Valley Secret Lair cards' symbols. The
  * digits, X, Y and Z are RRDome's, copied pixel for pixel from the frame's
@@ -58,12 +59,18 @@ const disc: Art = DISC_ROWS.map(([from, to]) =>
   ).join(""),
 );
 
-/** The coin's edge: the disc two pixels lower, where the disc does not cover it. */
+/**
+ * The coin's edge: the disc two pixels lower and one to the left, where the
+ * disc does not cover it. Drawn from one column left of the face's.
+ */
+const EDGE_LEFT = -1;
 const edge: Art = Array.from({ length: FACE + 2 }, (_, y) =>
-  Array.from({ length: FACE }, (_, x) => {
+  Array.from({ length: FACE - EDGE_LEFT }, (_, i) => {
+    const x = i + EDGE_LEFT;
     const lower = DISC_ROWS[y - 2];
     const face = DISC_ROWS[y];
-    const inLower = lower !== undefined && x >= lower[0] && x <= lower[1];
+    const inLower =
+      lower !== undefined && x >= lower[0] - 1 && x <= lower[1] - 1;
     const inFace = face !== undefined && x >= face[0] && x <= face[1];
     return inLower && !inFace ? "#" : ".";
   }).join(""),
@@ -386,15 +393,46 @@ function letter(char: string): Art {
   return art;
 }
 
-/** A number's icon: its digits side by side, set a row down from the top. */
-function numberIcon(value: number): Art {
-  return onFace(beside(...String(value).split("").map(letter)), 4);
+/**
+ * The rows of each of RRDome's letters drawn twice to stand it 14 pixels
+ * tall, nearly the disc's height: its straight strokes, so its diagonals keep
+ * their steps.
+ */
+const TALL_ROWS: Record<string, readonly number[]> = {
+  "0": [1, 2, 3, 4, 5],
+  "1": [2, 3, 4, 5, 6],
+  "2": [1, 2, 2, 3, 7],
+  "3": [1, 2, 5, 6, 7],
+  "4": [1, 2, 6, 7, 8],
+  "5": [1, 2, 4, 5, 6],
+  "6": [1, 2, 3, 5, 6],
+  "7": [1, 2, 4, 6, 7],
+  "8": [1, 2, 4, 5, 6],
+  "9": [1, 2, 3, 5, 6],
+  X: [0, 1, 7, 8],
+  Y: [0, 1, 7, 8],
+  Z: [1, 1, 7, 8],
+};
+
+/** RRDome's letter, stood 14 pixels tall (see `TALL_ROWS`). */
+function tall(char: string): Art {
+  const repeats = TALL_ROWS[char] ?? [];
+  return letter(char).flatMap((row, y) => [
+    row,
+    ...repeats.filter((repeat) => repeat === y).map(() => row),
+  ]);
 }
 
-/** Every glyph: the character it is typed as, and its art. */
-const glyphs: [string, Art][] = [
+/** A number's icon: its tall digits side by side, from the face's third row. */
+function numberIcon(value: number): Art {
+  return onFace(beside(...String(value).split("").map(tall)), 2);
+}
+
+/** Every glyph: the character it is typed as, its art, and the face column
+ * its art starts at when not the first. */
+const glyphs: [string, Art, number?][] = [
   ["o", disc],
-  ["s", edge],
+  ["s", edge, EDGE_LEFT],
   ...Object.entries(icons),
   ...Array.from({ length: 10 }, (_, n): [string, Art] => [
     String(n),
@@ -405,9 +443,9 @@ const glyphs: [string, Art][] = [
     String.fromCharCode(0x41 + n),
     numberIcon(10 + n),
   ]),
-  ["x", onFace(letter("X"), 4)],
-  ["y", onFace(letter("Y"), 4)],
-  ["z", onFace(letter("Z"), 4)],
+  ["x", onFace(tall("X"), 2)],
+  ["y", onFace(tall("Y"), 2)],
+  ["z", onFace(tall("Z"), 2)],
 ];
 
 /* ------------------------------------------------------------------------ */
@@ -423,13 +461,14 @@ interface Rect {
 
 /**
  * The art's pixels as rectangles in font units: each row's runs, a run merged
- * with the same run in the rows below it.
+ * with the same run in the rows below it. `left` is the face column the
+ * art's first is.
  */
-function rects(art: Art): Rect[] {
+function rects(art: Art, left = 0): Rect[] {
   for (const row of art) {
-    if (row.length !== FACE) {
+    if (row.length !== FACE - left) {
       throw new Error(
-        `A row is ${String(row.length)} pixels, not ${String(FACE)}: "${row}"`,
+        `A row is ${String(row.length)} pixels, not ${String(FACE - left)}: "${row}"`,
       );
     }
   }
@@ -449,8 +488,8 @@ function rects(art: Art): Rect[] {
         rect.y0 = below;
       } else {
         open.set(key, {
-          x0: UNIT + from * UNIT,
-          x1: UNIT + to * UNIT,
+          x0: UNIT + (left + from) * UNIT,
+          x1: UNIT + (left + to) * UNIT,
           y0: below,
           y1: top,
         });
@@ -639,7 +678,7 @@ function buildFont(): Uint8Array {
   const glyphList: Glyph[] = [
     { char: undefined, rects: [] }, // .notdef
     { char: " ", rects: [] },
-    ...glyphs.map(([char, art]) => ({ char, rects: rects(art) })),
+    ...glyphs.map(([char, art, left]) => ({ char, rects: rects(art, left) })),
   ];
   const all = glyphList.flatMap((g) => g.rects);
   const xMin = Math.min(...all.map((r) => r.x0));
