@@ -9,8 +9,7 @@
  * color of the frame's choosing (see `manaSymbols.font` in `../index.ts`).
  *
  * Every glyph is drawn on one grid of 50 font units, 22 to the em. A face is
- * 18 pixels square, its edge two more below and one to the left, and each
- * glyph advances 20.
+ * 18 pixels square, its edge two more below, and each glyph advances 20.
  *
  * The art is redrawn from the Stardew Valley Secret Lair cards' symbols. The
  * digits, X, Y and Z are RRDome's, copied pixel for pixel from the frame's
@@ -59,18 +58,12 @@ const disc: Art = DISC_ROWS.map(([from, to]) =>
   ).join(""),
 );
 
-/**
- * The coin's edge: the disc two pixels lower and one to the left, where the
- * disc does not cover it. Drawn from one column left of the face's.
- */
-const EDGE_LEFT = -1;
+/** The coin's edge: the disc two pixels lower, where the disc does not cover it. */
 const edge: Art = Array.from({ length: FACE + 2 }, (_, y) =>
-  Array.from({ length: FACE - EDGE_LEFT }, (_, i) => {
-    const x = i + EDGE_LEFT;
+  Array.from({ length: FACE }, (_, x) => {
     const lower = DISC_ROWS[y - 2];
     const face = DISC_ROWS[y];
-    const inLower =
-      lower !== undefined && x >= lower[0] - 1 && x <= lower[1] - 1;
+    const inLower = lower !== undefined && x >= lower[0] && x <= lower[1];
     const inFace = face !== undefined && x >= face[0] && x <= face[1];
     return inLower && !inFace ? "#" : ".";
   }).join(""),
@@ -428,11 +421,10 @@ function numberIcon(value: number): Art {
   return onFace(beside(...String(value).split("").map(tall)), 2);
 }
 
-/** Every glyph: the character it is typed as, its art, and the face column
- * its art starts at when not the first. */
-const glyphs: [string, Art, number?][] = [
+/** Every glyph: the character it is typed as, and its art. */
+const glyphs: [string, Art][] = [
   ["o", disc],
-  ["s", edge, EDGE_LEFT],
+  ["s", edge],
   ...Object.entries(icons),
   ...Array.from({ length: 10 }, (_, n): [string, Art] => [
     String(n),
@@ -461,14 +453,13 @@ interface Rect {
 
 /**
  * The art's pixels as rectangles in font units: each row's runs, a run merged
- * with the same run in the rows below it. `left` is the face column the
- * art's first is.
+ * with the same run in the rows below it.
  */
-function rects(art: Art, left = 0): Rect[] {
+function rects(art: Art): Rect[] {
   for (const row of art) {
-    if (row.length !== FACE - left) {
+    if (row.length !== FACE) {
       throw new Error(
-        `A row is ${String(row.length)} pixels, not ${String(FACE - left)}: "${row}"`,
+        `A row is ${String(row.length)} pixels, not ${String(FACE)}: "${row}"`,
       );
     }
   }
@@ -488,8 +479,8 @@ function rects(art: Art, left = 0): Rect[] {
         rect.y0 = below;
       } else {
         open.set(key, {
-          x0: UNIT + (left + from) * UNIT,
-          x1: UNIT + (left + to) * UNIT,
+          x0: UNIT + from * UNIT,
+          x1: UNIT + to * UNIT,
           y0: below,
           y1: top,
         });
@@ -678,7 +669,7 @@ function buildFont(): Uint8Array {
   const glyphList: Glyph[] = [
     { char: undefined, rects: [] }, // .notdef
     { char: " ", rects: [] },
-    ...glyphs.map(([char, art, left]) => ({ char, rects: rects(art, left) })),
+    ...glyphs.map(([char, art]) => ({ char, rects: rects(art) })),
   ];
   const all = glyphList.flatMap((g) => g.rects);
   const xMin = Math.min(...all.map((r) => r.x0));
