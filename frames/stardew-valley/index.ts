@@ -5,6 +5,7 @@ import { boxes, extraShortBoxes, shortBoxes } from "./boxes";
 import divider from "./divider/divider.png";
 import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
+import stardewValleyMana from "./mana/stardew-valley-mana.ttf";
 import * as nickname from "./nickname";
 import preview from "./preview.png";
 import * as pt from "./pt";
@@ -38,6 +39,9 @@ import * as short from "./short";
  * forbids redistribution, so that permission is what lets it ship; it covers
  * ASCII only, so curly quotes, and a type line's dash where the bar is not
  * drawn, fall back to Card Anvil's fonts.
+ *
+ * Mana symbols are pixel coins from the frame's own font, built from the art
+ * in `mana/build.ts` (see `manaSymbols` below).
  */
 
 /**
@@ -79,6 +83,62 @@ const typeLineDash = {
   ],
 } as const;
 
+/** The coins' colors: a face per mana color, an edge and an icon for all. */
+const coin = {
+  W: "#f4ecbe",
+  U: "#9bcfe1",
+  B: "#a99aa8",
+  R: "#e57f4c",
+  G: "#209c67",
+  C: "#e9ddd3",
+  edge: "#85381a",
+  icon: "#16140c",
+} as const;
+
+/** A coin: its face in `face`, its edge, and `icon` (a glyph) over both. */
+function coinSymbol(face: string, icon: string) {
+  return [
+    { text: "o", color: face },
+    { text: "s", color: coin.edge },
+    { text: icon, color: coin.icon },
+  ];
+}
+
+/**
+ * The symbols `mana/stardew-valley-mana.ttf` draws, as `mana/build.ts` types
+ * them: the five colors and colorless, tap and untap, X, Y and Z, and the
+ * numbers 0 to 20 (10 to 20 as the letters A to K). Any other symbol is Card
+ * Anvil's own.
+ */
+const manaSymbols = {
+  // Card Anvil's own symbols as usual. Named, too, because the published
+  // frame-kit does not type `font` yet (contract 1.16), and an object with
+  // only fields its type does not know fails the check.
+  style: "filled" as const,
+  font: {
+    family: "Stardew Valley Mana",
+    symbols: {
+      "{W}": coinSymbol(coin.W, "w"),
+      "{U}": coinSymbol(coin.U, "u"),
+      "{B}": coinSymbol(coin.B, "b"),
+      "{R}": coinSymbol(coin.R, "r"),
+      "{G}": coinSymbol(coin.G, "g"),
+      "{C}": coinSymbol(coin.C, "c"),
+      "{T}": coinSymbol(coin.C, "t"),
+      "{Q}": coinSymbol(coin.C, "q"),
+      "{X}": coinSymbol(coin.C, "x"),
+      "{Y}": coinSymbol(coin.C, "y"),
+      "{Z}": coinSymbol(coin.C, "z"),
+      ...Object.fromEntries(
+        Array.from({ length: 21 }, (_, n) => [
+          `{${String(n)}}`,
+          coinSymbol(coin.C, n < 10 ? String(n) : String.fromCharCode(55 + n)),
+        ]),
+      ),
+    },
+  },
+};
+
 const shared = {
   frameAssets: { base, pt, nickname },
   // The tab hugs the true name: its 44 px ends as drawn, and the middle,
@@ -92,6 +152,7 @@ const shared = {
   },
   tintedImages: manaDivider,
   typeLineDash,
+  manaSymbols,
 };
 
 const regular: LayoutConfig = { ...shared, boxes };
@@ -120,6 +181,7 @@ export const stardewValleyFrame = {
       src: stardewValleyFont,
       postScriptName: "StardewValley",
     },
+    { family: "Stardew Valley Mana", src: stardewValleyMana },
   ],
   config: {
     canvas: { width: 2187, height: 2975 },
