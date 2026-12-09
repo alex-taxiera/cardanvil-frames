@@ -83,11 +83,16 @@ export const boxes = {
   /** Where the P/T plate was cut from the sheet (see report.json). */
   ptImage: { x: 1586, y: 2483 },
 
-  /** On the tab under the title, drawn only for nicknamed cards. */
+  /**
+   * The true name on the tab under the title, drawn only for nicknamed cards.
+   * The tab is fitted to the name (`fitToName` in `index.ts`), starting a
+   * tab's end and an art pixel left of it, and can grow as far as the title
+   * bar; the name shrinks past that.
+   */
   nicknameTitle: {
-    x: 318,
+    x: 330,
     y: 408,
-    width: 404,
+    width: 1530,
     height: 60,
     fontSize: 48, // 4 px pixels
     fontFamily,
