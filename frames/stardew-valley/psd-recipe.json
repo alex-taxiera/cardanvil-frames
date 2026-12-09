@@ -24,7 +24,6 @@
       "each": "heights",
       "show": [
         "SDV/Top Frame/Title",
-        "SDV/Top Frame/Mana DIVIDER",
         "SDV/{F}/Typebox",
         "SDV/{F}/Rulesbox",
         "SDV/{F}/Rules back",

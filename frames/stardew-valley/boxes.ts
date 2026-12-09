@@ -22,12 +22,15 @@ export const boxes = {
   /** Full art: the frame's boxes sit over it. */
   art: { x: 0, y: 0, width: 2187, height: 2975 },
 
-  /** The cell right of the title's divider: room for about one symbol. */
-  mana: { x: 1819, y: 251, width: 119, height: 110, fontSize: 40 },
+  /**
+   * Right-aligned across the title bar, so a long cost grows left and the
+   * title shrinks to clear it. Symbols are drawn as tall as the box.
+   */
+  mana: { x: 262, y: 262, width: 1665, height: 88, fontSize: 40 },
   title: {
     x: 262,
     y: 251,
-    width: 1520,
+    width: 1665,
     height: 110,
     fontSize: 76,
     color: ink,
