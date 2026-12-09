@@ -51,16 +51,16 @@ export const boxes = {
    * title shrinks to clear it. Its right edge keeps the PSD's 15 px inside
    * the tan, the bar's gap on the left.
    *
-   * A symbol's em is the box's height, and the coins are drawn 22 pixels to
-   * the em, so at 121 each coin pixel is 5.5 px, half an art pixel, as the
-   * printed cards draw them. The coins have an edge of their own, so no drop
-   * shadow.
+   * A symbol's em is the box's height, and the coins are drawn 19 pixels to
+   * the em, so at 128 a coin's 15 pixel disc is 101 px across, as on the
+   * printed cards, centered on the title bar. The coins have an edge of their
+   * own, so no drop shadow.
    */
   mana: {
     x: 262,
-    y: 246,
+    y: 242,
     width: 1660,
-    height: 121,
+    height: 128,
     fontSize: 40,
     shadow: false,
   },
