@@ -37,7 +37,9 @@ import * as short from "./short";
 
 const shared = {
   frameAssets: { base, pt, nickname },
-  nicknameConfig: { x: 275, y: 416 },
+  // An art pixel higher than the PSD puts it, over the title bar's dark
+  // bottom edge, so the tab opens out of the bar as on the printed cards.
+  nicknameConfig: { x: 275, y: 405 },
 } satisfies Partial<LayoutConfig>;
 
 const regular: LayoutConfig = { ...shared, boxes };
