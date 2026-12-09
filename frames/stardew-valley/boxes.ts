@@ -18,6 +18,16 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
 /** Dark brown, the frame's bottom band: reads on the tan fills. */
 const ink = "#4e1c01";
 
+/** RRDome's "Stardew Valley", shipped by the frame (see `index.ts`). */
+const fontFamily = "Stardew Valley";
+
+/*
+ * The font is drawn on a grid of 16 to the em, so at 12n pt each of its pixels
+ * is n canvas px square: 84 is 7 px, 60 is 5. Sizes are kept to multiples of
+ * 12, which keeps its edges on the canvas's pixels unless the renderer shrinks
+ * the text to fit.
+ */
+
 export const boxes = {
   /** Full art: the frame's boxes sit over it. */
   art: { x: 0, y: 0, width: 2187, height: 2975 },
@@ -32,7 +42,8 @@ export const boxes = {
     y: 251,
     width: 1665,
     height: 110,
-    fontSize: 76,
+    fontSize: 84, // 7 px pixels
+    fontFamily,
     color: ink,
   },
 
@@ -41,7 +52,8 @@ export const boxes = {
     y: 1684,
     width: 1520,
     height: 121,
-    fontSize: 70,
+    fontSize: 84, // 7 px pixels
+    fontFamily,
     color: ink,
   },
   /** The cell right of the type line's divider. */
@@ -52,7 +64,8 @@ export const boxes = {
     y: 1895,
     width: 1640,
     height: 630,
-    fontSize: 76,
+    fontSize: 60, // 5 px pixels
+    fontFamily,
     color: ink,
   },
 
@@ -62,7 +75,8 @@ export const boxes = {
     y: 2527,
     width: 264,
     height: 88,
-    fontSize: 64,
+    fontSize: 84, // 7 px pixels
+    fontFamily,
     color: ink,
   },
   /** Where the P/T plate was cut from the sheet (see report.json). */
@@ -74,7 +88,8 @@ export const boxes = {
     y: 418,
     width: 404,
     height: 60,
-    fontSize: 40,
+    fontSize: 48, // 4 px pixels
+    fontFamily,
     color: ink,
     textAlign: "left",
   },
