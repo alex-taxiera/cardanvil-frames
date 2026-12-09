@@ -28,6 +28,20 @@ const fontFamily = "Stardew Valley";
  * the text to fit.
  */
 
+/*
+ * Box fields of frame-kit contract 1.16, which the published 0.10.0 does not
+ * type yet: spread in, as a literal's own unknown keys fail its type check.
+ * Inline them once this repository takes the kit that has them.
+ */
+
+/** Flavor in the frame's font too, slanted like reminder text, as it has no
+ * italic. */
+const flavorInFont = { flavorFontFamily: fontFamily };
+
+/** Upright, as the printed cards set the true name under a nickname, rather
+ * than the slant the font gets for want of an italic. */
+const upright = { fontStyle: "normal" } as const;
+
 export const boxes = {
   /** Full art: the frame's boxes sit over it. */
   art: { x: 0, y: 0, width: 2187, height: 2975 },
@@ -67,6 +81,7 @@ export const boxes = {
     height: 630,
     fontSize: 60, // 5 px pixels
     fontFamily,
+    ...flavorInFont,
     color: ink,
   },
 
@@ -96,6 +111,7 @@ export const boxes = {
     height: 60,
     fontSize: 48, // 4 px pixels
     fontFamily,
+    ...upright,
     color: ink,
     textAlign: "left",
   },
