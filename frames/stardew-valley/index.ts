@@ -3,6 +3,7 @@ import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 import * as base from "./base";
 import { boxes, extraShortBoxes, shortBoxes } from "./boxes";
 import * as extraShort from "./extra-short";
+import stardewValleyFont from "./font/stardew-valley.otf";
 import * as nickname from "./nickname";
 import preview from "./preview.png";
 import * as pt from "./pt";
@@ -26,8 +27,12 @@ import * as short from "./short";
  * Its three rules-box heights are the `frameVariant` setting: `normal` is the
  * PSD's `R Frame`, `short` its `S Frame` and `extra-short` its `XS Frame`.
  *
- * The PSD's text is flattened, so its fonts are unknown; the frame uses Card
- * Anvil's.
+ * Text is set in "Stardew Valley" by RRDome
+ * (https://fontstruct.com/fontstructions/show/1254619), shipped unmodified with
+ * the designer's written permission. Its own licence (`font/license.txt`)
+ * forbids redistribution, so that permission is what lets it ship; it covers
+ * ASCII only, so a type line's dash and curly quotes fall back to Card Anvil's
+ * fonts.
  */
 
 const shared = {
@@ -51,9 +56,17 @@ const extraShortLayout: LayoutConfig = {
 
 export const stardewValleyFrame = {
   name: "Stardew Valley",
-  description: "A pixel-art frame inspired by Stardew Valley.",
+  description:
+    'A pixel-art frame inspired by Stardew Valley. Font: "Stardew Valley" by RRDome (fontstruct.com/fontstructions/show/1254619), included with permission.',
   previewImage: preview,
   tags: ["Custom"],
+  fonts: [
+    {
+      family: "Stardew Valley",
+      src: stardewValleyFont,
+      postScriptName: "StardewValley",
+    },
+  ],
   config: {
     canvas: { width: 2187, height: 2975 },
     layouts: {
