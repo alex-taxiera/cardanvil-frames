@@ -147,7 +147,6 @@ export const boxes = {
     fontFamily,
     ...upright,
     color: ink,
-    ...shadowed(4),
     textAlign: "left",
   },
 
