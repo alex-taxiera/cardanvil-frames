@@ -15,8 +15,11 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  * `fontSize` is in points, not pixels; the renderer converts.
  */
 
-/** Dark brown, the frame's bottom band: reads on the tan fills. */
-const ink = "#4e1c01";
+/** Near-black with a little brown, as the printed cards' text measures. */
+const ink = "#160800";
+
+/** The game's own text shadow, a warm orange under its dark text. */
+const shadowColor = "#dd9454";
 
 /** RRDome's "Stardew Valley", shipped by the frame (see `index.ts`). */
 const fontFamily = "Stardew Valley";
@@ -41,6 +44,21 @@ const flavorInFont = { flavorFontFamily: fontFamily };
 /** Upright, as the printed cards set the true name under a nickname, rather
  * than the slant the font gets for want of an italic. */
 const upright = { fontStyle: "normal" } as const;
+
+/**
+ * The printed cards' text shadow: the text again in orange, one of the font's
+ * pixels left and one down, `px` canvas px at the box's size. On by
+ * `textShadow` rather than `shadow`, so the rules text gets it too, and so an
+ * app that cannot color it draws none rather than a black one.
+ */
+function shadowed(px: number) {
+  return {
+    textShadow: true,
+    shadowColor,
+    shadowOffsetX: -px,
+    shadowOffsetY: px,
+  };
+}
 
 export const boxes = {
   /** Full art: the frame's boxes sit over it. */
@@ -72,6 +90,7 @@ export const boxes = {
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
   },
 
   type: {
@@ -82,6 +101,7 @@ export const boxes = {
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
   },
   /** The cell right of the type line's divider. */
   setSymbol: { x: 1830, y: 1695, width: 96, height: 99 },
@@ -95,6 +115,7 @@ export const boxes = {
     fontFamily,
     ...flavorInFont,
     color: ink,
+    ...shadowed(5),
   },
 
   /** Only drawn on cards that have power and toughness. */
@@ -106,6 +127,7 @@ export const boxes = {
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
   },
   /** Where the P/T plate was cut from the sheet (see report.json). */
   ptImage: { x: 1586, y: 2483 },
@@ -125,6 +147,7 @@ export const boxes = {
     fontFamily,
     ...upright,
     color: ink,
+    ...shadowed(4),
     textAlign: "left",
   },
 
