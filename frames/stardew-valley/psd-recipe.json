@@ -1,0 +1,53 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "stardew-valley",
+  "tables": {
+    "heights": [
+      { "v": "base", "F": "R Frame", "div": "SDV/R Frame/Set DIVIDER" },
+      { "v": "short", "F": "S Frame", "div": "SDV/S Frame/Set DIVIDER" },
+      { "v": "extra-short", "F": "XS Frame", "div": "SDV/XS Frame/Typebox" }
+    ]
+  },
+  "baseline": {
+    "hide": ["REFERENCES", "TMNT", "Background"],
+    "clear": [
+      "SDV",
+      "SDV/Top Frame",
+      "SDV/R Frame",
+      "SDV/S Frame",
+      "SDV/XS Frame"
+    ]
+  },
+  "renders": [
+    {
+      "name": "frame/{v}",
+      "each": "heights",
+      "show": [
+        "SDV/Top Frame/Title",
+        "SDV/{F}/Typebox",
+        "SDV/{F}/Rulesbox",
+        "SDV/{F}/Rules back",
+        "{div}",
+        "SDV/Bottom"
+      ]
+    },
+    { "name": "pt", "show": ["SDV/P/T Box"] },
+    { "name": "nickname", "show": ["SDV/Top Frame/Nickname Deco"] }
+  ],
+  "post": {
+    "frameDir": "frames/stardew-valley",
+    "canvas": [2187, 2975],
+    "sheets": [
+      {
+        "from": "frame/{v}",
+        "to": "{v}/frame.png",
+        "each": "heights",
+        "artWindow": false
+      }
+    ],
+    "crops": [
+      { "from": "pt", "to": "pt/pt.png", "group": "pt" },
+      { "from": "nickname", "to": "nickname/nickname.png", "group": "nickname" }
+    ]
+  }
+}
