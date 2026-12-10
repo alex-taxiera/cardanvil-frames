@@ -47,14 +47,16 @@ const upright = { fontStyle: "normal" } as const;
 
 /**
  * The printed cards' text shadow: the text again in orange, one of the font's
- * pixels left and one down, `px` canvas px at the box's size. On by
- * `textShadow` rather than `shadow`, so the rules text gets it too, and so an
- * app that cannot color it draws none rather than a black one.
+ * pixels left and one down, `px` canvas px at the box's size, and a block, so
+ * it fills the step between the two and hugs the letter. On by `textShadow`
+ * rather than `shadow`, so the rules text gets it too, and so an app that
+ * cannot color it draws none rather than a black one.
  */
 function shadowed(px: number) {
   return {
     textShadow: true,
     shadowColor,
+    shadowStyle: "block" as const,
     shadowOffsetX: -px,
     shadowOffsetY: px,
   };
