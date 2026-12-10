@@ -29,6 +29,11 @@ const fontFamily = "Stardew Valley";
  * is n canvas px square: 84 is 7 px, 60 is 5. Sizes are kept to multiples of
  * 12, which keeps its edges on the canvas's pixels unless the renderer shrinks
  * the text to fit.
+ *
+ * The font leaves one of its pixels after each letter, which the shadow, a
+ * pixel to the left, fills. The shadowed boxes add one more (`letterSpacing`,
+ * at the box's size and shrinking with the text), so a pixel stays clear
+ * between letters as on the printed cards.
  */
 
 /*
@@ -93,6 +98,7 @@ export const boxes = {
     fontFamily,
     color: ink,
     ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
 
   type: {
@@ -104,6 +110,7 @@ export const boxes = {
     fontFamily,
     color: ink,
     ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
   /** The cell right of the type line's divider. */
   setSymbol: { x: 1830, y: 1695, width: 96, height: 99 },
@@ -113,11 +120,12 @@ export const boxes = {
     y: 1895,
     width: 1640,
     height: 630,
-    fontSize: 60, // 5 px pixels
+    fontSize: 84, // 7 px pixels, as the title; long text shrinks from here
     fontFamily,
     ...flavorInFont,
     color: ink,
-    ...shadowed(5),
+    ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
 
   /** Only drawn on cards that have power and toughness. */
@@ -130,6 +138,7 @@ export const boxes = {
     fontFamily,
     color: ink,
     ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
   /** Where the P/T plate was cut from the sheet (see report.json). */
   ptImage: { x: 1586, y: 2483 },
