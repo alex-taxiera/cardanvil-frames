@@ -15,8 +15,11 @@ import { type CardBoxes } from "@cardanvil/frame-kit";
  * `fontSize` is in points, not pixels; the renderer converts.
  */
 
-/** Dark brown, the frame's bottom band: reads on the tan fills. */
-const ink = "#4e1c01";
+/** Near-black with a little brown, as the printed cards' text measures. */
+const ink = "#160800";
+
+/** The game's own text shadow, a warm orange under its dark text. */
+const shadowColor = "#dd9454";
 
 /** RRDome's "Stardew Valley", shipped by the frame (see `index.ts`). */
 const fontFamily = "Stardew Valley";
@@ -26,7 +29,57 @@ const fontFamily = "Stardew Valley";
  * is n canvas px square: 84 is 7 px, 60 is 5. Sizes are kept to multiples of
  * 12, which keeps its edges on the canvas's pixels unless the renderer shrinks
  * the text to fit.
+ *
+ * The font leaves one of its pixels after each letter, which the shadow, a
+ * pixel to the left, fills. The shadowed boxes add one more (`letterSpacing`,
+ * at the box's size and shrinking with the text), so a pixel stays clear
+ * between letters as on the printed cards.
  */
+
+/*
+ * Box fields of frame-kit contract 1.16, which the published 0.10.0 does not
+ * type yet: spread in, as a literal's own unknown keys fail its type check.
+ * Inline them once this repository takes the kit that has them.
+ */
+
+/** Flavor in the frame's font too, slanted like reminder text, as it has no
+ * italic. */
+const flavorInFont = { flavorFontFamily: fontFamily };
+
+/** The mana box's height, a symbol's em. */
+const manaHeight = 128;
+
+/**
+ * The coin's dark edge, as the mana cost's symbol shadow: the disc again, two
+ * of its pixels (19 to the em) straight down. Rules text shadows the coin as
+ * it does the letters instead.
+ */
+const coinEdge = {
+  shadowColor: "#85381a",
+  shadowOffsetX: 0,
+  shadowOffsetY: (2 * manaHeight) / 19,
+};
+
+/** Upright, as the printed cards set the true name under a nickname, rather
+ * than the slant the font gets for want of an italic. */
+const upright = { fontStyle: "normal" } as const;
+
+/**
+ * The printed cards' text shadow: the text again in orange, one of the font's
+ * pixels left and one down, `px` canvas px at the box's size, and a block, so
+ * it fills the step between the two and hugs the letter. On by `textShadow`
+ * rather than `shadow`, so the rules text gets it too, and so an app that
+ * cannot color it draws none rather than a black one.
+ */
+function shadowed(px: number) {
+  return {
+    textShadow: true,
+    shadowColor,
+    shadowStyle: "block" as const,
+    shadowOffsetX: -px,
+    shadowOffsetY: px,
+  };
+}
 
 export const boxes = {
   /** Full art: the frame's boxes sit over it. */
@@ -34,9 +87,21 @@ export const boxes = {
 
   /**
    * Right-aligned across the title bar, so a long cost grows left and the
-   * title shrinks to clear it. Symbols are drawn as tall as the box.
+   * title shrinks to clear it. Its right edge keeps the PSD's 15 px inside
+   * the tan, the bar's gap on the left.
+   *
+   * A symbol's em is the box's height, and the coins are drawn 19 pixels to
+   * the em, so at 128 a coin's 15 pixel disc is 101 px across, as on the
+   * printed cards, centered on the title bar. Its shadow is the coin's edge.
    */
-  mana: { x: 262, y: 262, width: 1665, height: 88, fontSize: 40 },
+  mana: {
+    x: 262,
+    y: 242,
+    width: 1660,
+    height: manaHeight,
+    fontSize: 40,
+    ...coinEdge,
+  },
   title: {
     x: 262,
     y: 251,
@@ -45,6 +110,8 @@ export const boxes = {
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
 
   type: {
@@ -55,6 +122,8 @@ export const boxes = {
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
   /** The cell right of the type line's divider. */
   setSymbol: { x: 1830, y: 1695, width: 96, height: 99 },
@@ -64,32 +133,48 @@ export const boxes = {
     y: 1895,
     width: 1640,
     height: 630,
-    fontSize: 60, // 5 px pixels
+    fontSize: 84, // 7 px pixels, as the title; long text shrinks from here
     fontFamily,
+    ...flavorInFont,
     color: ink,
+    ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
 
-  /** Only drawn on cards that have power and toughness. */
+  /**
+   * Only drawn on cards that have power and toughness. The whole plate, as
+   * `ptImage` places it, not only its tan: rules text wraps around this box,
+   * and the plate's border reaches 42 px up into the rules box. The tan is
+   * centered in the plate, so the numbers are centered on it as before.
+   */
   pt: {
-    x: 1630,
-    y: 2527,
-    width: 264,
-    height: 88,
+    x: 1586,
+    y: 2483,
+    width: 352,
+    height: 176,
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
+    ...shadowed(7),
+    letterSpacing: 7, // a font pixel
   },
   /** Where the P/T plate was cut from the sheet (see report.json). */
   ptImage: { x: 1586, y: 2483 },
 
-  /** On the tab under the title, drawn only for nicknamed cards. */
+  /**
+   * The true name on the tab under the title, drawn only for nicknamed cards.
+   * The tab is fitted to the name (`fitToName` in `index.ts`), starting a
+   * tab's end and an art pixel left of it, and can grow as far as the title
+   * bar; the name shrinks past that.
+   */
   nicknameTitle: {
-    x: 318,
+    x: 330,
     y: 408,
-    width: 404,
+    width: 1530,
     height: 60,
     fontSize: 48, // 4 px pixels
     fontFamily,
+    ...upright,
     color: ink,
     textAlign: "left",
   },

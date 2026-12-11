@@ -2,8 +2,10 @@ import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import * as base from "./base";
 import { boxes, extraShortBoxes, shortBoxes } from "./boxes";
+import divider from "./divider/divider.png";
 import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
+import stardewValleyMana from "./mana/stardew-valley-mana.ttf";
 import * as nickname from "./nickname";
 import preview from "./preview.png";
 import * as pt from "./pt";
@@ -14,8 +16,12 @@ import * as short from "./short";
  * with `frame-kit psd` from `psd-recipe.json`.
  *
  * The PSD divides the mana cost from the title with a bar at a fixed place,
- * which holds one symbol. The frame leaves it out and lets the cost run
- * right-aligned along the title bar instead.
+ * which holds one symbol. The frame draws that bar beside the cost instead
+ * (`manaSlot`), so it moves left as the cost widens and the cost runs
+ * right-aligned along the title bar. A card with no cost has no bar.
+ *
+ * The type line has the same bar in place of the em dash between its types
+ * and subtypes (`typeLineDash`), as the game's cards do.
  *
  * The art is one colour scheme for every card, so each barrel maps every
  * colour to the same image. It is full art: the title bar, type line, rules
@@ -31,16 +37,126 @@ import * as short from "./short";
  * (https://fontstruct.com/fontstructions/show/1254619), shipped unmodified with
  * the designer's written permission. Its own licence (`font/license.txt`)
  * forbids redistribution, so that permission is what lets it ship; it covers
- * ASCII only, so a type line's dash and curly quotes fall back to Card Anvil's
- * fonts.
+ * ASCII only, so curly quotes, and a type line's dash where the bar is not
+ * drawn, fall back to Card Anvil's fonts.
+ *
+ * Mana symbols are pixel coins from the frame's own font, built from the art
+ * in `mana/build.ts` (see `manaSymbols` below).
  */
+
+/**
+ * The PSD's `Mana DIVIDER`, one white strip painted twice: the dark bar 15 px
+ * left of the cost, spanning the title bar's inner border, and its light
+ * bevel beside it, the tan's height.
+ */
+const manaDivider = [
+  {
+    src: divider,
+    x: -15,
+    y: 240,
+    width: 11,
+    height: 132,
+    color: "#9e4123",
+    manaSlot: true,
+  },
+  {
+    src: divider,
+    x: -26,
+    y: 251,
+    width: 11,
+    height: 110,
+    color: "#dc7f45",
+    manaSlot: true,
+  },
+] as const;
+
+/**
+ * The PSD's `Set DIVIDER` in place of the type line's dash, the same strip
+ * painted twice: the light bevel the tan's height, and the dark bar beside it
+ * spanning the type bar's inner border. `y` is from the type box's top, so
+ * it fits each rules-box height.
+ */
+const typeLineDash = {
+  images: [
+    { src: divider, x: 0, y: -11, width: 11, height: 143, color: "#dc7f45" },
+    { src: divider, x: 11, y: -22, width: 11, height: 165, color: "#9e4123" },
+  ],
+} as const;
+
+/** The coins' colors: a face per mana color, and an icon for all. The edge is
+ * the mana cost's shadow (`mana` in `boxes.ts`). */
+const coin = {
+  W: "#f4ecbe",
+  U: "#9bcfe1",
+  B: "#a99aa8",
+  R: "#e57f4c",
+  G: "#209c67",
+  C: "#e9ddd3",
+  icon: "#16140c",
+} as const;
+
+/**
+ * A coin: its face in `face`, and `icon` (a glyph) over it. The face takes the
+ * shadow: the dark edge in a mana cost, and in rules text the letters' orange
+ * block.
+ */
+function coinSymbol(face: string, icon: string) {
+  return [
+    { text: "o", color: face },
+    { text: icon, color: coin.icon },
+  ];
+}
+
+/**
+ * The symbols `mana/stardew-valley-mana.ttf` draws, as `mana/build.ts` types
+ * them: the five colors and colorless, tap and untap, X, Y and Z, and the
+ * numbers 0 to 20 (10 to 20 as the letters A to K). Any other symbol is Card
+ * Anvil's own.
+ */
+const manaSymbols = {
+  // Card Anvil's own symbols as usual. Named, too, because the published
+  // frame-kit does not type `font` yet (contract 1.16), and an object with
+  // only fields its type does not know fails the check.
+  style: "filled" as const,
+  font: {
+    family: "Stardew Valley Mana",
+    symbols: {
+      "{W}": coinSymbol(coin.W, "w"),
+      "{U}": coinSymbol(coin.U, "u"),
+      "{B}": coinSymbol(coin.B, "b"),
+      "{R}": coinSymbol(coin.R, "r"),
+      "{G}": coinSymbol(coin.G, "g"),
+      "{C}": coinSymbol(coin.C, "c"),
+      "{T}": coinSymbol(coin.C, "t"),
+      "{Q}": coinSymbol(coin.C, "q"),
+      "{X}": coinSymbol(coin.C, "x"),
+      "{Y}": coinSymbol(coin.C, "y"),
+      "{Z}": coinSymbol(coin.C, "z"),
+      ...Object.fromEntries(
+        Array.from({ length: 21 }, (_, n) => [
+          `{${String(n)}}`,
+          coinSymbol(coin.C, n < 10 ? String(n) : String.fromCharCode(55 + n)),
+        ]),
+      ),
+    },
+  },
+};
 
 const shared = {
   frameAssets: { base, pt, nickname },
-  // An art pixel higher than the PSD puts it, over the title bar's dark
-  // bottom edge, so the tab opens out of the bar as on the printed cards.
-  nicknameConfig: { x: 275, y: 405 },
-} satisfies Partial<LayoutConfig>;
+  // The tab hugs the true name: its 44 px ends as drawn, and the middle,
+  // the same in every column, stretched to span the name an art pixel clear.
+  // It sits an art pixel higher than the PSD puts it, over the title bar's
+  // dark bottom edge, so it opens out of the bar as on the printed cards.
+  nicknameConfig: {
+    x: 275,
+    y: 405,
+    fitToName: { left: 44, right: 44, padding: 11 },
+  },
+  tintedImages: manaDivider,
+  typeLineDash,
+  manaSymbols,
+};
 
 const regular: LayoutConfig = { ...shared, boxes };
 
@@ -68,6 +184,7 @@ export const stardewValleyFrame = {
       src: stardewValleyFont,
       postScriptName: "StardewValley",
     },
+    { family: "Stardew Valley Mana", src: stardewValleyMana },
   ],
   config: {
     canvas: { width: 2187, height: 2975 },
