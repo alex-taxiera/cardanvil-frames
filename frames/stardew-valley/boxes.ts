@@ -46,6 +46,20 @@ const fontFamily = "Stardew Valley";
  * italic. */
 const flavorInFont = { flavorFontFamily: fontFamily };
 
+/** The mana box's height, a symbol's em. */
+const manaHeight = 128;
+
+/**
+ * The coin's dark edge, as the mana cost's symbol shadow: the disc again, two
+ * of its pixels (19 to the em) straight down. Rules text shadows the coin as
+ * it does the letters instead.
+ */
+const coinEdge = {
+  shadowColor: "#85381a",
+  shadowOffsetX: 0,
+  shadowOffsetY: (2 * manaHeight) / 19,
+};
+
 /** Upright, as the printed cards set the true name under a nickname, rather
  * than the slant the font gets for want of an italic. */
 const upright = { fontStyle: "normal" } as const;
@@ -78,16 +92,15 @@ export const boxes = {
    *
    * A symbol's em is the box's height, and the coins are drawn 19 pixels to
    * the em, so at 128 a coin's 15 pixel disc is 101 px across, as on the
-   * printed cards, centered on the title bar. The coins have an edge of their
-   * own, so no drop shadow.
+   * printed cards, centered on the title bar. Its shadow is the coin's edge.
    */
   mana: {
     x: 262,
     y: 242,
     width: 1660,
-    height: 128,
+    height: manaHeight,
     fontSize: 40,
-    shadow: false,
+    ...coinEdge,
   },
   title: {
     x: 262,

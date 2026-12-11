@@ -83,7 +83,8 @@ const typeLineDash = {
   ],
 } as const;
 
-/** The coins' colors: a face per mana color, an edge and an icon for all. */
+/** The coins' colors: a face per mana color, and an icon for all. The edge is
+ * the mana cost's shadow (`mana` in `boxes.ts`). */
 const coin = {
   W: "#f4ecbe",
   U: "#9bcfe1",
@@ -91,15 +92,17 @@ const coin = {
   R: "#e57f4c",
   G: "#209c67",
   C: "#e9ddd3",
-  edge: "#85381a",
   icon: "#16140c",
 } as const;
 
-/** A coin: its face in `face`, its edge, and `icon` (a glyph) over both. */
+/**
+ * A coin: its face in `face`, and `icon` (a glyph) over it. The face takes the
+ * shadow: the dark edge in a mana cost, and in rules text the letters' orange
+ * block.
+ */
 function coinSymbol(face: string, icon: string) {
   return [
     { text: "o", color: face },
-    { text: "s", color: coin.edge },
     { text: icon, color: coin.icon },
   ];
 }
