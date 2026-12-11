@@ -4,14 +4,17 @@
  *
  *     node frames/stardew-valley/mana/build.ts
  *
- * The font is layered, the way Manadings is: each symbol is a disc (`o`), the
- * coin's dark edge below it (`s`) and an icon, drawn one on another, each in a
- * color of the frame's choosing (see `manaSymbols.font` in `../index.ts`).
+ * The font is layered, the way Manadings is: each symbol is a disc (`o`) and
+ * an icon over it, each in a color of the frame's choosing (see
+ * `manaSymbols.font` in `../index.ts`). The coin's dark edge in a mana cost is
+ * the disc's shadow, two pixels straight down (the `mana` box in
+ * `../boxes.ts`), so rules text can shadow the coin as it does the letters.
  *
  * Every glyph is drawn on one grid of 50 font units, 19 to the em. The face is
- * a disc 15 pixels across, its edge two more below, and each glyph advances
- * 17. An icon keeps to the 13 x 13 inside the disc, so at least a pixel of the
- * disc's color shows all round it, as on the Stardew Valley Secret Lair cards.
+ * a disc 15 pixels across, with room for its edge two more below, and each
+ * glyph advances 17. An icon keeps to the 13 x 13 inside the disc, so at least
+ * a pixel of the disc's color shows all round it, as on the Stardew Valley
+ * Secret Lair cards.
  *
  * The icons are redrawn after those cards' symbols. The digits, X, Y and Z
  * are RRDome's, from the frame's "Stardew Valley" font (see
@@ -71,13 +74,6 @@ function insideDisc(x: number, y: number): boolean {
 
 const disc: Art = Array.from({ length: FACE }, (_, y) =>
   Array.from({ length: FACE }, (_, x) => (inDisc(x, y) ? "#" : ".")).join(""),
-);
-
-/** The coin's edge: the disc two pixels lower, where the disc does not cover it. */
-const edge: Art = Array.from({ length: FACE + 2 }, (_, y) =>
-  Array.from({ length: FACE }, (_, x) =>
-    inDisc(x, y - 2) && !inDisc(x, y) ? "#" : ".",
-  ).join(""),
 );
 
 /** The icons, each on the 15 x 15 face. */
@@ -494,7 +490,6 @@ function numberIcon(value: number): Rect[] {
 /** Every glyph: the character it is typed as, and its outlines. */
 const glyphs: [string, Rect[]][] = [
   ["o", rects(disc)],
-  ["s", rects(edge)],
   ...Object.entries(icons).map(([name, art]): [string, Rect[]] => [
     name,
     icon(name, art),
