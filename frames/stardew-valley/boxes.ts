@@ -141,12 +141,17 @@ export const boxes = {
     letterSpacing: 7, // a font pixel
   },
 
-  /** Only drawn on cards that have power and toughness. */
+  /**
+   * Only drawn on cards that have power and toughness. The whole plate, as
+   * `ptImage` places it, not only its tan: rules text wraps around this box,
+   * and the plate's border reaches 42 px up into the rules box. The tan is
+   * centered in the plate, so the numbers are centered on it as before.
+   */
   pt: {
-    x: 1630,
-    y: 2527,
-    width: 264,
-    height: 88,
+    x: 1586,
+    y: 2483,
+    width: 352,
+    height: 176,
     fontSize: 84, // 7 px pixels
     fontFamily,
     color: ink,
