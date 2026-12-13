@@ -60,10 +60,6 @@ const coinEdge = {
   shadowOffsetY: (2 * manaHeight) / 19,
 };
 
-/** Upright, as the printed cards set the true name under a nickname, rather
- * than the slant the font gets for want of an italic. */
-const upright = { fontStyle: "normal" } as const;
-
 /**
  * The printed cards' text shadow: the text again in orange, one of the font's
  * pixels left and one down, `px` canvas px at the box's size, and a block, so
@@ -174,7 +170,6 @@ export const boxes = {
     height: 60,
     fontSize: 48, // 4 px pixels
     fontFamily,
-    ...upright,
     color: ink,
     textAlign: "left",
   },
