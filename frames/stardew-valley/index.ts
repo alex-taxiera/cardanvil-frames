@@ -175,9 +175,9 @@ const extraShortLayout: LayoutConfig = {
 export const stardewValleyFrame = {
   name: "Stardew Valley",
   description:
-    'A pixel-art frame inspired by Stardew Valley. Font: "Stardew Valley" by RRDome (fontstruct.com/fontstructions/show/1254619), included with permission.',
+    'The Stardew Valley Secret lair showcase frame. Font: "Stardew Valley" by RRDome.',
   previewImage: preview,
-  tags: ["Custom"],
+  tags: ["Showcase", "Stardew Valley"],
   fonts: [
     {
       family: "Stardew Valley",
