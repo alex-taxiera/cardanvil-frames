@@ -7,7 +7,7 @@ import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
 import stardewValleyMana from "./mana/stardew-valley-mana.ttf";
 import * as nickname from "./nickname";
-import preview from "./preview.png";
+import preview from "./preview.jpeg";
 import * as pt from "./pt";
 import * as short from "./short";
 
