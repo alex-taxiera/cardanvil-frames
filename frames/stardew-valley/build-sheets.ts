@@ -44,25 +44,33 @@ const PX = 11;
 /**
  * The P/T tab on the textless creature sheet, where the P/T plate goes on the
  * others (`ptImage` in `boxes.ts`), one character an art pixel: the true
- * name's tab, as wide as the plate and its tan, 8 art pixels, as tall as the
- * plate's. Its top is open, so it opens out of the bar above it, and its
- * sides step in to a rounded bottom. Kept in step with the `pt` box of
- * `textlessCreatureBoxes` in `boxes.ts`.
+ * name's tab, as wide as the plate. Its top is open, so it opens out of the
+ * bar above it, and its sides step in to a rounded bottom. Inside, as on the
+ * plate, a bevel rings the tan, an art pixel in from each of its corners, and
+ * the tan is 10 art pixels tall, as the bar's is. Kept in step with the `pt`
+ * box of `textlessCreatureBoxes` in `boxes.ts`.
  */
 const PT_TAB = { x: 1586, y: 2483 };
 const PT_TAB_ART = [
-  ...Array.from({ length: 7 }, () => `abc${"d".repeat(26)}cba`),
+  `abc${"d".repeat(26)}cba`,
+  `abcdd${"e".repeat(22)}ddcba`,
+  ...Array.from({ length: 8 }, () => `abcd${"e".repeat(24)}dcba`),
+  `abcdd${"e".repeat(22)}ddcba`,
   `abbc${"d".repeat(24)}cbba`,
   ` abb${"c".repeat(24)}bba `,
   `  a${"b".repeat(26)}a  `,
   `   ${"a".repeat(26)}   `,
 ];
-/** The true name's tab's colors: its outline, the two borders and its tan. */
+/**
+ * The true name's tab's colors, its outline, two borders and tan, and the
+ * plate's bevel.
+ */
 const PT_TAB_COLORS: Record<string, readonly number[]> = {
   a: [0x63, 0x15, 0x16],
   b: [0xeb, 0x83, 0x2d],
   c: [0xce, 0x61, 0x2b],
-  d: [0xf5, 0xc0, 0x7c],
+  d: [0xda, 0x80, 0x4b],
+  e: [0xf5, 0xc0, 0x7c],
 };
 /**
  * Where the textless sheets put the title bar as the type line: ending where
