@@ -1,7 +1,18 @@
-import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
+import {
+  type CardBoxes,
+  type Frame,
+  type LayoutConfig,
+} from "@cardanvil/frame-kit";
 
 import * as base from "./base";
-import { boxes, extraShortBoxes, mediumBoxes, shortBoxes } from "./boxes";
+import {
+  boxes,
+  extraShortBoxes,
+  mediumBoxes,
+  shortBoxes,
+  textlessBoxes,
+  textlessCreatureBoxes,
+} from "./boxes";
 import divider from "./divider/divider.png";
 import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
@@ -11,6 +22,8 @@ import * as nickname from "./nickname";
 import preview from "./preview.jpeg";
 import * as pt from "./pt";
 import * as short from "./short";
+import * as textlessSheet from "./textless";
+import * as textlessCreatureSheet from "./textless/creature";
 
 /**
  * A pixel-art frame from the SDV half of "TMNT & SDV Pixel.psd", converted
@@ -35,8 +48,12 @@ import * as short from "./short";
  * `frameVariant` setting: `normal` is the PSD's `R Frame` (Rites of
  * Flourishing), `short` its `S Frame` (Sol Ring) and `extra-short` its
  * `XS Frame` (the Food token). The PSD has no `medium` (The Welcoming
- * Committee): `medium/build.ts` builds that sheet from the `R Frame`'s, so
+ * Committee): `build-sheets.ts` builds that sheet from the `R Frame`'s, so
  * re-exporting the PSD does not update it.
+ *
+ * The same setting offers `textless`, which has no rules box and the title
+ * bar as its type line. The PSD has no textless sheets either, so
+ * `build-sheets.ts` builds them too.
  *
  * A token is the same card with its title centered, as it has no cost.
  *
@@ -188,37 +205,86 @@ const shared = {
  */
 const tokenTitleNudge = 11;
 
+/** A box set with a title, as every one here has. */
+type TitledBoxes = CardBoxes & { title: NonNullable<CardBoxes["title"]> };
+
+function centeredTitle(set: TitledBoxes): TitledBoxes {
+  return {
+    ...set,
+    title: {
+      ...set.title,
+      x: set.title.x + 2 * tokenTitleNudge,
+      width: set.title.width - 2 * tokenTitleNudge,
+      textAlign: "center",
+    },
+  };
+}
+
 /**
- * A rules-box height's layouts: a card's, and a token's, which centers the
- * title across the whole bar. `drawsSetDivider` for a sheet without one.
+ * A layout for a card, and the same for a token, which centers the title
+ * across the whole bar.
+ */
+function withToken(
+  card: LayoutConfig & { boxes: TitledBoxes; creatureBoxes?: TitledBoxes },
+) {
+  const token: LayoutConfig = {
+    ...card,
+    boxes: centeredTitle(card.boxes),
+    ...(card.creatureBoxes && {
+      creatureBoxes: centeredTitle(card.creatureBoxes),
+    }),
+  };
+  return { normal: card, token };
+}
+
+/**
+ * A rules-box height's layouts, from its sheet and boxes. `drawsSetDivider`
+ * for a sheet without one.
  */
 function rulesBoxHeight(
   sheet: typeof base,
   heightBoxes: typeof boxes,
   { drawsSetDivider = false } = {},
 ) {
-  const card: LayoutConfig = {
+  return withToken({
     ...shared,
     boxes: heightBoxes,
     frameAssets: { ...shared.frameAssets, base: sheet },
     tintedImages: drawsSetDivider
       ? [...manaDivider, ...setDivider(heightBoxes)]
       : manaDivider,
-  };
-  const token: LayoutConfig = {
-    ...card,
-    boxes: {
-      ...heightBoxes,
-      title: {
-        ...heightBoxes.title,
-        x: heightBoxes.title.x + 2 * tokenTitleNudge,
-        width: heightBoxes.title.width - 2 * tokenTitleNudge,
-        textAlign: "center",
-      },
-    },
-  };
-  return { normal: card, token };
+  });
 }
+
+/**
+ * The type line's dash on the textless sheets, whose type line is the title
+ * bar: painted as the cost's divider is (`manaDivider`), the light strip the
+ * tan's height and the dark one from the bevel above to the bevel below.
+ */
+const titleBarDash = {
+  images: [
+    { src: divider, x: 0, y: 0, width: 11, height: 110, color: "#dc7f45" },
+    { src: divider, x: 11, y: -11, width: 11, height: 132, color: "#9e4123" },
+  ],
+} as const;
+
+/**
+ * No rules box, and the title bar as the type line (see `build-sheets.ts`).
+ * A card with power and toughness takes the creature sheet, the P/T plate
+ * painted in under a higher type line, and `creatureBoxes`; the app then
+ * leaves out the plate it would draw from `frameAssets.pt`.
+ */
+const textless = withToken({
+  ...shared,
+  boxes: textlessBoxes,
+  creatureBoxes: textlessCreatureBoxes,
+  frameAssets: {
+    ...shared.frameAssets,
+    base: textlessSheet,
+    creature: textlessCreatureSheet,
+  },
+  typeLineDash: titleBarDash,
+});
 
 export const stardewValleyFrame = {
   name: "Stardew Valley",
@@ -243,6 +309,7 @@ export const stardewValleyFrame = {
       "extra-short": rulesBoxHeight(extraShort, extraShortBoxes, {
         drawsSetDivider: true,
       }),
+      textless,
     },
   },
   templateSettings: {
@@ -250,7 +317,7 @@ export const stardewValleyFrame = {
       type: "select",
       label: "Rules Box Height",
       defaultValue: "normal",
-      options: ["normal", "medium", "short", "extra-short"],
+      options: ["normal", "medium", "short", "extra-short", "textless"],
     },
   },
 } as const satisfies Frame;
