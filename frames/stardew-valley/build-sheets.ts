@@ -44,12 +44,14 @@ const PX = 11;
 /**
  * The P/T tab on the textless creature sheet, where the P/T plate goes on the
  * others (`ptImage` in `boxes.ts`), one character an art pixel: the true
- * name's tab, 32 x 16 as the plate is. Its top is open, so it opens out of the
- * bar above it, and its sides step in to a rounded bottom.
+ * name's tab, as wide as the plate and its tan, 8 art pixels, as tall as the
+ * plate's. Its top is open, so it opens out of the bar above it, and its
+ * sides step in to a rounded bottom. Kept in step with the `pt` box of
+ * `textlessCreatureBoxes` in `boxes.ts`.
  */
 const PT_TAB = { x: 1586, y: 2483 };
 const PT_TAB_ART = [
-  ...Array.from({ length: 12 }, () => `abc${"d".repeat(26)}cba`),
+  ...Array.from({ length: 7 }, () => `abc${"d".repeat(26)}cba`),
   `abbc${"d".repeat(24)}cbba`,
   ` abb${"c".repeat(24)}bba `,
   `  a${"b".repeat(26)}a  `,
