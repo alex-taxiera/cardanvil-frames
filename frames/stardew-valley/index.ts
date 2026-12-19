@@ -90,6 +90,20 @@ const typeLineDash = {
   ],
 } as const;
 
+/**
+ * The PSD's `Set DIVIDER` before the set symbol's cell, painted as the type
+ * line's dash is, with its light bevel at `x: 1796`. The other sheets have it
+ * painted in; the PSD's `XS Frame` leaves it out, though the printed Food token
+ * has it, so the extra-short height draws it here.
+ */
+function setDivider(heightBoxes: typeof boxes) {
+  return typeLineDash.images.map((image) => ({
+    ...image,
+    x: 1796 + image.x,
+    y: heightBoxes.type.y + image.y,
+  }));
+}
+
 /** The coins' colors: a face per mana color, and an icon for all. The edge is
  * the mana cost's shadow (`mana` in `boxes.ts`). */
 const coin = {
@@ -176,13 +190,20 @@ const tokenTitleNudge = 11;
 
 /**
  * A rules-box height's layouts: a card's, and a token's, which centers the
- * title across the whole bar.
+ * title across the whole bar. `drawsSetDivider` for a sheet without one.
  */
-function rulesBoxHeight(sheet: typeof base, heightBoxes: typeof boxes) {
+function rulesBoxHeight(
+  sheet: typeof base,
+  heightBoxes: typeof boxes,
+  { drawsSetDivider = false } = {},
+) {
   const card: LayoutConfig = {
     ...shared,
     boxes: heightBoxes,
     frameAssets: { ...shared.frameAssets, base: sheet },
+    tintedImages: drawsSetDivider
+      ? [...manaDivider, ...setDivider(heightBoxes)]
+      : manaDivider,
   };
   const token: LayoutConfig = {
     ...card,
@@ -219,7 +240,9 @@ export const stardewValleyFrame = {
     alternateLayouts: {
       medium: rulesBoxHeight(medium, mediumBoxes),
       short: rulesBoxHeight(short, shortBoxes),
-      "extra-short": rulesBoxHeight(extraShort, extraShortBoxes),
+      "extra-short": rulesBoxHeight(extraShort, extraShortBoxes, {
+        drawsSetDivider: true,
+      }),
     },
   },
   templateSettings: {

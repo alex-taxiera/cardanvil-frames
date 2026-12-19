@@ -208,5 +208,8 @@ export const mediumBoxes = lowered(110);
 /** The PSD's `S Frame`: type line and rules box 285 px lower. */
 export const shortBoxes = lowered(285);
 
-/** The PSD's `XS Frame`: 395 px lower, and no divider before the set symbol. */
+/**
+ * The PSD's `XS Frame`: 395 px lower. Its sheet has no divider before the set
+ * symbol, so the layout draws one (`setDivider` in `index.ts`).
+ */
 export const extraShortBoxes = lowered(395);
