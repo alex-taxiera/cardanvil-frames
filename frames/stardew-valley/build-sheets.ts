@@ -47,14 +47,14 @@ const PX = 11;
  * name's tab, as wide as the plate. Its top is open, so it opens out of the
  * bar above it, and its sides step in to a rounded bottom. Inside, as on the
  * plate, a bevel rings the tan, an art pixel in from each of its corners, and
- * the tan is 10 art pixels tall, as the bar's is. Kept in step with the `pt`
+ * the tan is 8 art pixels tall, as the plate's is. Kept in step with the `pt`
  * box of `textlessCreatureBoxes` in `boxes.ts`.
  */
 const PT_TAB = { x: 1586, y: 2483 };
 const PT_TAB_ART = [
   `abc${"d".repeat(26)}cba`,
   `abcdd${"e".repeat(22)}ddcba`,
-  ...Array.from({ length: 8 }, () => `abcd${"e".repeat(24)}dcba`),
+  ...Array.from({ length: 6 }, () => `abcd${"e".repeat(24)}dcba`),
   `abcdd${"e".repeat(22)}ddcba`,
   `abbc${"d".repeat(24)}cbba`,
   ` abb${"c".repeat(24)}bba `,
