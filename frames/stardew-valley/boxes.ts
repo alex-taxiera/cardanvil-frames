@@ -238,12 +238,10 @@ export const textlessBoxes = textlessAt(2384);
 /**
  * Textless with power and toughness: the type line 110 px higher, and under
  * it a tab like the true name's, where `ptImage` puts the P/T plate on the
- * other sheets and as wide (see `build-sheets.ts`). The tab's top is open and
- * below its tan, 88 px as the plate's is, are three art pixels of border, so
- * the P/T is centered on the tan. The tab ends where the type line does
- * without power and toughness.
+ * other sheets and as wide (see `build-sheets.ts`). A bevel an art pixel deep
+ * rings its tan, 110 px as the bar's is, and the P/T is centered on the tan.
  */
 export const textlessCreatureBoxes = {
   ...textlessAt(2274),
-  pt: { ...boxes.pt, height: 88 },
+  pt: { ...boxes.pt, y: boxes.pt.y + 11, height: 110 },
 } satisfies CardBoxes;
