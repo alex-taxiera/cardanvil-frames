@@ -1,11 +1,12 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import * as base from "./base";
-import { boxes, extraShortBoxes, shortBoxes } from "./boxes";
+import { boxes, extraShortBoxes, mediumBoxes, shortBoxes } from "./boxes";
 import divider from "./divider/divider.png";
 import * as extraShort from "./extra-short";
 import stardewValleyFont from "./font/stardew-valley.otf";
 import stardewValleyMana from "./mana/stardew-valley-mana.ttf";
+import * as medium from "./medium";
 import * as nickname from "./nickname";
 import preview from "./preview.jpeg";
 import * as pt from "./pt";
@@ -30,8 +31,12 @@ import * as short from "./short";
  * The PSD is 2187 x 2975, the usual sheet at about 804 DPI, and the frame
  * declares that canvas rather than resampling the pixel art.
  *
- * Its three rules-box heights are the `frameVariant` setting: `normal` is the
- * PSD's `R Frame`, `short` its `S Frame` and `extra-short` its `XS Frame`.
+ * Its four rules-box heights, as the Secret Lair prints them, are the
+ * `frameVariant` setting: `normal` is the PSD's `R Frame` (Rites of
+ * Flourishing), `short` its `S Frame` (Sol Ring) and `extra-short` its
+ * `XS Frame` (the Food token). The PSD has no `medium` (The Welcoming
+ * Committee): `medium/build.ts` builds that sheet from the `R Frame`'s, so
+ * re-exporting the PSD does not update it.
  *
  * Text is set in "Stardew Valley" by RRDome
  * (https://fontstruct.com/fontstructions/show/1254619), shipped unmodified with
@@ -158,19 +163,15 @@ const shared = {
   manaSymbols,
 };
 
-const regular: LayoutConfig = { ...shared, boxes };
-
-const shortLayout: LayoutConfig = {
-  ...shared,
-  boxes: shortBoxes,
-  frameAssets: { ...shared.frameAssets, base: short },
-};
-
-const extraShortLayout: LayoutConfig = {
-  ...shared,
-  boxes: extraShortBoxes,
-  frameAssets: { ...shared.frameAssets, base: extraShort },
-};
+/** A rules-box height's layouts. */
+function rulesBoxHeight(sheet: typeof base, heightBoxes: typeof boxes) {
+  const card: LayoutConfig = {
+    ...shared,
+    boxes: heightBoxes,
+    frameAssets: { ...shared.frameAssets, base: sheet },
+  };
+  return { normal: card };
+}
 
 export const stardewValleyFrame = {
   name: "Stardew Valley",
@@ -188,12 +189,11 @@ export const stardewValleyFrame = {
   ],
   config: {
     canvas: { width: 2187, height: 2975 },
-    layouts: {
-      normal: regular,
-    },
+    layouts: rulesBoxHeight(base, boxes),
     alternateLayouts: {
-      short: { normal: shortLayout },
-      "extra-short": { normal: extraShortLayout },
+      medium: rulesBoxHeight(medium, mediumBoxes),
+      short: rulesBoxHeight(short, shortBoxes),
+      "extra-short": rulesBoxHeight(extraShort, extraShortBoxes),
     },
   },
   templateSettings: {
@@ -201,7 +201,7 @@ export const stardewValleyFrame = {
       type: "select",
       label: "Rules Box Height",
       defaultValue: "normal",
-      options: ["normal", "short", "extra-short"],
+      options: ["normal", "medium", "short", "extra-short"],
     },
   },
 } as const satisfies Frame;

@@ -185,8 +185,8 @@ export const boxes = {
   },
 } satisfies CardBoxes;
 
-/** How far the short variants move the type line and rules box down. */
-function lowered(by: number): CardBoxes {
+/** How far the shorter variants move the type line and rules box down. */
+function lowered(by: number): typeof boxes {
   return {
     ...boxes,
     type: { ...boxes.type, y: boxes.type.y + by },
@@ -198,6 +198,12 @@ function lowered(by: number): CardBoxes {
     },
   };
 }
+
+/**
+ * The Welcoming Committee's height, which the PSD does not draw (see
+ * `medium/build.ts`): type line and rules box 110 px lower.
+ */
+export const mediumBoxes = lowered(110);
 
 /** The PSD's `S Frame`: type line and rules box 285 px lower. */
 export const shortBoxes = lowered(285);
