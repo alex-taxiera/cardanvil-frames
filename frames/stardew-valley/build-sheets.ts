@@ -1,7 +1,6 @@
 /*
  * Builds the sheets the PSD does not draw, from `base/frame.png` (its
- * `R Frame`) and `pt/pt.png`. Run it after either changes, and commit them
- * all:
+ * `R Frame`). Run it after that changes, and commit them all:
  *
  *     node frames/stardew-valley/build-sheets.ts
  *
@@ -20,9 +19,10 @@
  * - `textless/frame.png` and `textless/creature/frame.png`: no rules box, and
  *   the title bar again as the type line, with the cost's divider before the
  *   set symbol. Without power and toughness the bar ends where the rules box
- *   did; with them it sits higher, and the P/T plate, in its usual place,
- *   hangs from it. The divider is painted in rather than drawn by the layout,
- *   as the two sheets put it at different heights.
+ *   did; with them it sits higher, and the P/T hangs from it on a tab drawn
+ *   like the true name's under the title (`nickname/nickname.png`), where the
+ *   P/T plate usually goes. The divider is painted in rather than drawn by
+ *   the layout, as the two sheets put it at different heights.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -39,15 +39,37 @@ const RULES_END = 2604;
 const TITLE_TOP = 196;
 const TITLE_END = 416;
 const TITLE_TAN_TOP = 251;
+/** An art pixel. */
+const PX = 11;
+/**
+ * The P/T tab on the textless creature sheet, where the P/T plate goes on the
+ * others (`ptImage` in `boxes.ts`), one character an art pixel: the true
+ * name's tab, 32 x 16 as the plate is. Its top is open, so it opens out of the
+ * bar above it, and its sides step in to a rounded bottom.
+ */
+const PT_TAB = { x: 1586, y: 2483 };
+const PT_TAB_ART = [
+  ...Array.from({ length: 12 }, () => `abc${"d".repeat(26)}cba`),
+  `abbc${"d".repeat(24)}cbba`,
+  ` abb${"c".repeat(24)}bba `,
+  `  a${"b".repeat(26)}a  `,
+  `   ${"a".repeat(26)}   `,
+];
+/** The true name's tab's colors: its outline, the two borders and its tan. */
+const PT_TAB_COLORS: Record<string, readonly number[]> = {
+  a: [0x63, 0x15, 0x16],
+  b: [0xeb, 0x83, 0x2d],
+  c: [0xce, 0x61, 0x2b],
+  d: [0xf5, 0xc0, 0x7c],
+};
 /**
  * Where the textless sheets put the title bar as the type line: ending where
- * the rules box did, or, on the creature sheet, with its tan ending where the
- * P/T plate starts. Kept in step with `textlessBoxes` in `boxes.ts`.
+ * the rules box did, or, on the creature sheet, with its last row, the dark
+ * outline, where the P/T tab starts, as the true name's tab sits on the title
+ * bar's. Kept in step with `textlessBoxes` in `boxes.ts`.
  */
 const TEXTLESS_BAR_TOP = RULES_END - (TITLE_END - TITLE_TOP);
-const PT_PLATE = { x: 1586, y: 2483 };
-const TEXTLESS_CREATURE_BAR_TOP =
-  PT_PLATE.y - (TITLE_TAN_TOP - TITLE_TOP) - 110;
+const TEXTLESS_CREATURE_BAR_TOP = PT_TAB.y - (TITLE_END - TITLE_TOP - PX);
 /**
  * The divider before the set symbol, as the cost's (`manaDivider` in
  * `index.ts`): a light strip the tan's height and a dark one beside it from
@@ -272,9 +294,33 @@ function textless(barTop: number): Image {
   return { ...base, pixels };
 }
 
+/** Draws `art`, a character an art pixel, in `colors`; a space is clear. */
+function pixelArt(
+  art: readonly string[],
+  colors: Record<string, readonly number[]>,
+): Image {
+  const width = (art[0]?.length ?? 0) * PX;
+  const height = art.length * PX;
+  const pixels = Buffer.alloc(width * height * 4);
+  art.forEach((line, row) => {
+    for (let col = 0; col < line.length; col++) {
+      const color = colors[line.charAt(col)];
+      if (!color) {
+        continue;
+      }
+      for (let y = row * PX; y < (row + 1) * PX; y++) {
+        for (let x = col * PX; x < (col + 1) * PX; x++) {
+          pixels.set([...color, 255], (y * width + x) * 4);
+        }
+      }
+    }
+  });
+  return { width, height, pixels };
+}
+
 function textlessCreature(): Image {
   const sheet = textless(TEXTLESS_CREATURE_BAR_TOP);
-  paint(sheet.pixels, read("./pt/pt.png"), PT_PLATE.x, PT_PLATE.y);
+  paint(sheet.pixels, pixelArt(PT_TAB_ART, PT_TAB_COLORS), PT_TAB.x, PT_TAB.y);
   return sheet;
 }
 

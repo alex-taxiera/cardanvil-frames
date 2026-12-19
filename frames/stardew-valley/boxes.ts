@@ -236,7 +236,12 @@ function textlessAt(barTop: number) {
 export const textlessBoxes = textlessAt(2384);
 
 /**
- * Textless with power and toughness: the type line 66 px higher, so the P/T
- * plate, where `pt` and `ptImage` always put it, hangs from its tan.
+ * Textless with power and toughness: the type line 110 px higher, and under
+ * it a tab like the true name's, where `ptImage` puts the P/T plate on the
+ * other sheets and as big. The tab's top is open and its bottom four art
+ * pixels are border, so the P/T is centered on its tan, the top 13.
  */
-export const textlessCreatureBoxes = textlessAt(2318);
+export const textlessCreatureBoxes = {
+  ...textlessAt(2274),
+  pt: { ...boxes.pt, height: 143 },
+} satisfies CardBoxes;
