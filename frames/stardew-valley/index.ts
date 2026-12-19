@@ -38,6 +38,8 @@ import * as short from "./short";
  * Committee): `medium/build.ts` builds that sheet from the `R Frame`'s, so
  * re-exporting the PSD does not update it.
  *
+ * A token is the same card with its title centered, as it has no cost.
+ *
  * Text is set in "Stardew Valley" by RRDome
  * (https://fontstruct.com/fontstructions/show/1254619), shipped unmodified with
  * the designer's written permission. Its own licence (`font/license.txt`)
@@ -163,14 +165,38 @@ const shared = {
   manaSymbols,
 };
 
-/** A rules-box height's layouts. */
+/**
+ * How far right of the bar's middle a token's title box centers, so the name
+ * and its shadow center on the bar as on the printed Food token: each letter
+ * ends in 14 px of space (the font's empty pixel and `letterSpacing`) but has
+ * only 7 px of shadow before it, so centering the text alone sets it an art
+ * pixel left.
+ */
+const tokenTitleNudge = 11;
+
+/**
+ * A rules-box height's layouts: a card's, and a token's, which centers the
+ * title across the whole bar.
+ */
 function rulesBoxHeight(sheet: typeof base, heightBoxes: typeof boxes) {
   const card: LayoutConfig = {
     ...shared,
     boxes: heightBoxes,
     frameAssets: { ...shared.frameAssets, base: sheet },
   };
-  return { normal: card };
+  const token: LayoutConfig = {
+    ...card,
+    boxes: {
+      ...heightBoxes,
+      title: {
+        ...heightBoxes.title,
+        x: heightBoxes.title.x + 2 * tokenTitleNudge,
+        width: heightBoxes.title.width - 2 * tokenTitleNudge,
+        textAlign: "center",
+      },
+    },
+  };
+  return { normal: card, token };
 }
 
 export const stardewValleyFrame = {
