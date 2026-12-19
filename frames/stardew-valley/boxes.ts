@@ -1,4 +1,4 @@
-import { type CardBoxes } from "@cardanvil/frame-kit";
+import { type CardBoxes, omit } from "@cardanvil/frame-kit";
 
 /**
  * Where everything sits on the card.
@@ -201,7 +201,7 @@ function lowered(by: number): typeof boxes {
 
 /**
  * The Welcoming Committee's height, which the PSD does not draw (see
- * `medium/build.ts`): type line and rules box 110 px lower.
+ * `build-sheets.ts`): type line and rules box 110 px lower.
  */
 export const mediumBoxes = lowered(110);
 
@@ -213,3 +213,30 @@ export const shortBoxes = lowered(285);
  * symbol, so the layout draws one (`setDivider` in `index.ts`).
  */
 export const extraShortBoxes = lowered(395);
+
+/**
+ * The textless sheets' type line is the title bar again, at `barTop` (see
+ * `build-sheets.ts`, which these numbers are kept in step with): the type set
+ * where the title is set in its bar, and the set symbol centered on its tan.
+ * There is no rules box.
+ */
+function textlessAt(barTop: number) {
+  const typeY = barTop + (boxes.title.y - 196); // the bar's tan
+  return {
+    ...omit(boxes, ["rules"]),
+    type: { ...boxes.type, y: typeY, height: boxes.title.height },
+    setSymbol: {
+      ...boxes.setSymbol,
+      y: typeY + (boxes.title.height - boxes.setSymbol.height) / 2,
+    },
+  } satisfies CardBoxes;
+}
+
+/** Textless: the type line where the rules box ended. */
+export const textlessBoxes = textlessAt(2384);
+
+/**
+ * Textless with power and toughness: the type line 66 px higher, so the P/T
+ * plate, where `pt` and `ptImage` always put it, hangs from its tan.
+ */
+export const textlessCreatureBoxes = textlessAt(2318);
