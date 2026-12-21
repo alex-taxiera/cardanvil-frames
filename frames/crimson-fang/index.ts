@@ -75,7 +75,18 @@ export const crimsonFangFrame = {
   config: {
     layouts: {
       normal: regular,
-      token: regular,
+      /** A token has no cost, so its title centers across the whole bar. */
+      token: {
+        ...regular,
+        boxes: {
+          ...regular.boxes,
+          title: {
+            ...regular.boxes.title,
+            width: 2486,
+            textAlign: "center",
+          },
+        },
+      },
       transform,
       modal_dfc: modalDfc,
     },

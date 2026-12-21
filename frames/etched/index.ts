@@ -106,7 +106,18 @@ export const etchedFrame = {
   config: {
     layouts: {
       normal: regular,
-      token: regular,
+      /** A token has no cost, so its title centers across the whole bar. */
+      token: {
+        ...regular,
+        boxes: {
+          ...regular.boxes,
+          title: {
+            ...regular.boxes.title,
+            width: 2494,
+            textAlign: "center",
+          },
+        },
+      },
     },
   },
 } as const satisfies Frame;

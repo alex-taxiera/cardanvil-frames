@@ -72,12 +72,14 @@ export const colorshiftedFrame = {
   config: {
     layouts: {
       normal: regular,
+      /** A token has no cost, so its title centers across the whole bar. */
       token: {
         ...regular,
         boxes: {
           ...regular.boxes,
           title: {
             ...regular.boxes.title,
+            width: 2530,
             textAlign: "center",
           },
         },
