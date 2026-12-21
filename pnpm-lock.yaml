@@ -108,11 +108,10 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@cardanvil/frame-kit':
-        specifier: ^0.11.0
-        version: 0.11.0(typescript@6.0.3)(vite@7.3.6(@types/node@24.13.3)(yaml@2.9.1))(zod@4.5.4)
     devDependencies:
+      '@cardanvil/frame-kit':
+        specifier: ^0.12.0
+        version: 0.12.0(typescript@6.0.3)(vite@7.3.6(@types/node@24.13.3)(yaml@2.9.1))(zod@4.5.4)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.10.0)
@@ -201,8 +200,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cardanvil/frame-kit@0.11.0':
-    resolution: {integrity: sha512-g7rVvAeH+U5fPPJjUugjBLFgz1gLfO5NPeQHZtj9xnK1ox5GhccSY9UXb7CWzCaMT+oTpFKbO7pAgtoA50EsEA==}
+  '@cardanvil/frame-kit@0.12.0':
+    resolution: {integrity: sha512-rlAckdWQRrUgytVI/9Qg1qWYtOjd6NmR4Ep+a6OF327kkLmUD+YeCLmLW85J2nAHG+EHfBrSTEQJZcQnrjMIOw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1181,7 +1180,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cardanvil/frame-kit@0.11.0(typescript@6.0.3)(vite@7.3.6(@types/node@24.13.3)(yaml@2.9.1))(zod@4.5.4)':
+  '@cardanvil/frame-kit@0.12.0(typescript@6.0.3)(vite@7.3.6(@types/node@24.13.3)(yaml@2.9.1))(zod@4.5.4)':
     dependencies:
       pngjs: 7.0.0
       yazl: 3.3.1
