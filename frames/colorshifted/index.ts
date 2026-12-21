@@ -72,7 +72,16 @@ export const colorshiftedFrame = {
   config: {
     layouts: {
       normal: regular,
-      token: regular,
+      token: {
+        ...regular,
+        boxes: {
+          ...regular.boxes,
+          title: {
+            ...regular.boxes.title,
+            textAlign: "center",
+          },
+        },
+      },
     },
   },
 } as const satisfies Frame;
