@@ -36,6 +36,8 @@ const regular: LayoutConfig = {
   /** Where the crowns were cut from the sheet (see the recipe). */
   crownConfig: { x: 130, y: 115 },
   hybridTitleMask: "titleAndType",
+  /** An artifact's P/T plate is the artifact one whatever its colours, as printed (MH2 328, 341, 360). */
+  sectionColors: [{ sections: ["pt"], color: "a", when: { frameColor: "a" } }],
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
