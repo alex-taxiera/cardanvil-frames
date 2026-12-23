@@ -1340,12 +1340,40 @@
       "titleAndType": {
         "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
         "minus": ["pinlines", "border"]
+      },
+      "half0": {
+        "union": ["base/w"],
+        "rect": [1632, 0, 1632, 2724]
+      },
+      "half1": {
+        "union": ["base/w"],
+        "rect": [2202, 2724, 1062, 10]
+      },
+      "half2": {
+        "union": ["base/w"],
+        "rect": [2186, 2734, 1078, 6]
+      },
+      "half3": {
+        "union": ["base/w"],
+        "rect": [2170, 2740, 1094, 6]
+      },
+      "half4": {
+        "union": ["base/w"],
+        "rect": [2155, 2746, 1109, 6]
+      },
+      "half5": {
+        "union": ["base/w"],
+        "rect": [2139, 2752, 1125, 1688]
+      },
+      "rightHalf": {
+        "union": ["half0", "half1", "half2", "half3", "half4", "half5"]
       }
     },
     "writeMasks": {
       "pinlines": "regular/masks/pinlines.png",
       "titleAndType": "regular/masks/titleAndType.png",
-      "border": "regular/masks/border.png"
+      "border": "regular/masks/border.png",
+      "rightHalf": "regular/masks/rightHalf.png"
     },
     "boxes": {
       "art": {
