@@ -34,7 +34,7 @@ const regular: LayoutConfig = {
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   /** Where the crowns were cut from the sheet (see the recipe). */
-  crownConfig: { x: 208, y: 203 },
+  crownConfig: { x: 130, y: 115 },
   hybridTitleMask: "titleAndType",
 };
 
