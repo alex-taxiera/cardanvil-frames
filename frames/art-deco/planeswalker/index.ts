@@ -1,6 +1,7 @@
 import { type CardBoxes, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import { boxes as regularBoxes } from "../boxes";
+import { sectionColors } from "../section-colors";
 import * as abilities from "./abilities";
 import * as base from "./base";
 import * as masks from "./masks";
@@ -74,6 +75,7 @@ export const planeswalker: LayoutConfig = {
   frameAssets: { base, tall, planeswalker: abilities },
   masks,
   tallMasks,
+  sectionColors,
   planeswalkerConfig: {
     abilitySpacing: 0,
     separatorHeight: 0,

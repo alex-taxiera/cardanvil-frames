@@ -12,11 +12,12 @@ import * as pt from "./regular/pt";
  * Proxyshop template (`Skyscraper.psd`) with `frame-kit psd`, from
  * `psd-recipe.json`.
  *
- * Every colour is one flat layer: frame, bars and text box together. The PSD's
- * two-colour layers are its colours' own halves, bars included, so `pinlines`
- * and `rules` between them cover the whole frame and there is no
- * `titleAndType` mask: a two-colour card is one colour's sheet faded into the
- * other's. Card Anvil does the blending, through its shared `rightHalf`; the
+ * Every colour is one flat layer: frame, bars and text box together. The PSD's two-
+ * colour layers halve all of it, but the printed cards (SNC 350, 352) don't: only the
+ * line round the art, the arch, and the type line's and text box's edge take the two
+ * colours, and the title bar's trim and the outer rails are gold. So `titleAndType` is
+ * everything that turns gold, solved as rectangles in the recipe, and the other masks
+ * are the rest. Card Anvil does the blending, through its shared `rightHalf`; the
  * frame ships no two-colour art and no `rightHalf` of its own.
  *
  * The `border` mask is a stack of rectangles in the recipe, solved from
@@ -26,10 +27,21 @@ import * as pt from "./regular/pt";
  * other, and so does this frame.
  */
 
+/** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
+const sectionColors: LayoutConfig["sectionColors"] = [
+  {
+    sections: ["titleAndType"],
+    color: "m",
+    when: { pinlines: { 1: ["w", "u", "b", "r", "g"] } },
+  },
+  { sections: ["titleAndType"], color: { from: "pinlines" } },
+];
+
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage: { x: 2441, y: 3839 } },
   frameAssets: { base, land, pt },
   masks,
+  sectionColors,
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
   colorArtOverrides: { c: { x: 250, y: 248, width: 2764, height: 3760 } },
 };
