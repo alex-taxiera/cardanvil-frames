@@ -22,12 +22,14 @@ import * as pt from "./regular/pt";
  * one, whose edges break up and whose art runs to the card's sides. Each has its
  * own art, masks and boxes.
  *
- * Every colour is one flat layer: frame, bars and text box together. The PSD's
- * two-colour layers are its colours' own halves, bars included, so `pinlines`
- * and `rules` between them cover the whole frame and there is no
- * `titleAndType` mask: a two-colour card is one colour's sheet faded into the
- * other's. Card Anvil does the blending, through its shared `rightHalf`; the
- * frame ships no two-colour art and no `rightHalf` of its own.
+ * Every colour is one flat layer: frame, bars and text box together. The PSD's two-
+ * colour layers halve all of it, but the printed cards (NEO 352, 353) don't: the bars'
+ * edges, the gems, the text box and the bracket under it take the two colours, and the
+ * bars and the side rails are gold. So `titleAndType` is everything that turns gold,
+ * solved as rectangles in the recipe, and the other masks are the rest. Card Anvil
+ * does the blending, through its shared `rightHalf`; the frame ships no two-colour art
+ * and no `rightHalf` of its own. No two-colour card was printed in the glitch style,
+ * which follows the regular one.
  *
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
@@ -35,10 +37,21 @@ import * as pt from "./regular/pt";
  * is empty, so colorless legends use the Artifact one there.
  */
 
+/** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
+const sectionColors: LayoutConfig["sectionColors"] = [
+  {
+    sections: ["titleAndType"],
+    color: "m",
+    when: { pinlines: { 1: ["w", "u", "b", "r", "g"] } },
+  },
+  { sections: ["titleAndType"], color: { from: "pinlines" } },
+];
+
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage: { x: 2451, y: 3813 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
+  sectionColors,
   /** Where the crowns were cut from the sheet (see the recipe). */
   crownConfig: { x: 243, y: 227 },
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
@@ -55,6 +68,7 @@ const glitch: LayoutConfig = {
     crown: { base: glitchCrowns },
   },
   masks: glitchMasks,
+  sectionColors,
   /** Where the crowns were cut from the sheet (see the recipe). */
   crownConfig: { x: 242, y: 222 },
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
