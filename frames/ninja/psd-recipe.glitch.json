@@ -133,8 +133,19 @@
     },
     {
       "name": "crown/{c}",
-      "each": "colors",
+      "each": "crownColors",
       "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "crownColors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
     },
     {
       "name": "pt/{c}",
@@ -174,7 +185,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "glitch/crowns/{c}.png",
         "each": "crownColors",
         "group": "crown"
