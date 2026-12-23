@@ -12,12 +12,14 @@ import * as pt from "./regular/pt";
  * Proxyshop template (`MysticalArchive.psd`) with `frame-kit psd`, from
  * `psd-recipe.json`.
  *
- * Every colour is one flat layer: frame, bars and text box together. The PSD's
- * two-colour layers are its colours' own halves, bars included, so `pinlines`
- * and `rules` between them cover the whole frame and there is no
- * `titleAndType` mask: a two-colour card is one colour's sheet faded into the
- * other's. Card Anvil does the blending, through its shared `rightHalf`; the
- * frame ships no two-colour art and no `rightHalf` of its own.
+ * Every colour is one flat layer, so a one-colour card is its colour's sheet
+ * whole and uses no mask. The masks are for two-colour cards, which the printed
+ * ones (STA 60, 61) don't draw as two halves: only the bracket round the title,
+ * the crossing lines, and the type line's and text box's edge take the colours.
+ * `pinlines` is those, as rectangles in the recipe that stay clear of the parts
+ * that turn gold, and `titleAndType` is everything else, drawn from the gold
+ * sheet. The PSD's own two-colour layers halve the whole frame instead, so they
+ * are not a guide here. Card Anvil blends the halves with its shared `rightHalf`.
  *
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
@@ -26,10 +28,20 @@ import * as pt from "./regular/pt";
  * other, and so does this frame.
  */
 
+/** A dual land's bars are Land-coloured by default; here they go gold, as on any pair. */
+const sectionColors: LayoutConfig["sectionColors"] = [
+  {
+    sections: ["titleAndType"],
+    color: "m",
+    when: { pinlines: { 1: ["w", "u", "b", "r", "g"] } },
+  },
+];
+
 const regular: LayoutConfig = {
   boxes: { ...boxes, ptImage: { x: 2190, y: 3860 } },
   frameAssets: { base, land, pt },
   masks,
+  sectionColors,
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
