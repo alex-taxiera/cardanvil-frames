@@ -32,12 +32,16 @@ const regular: LayoutConfig = {
   hybridTitleMask: "titleAndType",
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
   colorArtOverrides: { c: { x: 300, y: 344, width: 2659, height: 3621 } },
-  /** A vehicle keeps the vehicle colours throughout, as Proxyshop draws it. */
+  /**
+   * A colourless vehicle keeps the vehicle colours throughout, as Proxyshop
+   * draws it. A coloured one takes its colour everywhere but the carvings and
+   * the P/T plate, as printed (KHM 315).
+   */
   sectionColors: [
     {
       sections: ["pinlines", "rules", "titleAndType"],
       color: "v",
-      when: { frameColor: "v" },
+      when: { frameColor: "v", pinlines: "a" },
     },
   ],
 };
