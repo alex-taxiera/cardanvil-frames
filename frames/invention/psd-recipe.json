@@ -1,0 +1,434 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "invention",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["Legendary Crown", "Background", "Name & Title Boxes"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver"
+      ]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver",
+        "Legendary Crown/{C}",
+        "Border/Legendary Border"
+      ],
+      "hide": ["Border/Normal Border"]
+    },
+    {
+      "name": "pt/plate",
+      "hide": [
+        "Border",
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Pinlines & Textbox",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["PT Box/Silver"]
+    },
+    {
+      "name": "mask/bars",
+      "hide": [
+        "Border",
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Pinlines & Textbox",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["Name & Title Boxes/Silver"]
+    },
+    {
+      "name": "mask/background",
+      "hide": [
+        "Border",
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Pinlines & Textbox",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["Background/Silver"]
+    },
+    {
+      "name": "mask/frame",
+      "hide": [
+        "Border",
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["Pinlines & Textbox/W"]
+    },
+    {
+      "name": "mask/border",
+      "hide": [
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Pinlines & Textbox",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["Border"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/invention",
+    "artWindow": [399, 625, 2466, 1822],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/plate",
+        "to": "regular/pt/plate.png",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "base/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "ring0": {
+        "union": ["base/w"],
+        "rect": [0, 0, 3264, 259]
+      },
+      "ring1": {
+        "union": ["base/w"],
+        "rect": [0, 259, 318, 2]
+      },
+      "ring2": {
+        "union": ["base/w"],
+        "rect": [0, 261, 308, 3]
+      },
+      "ring3": {
+        "union": ["base/w"],
+        "rect": [0, 264, 300, 3]
+      },
+      "ring4": {
+        "union": ["base/w"],
+        "rect": [0, 267, 292, 4]
+      },
+      "ring5": {
+        "union": ["base/w"],
+        "rect": [0, 271, 285, 5]
+      },
+      "ring6": {
+        "union": ["base/w"],
+        "rect": [0, 276, 278, 6]
+      },
+      "ring7": {
+        "union": ["base/w"],
+        "rect": [0, 282, 271, 8]
+      },
+      "ring8": {
+        "union": ["base/w"],
+        "rect": [0, 290, 264, 10]
+      },
+      "ring9": {
+        "union": ["base/w"],
+        "rect": [0, 300, 257, 16]
+      },
+      "ring10": {
+        "union": ["base/w"],
+        "rect": [0, 316, 253, 3402]
+      },
+      "ring11": {
+        "union": ["base/w"],
+        "rect": [0, 3718, 260, 18]
+      },
+      "ring12": {
+        "union": ["base/w"],
+        "rect": [0, 3736, 267, 13]
+      },
+      "ring13": {
+        "union": ["base/w"],
+        "rect": [0, 3749, 274, 11]
+      },
+      "ring14": {
+        "union": ["base/w"],
+        "rect": [0, 3760, 281, 11]
+      },
+      "ring15": {
+        "union": ["base/w"],
+        "rect": [0, 3771, 288, 10]
+      },
+      "ring16": {
+        "union": ["base/w"],
+        "rect": [0, 3781, 295, 9]
+      },
+      "ring17": {
+        "union": ["base/w"],
+        "rect": [0, 3790, 302, 8]
+      },
+      "ring18": {
+        "union": ["base/w"],
+        "rect": [0, 3798, 309, 7]
+      },
+      "ring19": {
+        "union": ["base/w"],
+        "rect": [0, 3805, 316, 6]
+      },
+      "ring20": {
+        "union": ["base/w"],
+        "rect": [0, 3811, 329, 202]
+      },
+      "ring21": {
+        "union": ["base/w"],
+        "rect": [0, 4013, 3264, 427]
+      },
+      "ring22": {
+        "union": ["base/w"],
+        "rect": [2946, 259, 318, 2]
+      },
+      "ring23": {
+        "union": ["base/w"],
+        "rect": [2954, 261, 310, 2]
+      },
+      "ring24": {
+        "union": ["base/w"],
+        "rect": [2962, 263, 302, 3]
+      },
+      "ring25": {
+        "union": ["base/w"],
+        "rect": [2970, 266, 294, 4]
+      },
+      "ring26": {
+        "union": ["base/w"],
+        "rect": [2978, 270, 286, 5]
+      },
+      "ring27": {
+        "union": ["base/w"],
+        "rect": [2985, 275, 279, 6]
+      },
+      "ring28": {
+        "union": ["base/w"],
+        "rect": [2992, 281, 272, 7]
+      },
+      "ring29": {
+        "union": ["base/w"],
+        "rect": [2999, 288, 265, 10]
+      },
+      "ring30": {
+        "union": ["base/w"],
+        "rect": [3006, 298, 258, 15]
+      },
+      "ring31": {
+        "union": ["base/w"],
+        "rect": [3011, 313, 253, 3405]
+      },
+      "ring32": {
+        "union": ["base/w"],
+        "rect": [3004, 3718, 260, 18]
+      },
+      "ring33": {
+        "union": ["base/w"],
+        "rect": [2997, 3736, 267, 13]
+      },
+      "ring34": {
+        "union": ["base/w"],
+        "rect": [2990, 3749, 274, 11]
+      },
+      "ring35": {
+        "union": ["base/w"],
+        "rect": [2983, 3760, 281, 11]
+      },
+      "ring36": {
+        "union": ["base/w"],
+        "rect": [2976, 3771, 288, 10]
+      },
+      "ring37": {
+        "union": ["base/w"],
+        "rect": [2969, 3781, 295, 9]
+      },
+      "ring38": {
+        "union": ["base/w"],
+        "rect": [2962, 3790, 302, 8]
+      },
+      "ring39": {
+        "union": ["base/w"],
+        "rect": [2955, 3798, 309, 8]
+      },
+      "ring40": {
+        "union": ["base/w"],
+        "rect": [2948, 3806, 316, 6]
+      },
+      "ring41": {
+        "union": ["base/w"],
+        "rect": [2941, 3812, 323, 201]
+      },
+      "border": {
+        "union": [
+          "ring0",
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6",
+          "ring7",
+          "ring8",
+          "ring9",
+          "ring10",
+          "ring11",
+          "ring12",
+          "ring13",
+          "ring14",
+          "ring15",
+          "ring16",
+          "ring17",
+          "ring18",
+          "ring19",
+          "ring20",
+          "ring21",
+          "ring22",
+          "ring23",
+          "ring24",
+          "ring25",
+          "ring26",
+          "ring27",
+          "ring28",
+          "ring29",
+          "ring30",
+          "ring31",
+          "ring32",
+          "ring33",
+          "ring34",
+          "ring35",
+          "ring36",
+          "ring37",
+          "ring38",
+          "ring39",
+          "ring40",
+          "ring41"
+        ]
+      },
+      "rules": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "rect": [349, 2752, 2566, 1241],
+        "minus": ["border"]
+      },
+      "pinlines": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "minus": ["rules", "border"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}
