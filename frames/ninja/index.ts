@@ -37,8 +37,13 @@ import * as pt from "./regular/pt";
  * is empty, so colorless legends use the Artifact one there.
  */
 
-/** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
+/**
+ * The gold parts are the artifact's silver on any artifact, as printed
+ * (NEO 332, 342, 344), and gold on any other pair, dual lands too; otherwise the
+ * card is one colour throughout.
+ */
 const sectionColors: LayoutConfig["sectionColors"] = [
+  { sections: ["titleAndType"], color: "a", when: { frameColor: ["a", "v"] } },
   {
     sections: ["titleAndType"],
     color: "m",

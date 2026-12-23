@@ -26,8 +26,13 @@ import * as pt from "./regular/pt";
  * Vehicles use the Artifact sheet, with a P/T plate of their own.
  */
 
-/** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
+/**
+ * The gold parts are the artifact's silver on any artifact, as printed
+ * (NEO 323), and gold on any other pair, dual lands too; otherwise the
+ * card is one colour throughout.
+ */
 const sectionColors: LayoutConfig["sectionColors"] = [
+  { sections: ["titleAndType"], color: "a", when: { frameColor: ["a", "v"] } },
   {
     sections: ["titleAndType"],
     color: "m",
