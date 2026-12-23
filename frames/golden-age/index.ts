@@ -40,7 +40,7 @@ const regular: LayoutConfig = {
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   /** Where the crowns were cut from the sheet (see the recipe). */
-  crownConfig: { x: 287, y: 200 },
+  crownConfig: { x: 282, y: 194 },
 };
 
 /** The full-art style: see-through bars and text box over the art. */
@@ -54,7 +54,7 @@ const fullArt: LayoutConfig = {
   },
   masks: fullArtMasks,
   /** Where the crowns were cut from the sheet (see the recipe). */
-  crownConfig: { x: 288, y: 194 },
+  crownConfig: { x: 282, y: 188 },
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
