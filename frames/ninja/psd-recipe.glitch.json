@@ -2521,20 +2521,1221 @@
           "ring464"
         ]
       },
+      "gold0": {
+        "union": ["base/w"],
+        "rect": [1625, 242, 10, 4]
+      },
+      "gold1": {
+        "union": ["base/w"],
+        "rect": [1602, 248, 59, 13]
+      },
+      "gold2": {
+        "union": ["base/w"],
+        "rect": [1588, 261, 86, 8]
+      },
+      "gold3": {
+        "union": ["base/w"],
+        "rect": [1577, 269, 107, 7]
+      },
+      "gold4": {
+        "union": ["base/w"],
+        "rect": [1574, 276, 664, 3]
+      },
+      "gold5": {
+        "union": ["base/w"],
+        "rect": [1026, 279, 1211, 4]
+      },
+      "gold6": {
+        "union": ["base/w"],
+        "rect": [1056, 283, 1177, 3]
+      },
+      "gold7": {
+        "union": ["base/w"],
+        "rect": [1056, 286, 483, 4]
+      },
+      "gold8": {
+        "union": ["base/w"],
+        "rect": [1558, 286, 672, 4]
+      },
+      "gold9": {
+        "union": ["base/w"],
+        "rect": [1056, 290, 1170, 9]
+      },
+      "gold10": {
+        "union": ["base/w"],
+        "rect": [1056, 299, 1151, 19]
+      },
+      "gold11": {
+        "union": ["base/w"],
+        "rect": [1749, 318, 454, 2]
+      },
+      "gold12": {
+        "union": ["base/w"],
+        "rect": [1063, 318, 425, 3]
+      },
+      "gold13": {
+        "union": ["base/w"],
+        "rect": [1753, 320, 5, 1]
+      },
+      "gold14": {
+        "union": ["base/w"],
+        "rect": [349, 335, 2563, 12]
+      },
+      "gold15": {
+        "union": ["base/w"],
+        "rect": [342, 347, 2577, 11]
+      },
+      "gold16": {
+        "union": ["base/w"],
+        "rect": [335, 358, 2591, 12]
+      },
+      "gold17": {
+        "union": ["base/w"],
+        "rect": [329, 370, 2603, 13]
+      },
+      "gold18": {
+        "union": ["base/w"],
+        "rect": [324, 383, 2615, 76]
+      },
+      "gold19": {
+        "union": ["base/w"],
+        "rect": [321, 459, 2622, 29]
+      },
+      "gold20": {
+        "union": ["base/w"],
+        "rect": [326, 488, 2612, 14]
+      },
+      "gold21": {
+        "union": ["base/w"],
+        "rect": [331, 502, 2601, 12]
+      },
+      "gold22": {
+        "union": ["base/w"],
+        "rect": [341, 514, 2585, 12]
+      },
+      "gold23": {
+        "union": ["base/w"],
+        "rect": [345, 526, 2574, 11]
+      },
+      "gold24": {
+        "union": ["base/w"],
+        "rect": [351, 537, 2559, 11]
+      },
+      "gold25": {
+        "union": ["base/w"],
+        "rect": [348, 2481, 2566, 11]
+      },
+      "gold26": {
+        "union": ["base/w"],
+        "rect": [340, 2492, 2582, 13]
+      },
+      "gold27": {
+        "union": ["base/w"],
+        "rect": [3022, 2504, 1, 1]
+      },
+      "gold28": {
+        "union": ["base/w"],
+        "rect": [3014, 2505, 8, 7]
+      },
+      "gold29": {
+        "union": ["base/w"],
+        "rect": [334, 2505, 2594, 10]
+      },
+      "gold30": {
+        "union": ["base/w"],
+        "rect": [3001, 2512, 18, 14]
+      },
+      "gold31": {
+        "union": ["base/w"],
+        "rect": [328, 2515, 2606, 12]
+      },
+      "gold32": {
+        "union": ["base/w"],
+        "rect": [2987, 2528, 24, 7]
+      },
+      "gold33": {
+        "union": ["base/w"],
+        "rect": [322, 2527, 2618, 14]
+      },
+      "gold34": {
+        "union": ["base/w"],
+        "rect": [2977, 2535, 33, 12]
+      },
+      "gold35": {
+        "union": ["base/w"],
+        "rect": [2968, 2547, 38, 9]
+      },
+      "gold36": {
+        "union": ["base/w"],
+        "rect": [316, 2541, 2631, 16]
+      },
+      "gold37": {
+        "union": ["base/w"],
+        "rect": [314, 2557, 2634, 4]
+      },
+      "gold38": {
+        "union": ["base/w"],
+        "rect": [2963, 2556, 36, 5]
+      },
+      "gold39": {
+        "union": ["base/w"],
+        "rect": [313, 2561, 2698, 5]
+      },
+      "gold40": {
+        "union": ["base/w"],
+        "rect": [3002, 2566, 12, 5]
+      },
+      "gold41": {
+        "union": ["base/w"],
+        "rect": [309, 2566, 2680, 10]
+      },
+      "gold42": {
+        "union": ["base/w"],
+        "rect": [2997, 2573, 31, 9]
+      },
+      "gold43": {
+        "union": ["base/w"],
+        "rect": [322, 2576, 2659, 9]
+      },
+      "gold44": {
+        "union": ["base/w"],
+        "rect": [3010, 2582, 25, 9]
+      },
+      "gold45": {
+        "union": ["base/w"],
+        "rect": [3017, 2591, 18, 30]
+      },
+      "gold46": {
+        "union": ["base/w"],
+        "rect": [327, 2585, 2645, 37]
+      },
+      "gold47": {
+        "union": ["base/w"],
+        "rect": [325, 2622, 2655, 8]
+      },
+      "gold48": {
+        "union": ["base/w"],
+        "rect": [324, 2630, 2670, 4]
+      },
+      "gold49": {
+        "union": ["base/w"],
+        "rect": [3020, 2633, 1, 1]
+      },
+      "gold50": {
+        "union": ["base/w"],
+        "rect": [324, 2634, 2692, 13]
+      },
+      "gold51": {
+        "union": ["base/w"],
+        "rect": [2961, 2647, 65, 8]
+      },
+      "gold52": {
+        "union": ["base/w"],
+        "rect": [325, 2647, 2622, 11]
+      },
+      "gold53": {
+        "union": ["base/w"],
+        "rect": [2967, 2655, 59, 12]
+      },
+      "gold54": {
+        "union": ["base/w"],
+        "rect": [331, 2658, 2612, 13]
+      },
+      "gold55": {
+        "union": ["base/w"],
+        "rect": [239, 2657, 21, 22]
+      },
+      "gold56": {
+        "union": ["base/w"],
+        "rect": [329, 2671, 2607, 14]
+      },
+      "gold57": {
+        "union": ["base/w"],
+        "rect": [2960, 2667, 66, 18]
+      },
+      "gold58": {
+        "union": ["base/w"],
+        "rect": [239, 2679, 30, 9]
+      },
+      "gold59": {
+        "union": ["base/w"],
+        "rect": [239, 2688, 39, 9]
+      },
+      "gold60": {
+        "union": ["base/w"],
+        "rect": [334, 2685, 2595, 12]
+      },
+      "gold61": {
+        "union": ["base/w"],
+        "rect": [301, 2683, 9, 15]
+      },
+      "gold62": {
+        "union": ["base/w"],
+        "rect": [2954, 2685, 72, 14]
+      },
+      "gold63": {
+        "union": ["base/w"],
+        "rect": [308, 2698, 3, 5]
+      },
+      "gold64": {
+        "union": ["base/w"],
+        "rect": [239, 2697, 48, 9]
+      },
+      "gold65": {
+        "union": ["base/w"],
+        "rect": [342, 2697, 2580, 10]
+      },
+      "gold66": {
+        "union": ["base/w"],
+        "rect": [349, 2707, 2565, 5]
+      },
+      "gold67": {
+        "union": ["base/w"],
+        "rect": [353, 2712, 2573, 1]
+      },
+      "gold68": {
+        "union": ["base/w"],
+        "rect": [2950, 2699, 76, 14]
+      },
+      "gold69": {
+        "union": ["base/w"],
+        "rect": [239, 2706, 82, 9]
+      },
+      "gold70": {
+        "union": ["base/w"],
+        "rect": [354, 2713, 2672, 6]
+      },
+      "gold71": {
+        "union": ["base/w"],
+        "rect": [239, 2715, 100, 25]
+      },
+      "gold72": {
+        "union": ["base/w"],
+        "rect": [2925, 2719, 101, 21]
+      },
+      "gold73": {
+        "union": ["base/w"],
+        "rect": [239, 2740, 2787, 19]
+      },
+      "gold74": {
+        "union": ["base/w"],
+        "rect": [2918, 2759, 108, 47]
+      },
+      "gold75": {
+        "union": ["base/w"],
+        "rect": [239, 2759, 113, 52]
+      },
+      "gold76": {
+        "union": ["base/w"],
+        "rect": [2921, 2806, 105, 16]
+      },
+      "gold77": {
+        "union": ["base/w"],
+        "rect": [242, 2811, 105, 14]
+      },
+      "gold78": {
+        "union": ["base/w"],
+        "rect": [2916, 2822, 110, 33]
+      },
+      "gold79": {
+        "union": ["base/w"],
+        "rect": [239, 2825, 112, 31]
+      },
+      "gold80": {
+        "union": ["base/w"],
+        "rect": [2918, 2855, 38, 8]
+      },
+      "gold81": {
+        "union": ["base/w"],
+        "rect": [2981, 2855, 45, 8]
+      },
+      "gold82": {
+        "union": ["base/w"],
+        "rect": [239, 2856, 43, 8]
+      },
+      "gold83": {
+        "union": ["base/w"],
+        "rect": [309, 2856, 42, 8]
+      },
+      "gold84": {
+        "union": ["base/w"],
+        "rect": [2918, 2863, 29, 8]
+      },
+      "gold85": {
+        "union": ["base/w"],
+        "rect": [2990, 2863, 36, 8]
+      },
+      "gold86": {
+        "union": ["base/w"],
+        "rect": [239, 2864, 33, 9]
+      },
+      "gold87": {
+        "union": ["base/w"],
+        "rect": [318, 2864, 33, 9]
+      },
+      "gold88": {
+        "union": ["base/w"],
+        "rect": [2918, 2871, 20, 9]
+      },
+      "gold89": {
+        "union": ["base/w"],
+        "rect": [2999, 2871, 27, 9]
+      },
+      "gold90": {
+        "union": ["base/w"],
+        "rect": [327, 2873, 24, 8]
+      },
+      "gold91": {
+        "union": ["base/w"],
+        "rect": [239, 2873, 24, 9]
+      },
+      "gold92": {
+        "union": ["base/w"],
+        "rect": [2918, 2880, 11, 9]
+      },
+      "gold93": {
+        "union": ["base/w"],
+        "rect": [3009, 2880, 17, 10]
+      },
+      "gold94": {
+        "union": ["base/w"],
+        "rect": [239, 2882, 15, 9]
+      },
+      "gold95": {
+        "union": ["base/w"],
+        "rect": [336, 2881, 15, 10]
+      },
+      "gold96": {
+        "union": ["base/w"],
+        "rect": [2918, 2889, 3, 4]
+      },
+      "gold97": {
+        "union": ["base/w"],
+        "rect": [280, 2902, 21, 8]
+      },
+      "gold98": {
+        "union": ["base/w"],
+        "rect": [2953, 2902, 22, 8]
+      },
+      "gold99": {
+        "union": ["base/w"],
+        "rect": [239, 2891, 8, 24]
+      },
+      "gold100": {
+        "union": ["base/w"],
+        "rect": [3015, 2890, 11, 27]
+      },
+      "gold101": {
+        "union": ["base/w"],
+        "rect": [239, 2915, 11, 3]
+      },
+      "gold102": {
+        "union": ["base/w"],
+        "rect": [271, 2910, 40, 8]
+      },
+      "gold103": {
+        "union": ["base/w"],
+        "rect": [342, 2891, 9, 27]
+      },
+      "gold104": {
+        "union": ["base/w"],
+        "rect": [2918, 2913, 4, 5]
+      },
+      "gold105": {
+        "union": ["base/w"],
+        "rect": [2943, 2910, 41, 8]
+      },
+      "gold106": {
+        "union": ["base/w"],
+        "rect": [239, 2918, 76, 4]
+      },
+      "gold107": {
+        "union": ["base/w"],
+        "rect": [338, 2918, 13, 4]
+      },
+      "gold108": {
+        "union": ["base/w"],
+        "rect": [2918, 2918, 73, 6]
+      },
+      "gold109": {
+        "union": ["base/w"],
+        "rect": [3009, 2917, 17, 7]
+      },
+      "gold110": {
+        "union": ["base/w"],
+        "rect": [2918, 2924, 108, 95]
+      },
+      "gold111": {
+        "union": ["base/w"],
+        "rect": [239, 2922, 112, 100]
+      },
+      "gold112": {
+        "union": ["base/w"],
+        "rect": [2922, 3019, 95, 12]
+      },
+      "gold113": {
+        "union": ["base/w"],
+        "rect": [242, 3022, 103, 12]
+      },
+      "gold114": {
+        "union": ["base/w"],
+        "rect": [237, 3034, 114, 63]
+      },
+      "gold115": {
+        "union": ["base/w"],
+        "rect": [2916, 3031, 110, 66]
+      },
+      "gold116": {
+        "union": ["base/w"],
+        "rect": [237, 3097, 54, 15]
+      },
+      "gold117": {
+        "union": ["base/w"],
+        "rect": [2973, 3097, 53, 15]
+      },
+      "gold118": {
+        "union": ["base/w"],
+        "rect": [2917, 3097, 45, 28]
+      },
+      "gold119": {
+        "union": ["base/w"],
+        "rect": [237, 3112, 48, 15]
+      },
+      "gold120": {
+        "union": ["base/w"],
+        "rect": [303, 3097, 48, 30]
+      },
+      "gold121": {
+        "union": ["base/w"],
+        "rect": [2979, 3112, 47, 15]
+      },
+      "gold122": {
+        "union": ["base/w"],
+        "rect": [2922, 3125, 39, 12]
+      },
+      "gold123": {
+        "union": ["base/w"],
+        "rect": [2985, 3127, 35, 11]
+      },
+      "gold124": {
+        "union": ["base/w"],
+        "rect": [303, 3127, 43, 14]
+      },
+      "gold125": {
+        "union": ["base/w"],
+        "rect": [239, 3127, 40, 15]
+      },
+      "gold126": {
+        "union": ["base/w"],
+        "rect": [2990, 3138, 36, 16]
+      },
+      "gold127": {
+        "union": ["base/w"],
+        "rect": [238, 3142, 35, 15]
+      },
+      "gold128": {
+        "union": ["base/w"],
+        "rect": [2996, 3154, 30, 15]
+      },
+      "gold129": {
+        "union": ["base/w"],
+        "rect": [2917, 3137, 43, 34]
+      },
+      "gold130": {
+        "union": ["base/w"],
+        "rect": [238, 3157, 29, 15]
+      },
+      "gold131": {
+        "union": ["base/w"],
+        "rect": [304, 3141, 46, 31]
+      },
+      "gold132": {
+        "union": ["base/w"],
+        "rect": [2918, 3171, 35, 12]
+      },
+      "gold133": {
+        "union": ["base/w"],
+        "rect": [311, 3172, 39, 12]
+      },
+      "gold134": {
+        "union": ["base/w"],
+        "rect": [3002, 3169, 24, 16]
+      },
+      "gold135": {
+        "union": ["base/w"],
+        "rect": [238, 3172, 23, 15]
+      },
+      "gold136": {
+        "union": ["base/w"],
+        "rect": [2918, 3183, 28, 12]
+      },
+      "gold137": {
+        "union": ["base/w"],
+        "rect": [319, 3184, 31, 13]
+      },
+      "gold138": {
+        "union": ["base/w"],
+        "rect": [3008, 3185, 18, 15]
+      },
+      "gold139": {
+        "union": ["base/w"],
+        "rect": [238, 3187, 17, 15]
+      },
+      "gold140": {
+        "union": ["base/w"],
+        "rect": [2918, 3195, 21, 11]
+      },
+      "gold141": {
+        "union": ["base/w"],
+        "rect": [326, 3197, 24, 11]
+      },
+      "gold142": {
+        "union": ["base/w"],
+        "rect": [3014, 3200, 12, 15]
+      },
+      "gold143": {
+        "union": ["base/w"],
+        "rect": [238, 3202, 11, 15]
+      },
+      "gold144": {
+        "union": ["base/w"],
+        "rect": [2918, 3206, 14, 11]
+      },
+      "gold145": {
+        "union": ["base/w"],
+        "rect": [334, 3208, 16, 12]
+      },
+      "gold146": {
+        "union": ["base/w"],
+        "rect": [2918, 3217, 6, 10]
+      },
+      "gold147": {
+        "union": ["base/w"],
+        "rect": [238, 3217, 5, 11]
+      },
+      "gold148": {
+        "union": ["base/w"],
+        "rect": [3020, 3215, 6, 13]
+      },
+      "gold149": {
+        "union": ["base/w"],
+        "rect": [341, 3220, 9, 11]
+      },
+      "gold150": {
+        "union": ["base/w"],
+        "rect": [349, 3231, 1, 2]
+      },
+      "gold151": {
+        "union": ["base/w"],
+        "rect": [238, 3296, 7, 12]
+      },
+      "gold152": {
+        "union": ["base/w"],
+        "rect": [3018, 3298, 8, 12]
+      },
+      "gold153": {
+        "union": ["base/w"],
+        "rect": [238, 3308, 14, 11]
+      },
+      "gold154": {
+        "union": ["base/w"],
+        "rect": [3011, 3310, 15, 10]
+      },
+      "gold155": {
+        "union": ["base/w"],
+        "rect": [238, 3319, 22, 12]
+      },
+      "gold156": {
+        "union": ["base/w"],
+        "rect": [3004, 3320, 22, 11]
+      },
+      "gold157": {
+        "union": ["base/w"],
+        "rect": [345, 3317, 6, 15]
+      },
+      "gold158": {
+        "union": ["base/w"],
+        "rect": [2916, 3327, 7, 15]
+      },
+      "gold159": {
+        "union": ["base/w"],
+        "rect": [238, 3331, 30, 13]
+      },
+      "gold160": {
+        "union": ["base/w"],
+        "rect": [2996, 3331, 30, 13]
+      },
+      "gold161": {
+        "union": ["base/w"],
+        "rect": [339, 3332, 12, 15]
+      },
+      "gold162": {
+        "union": ["base/w"],
+        "rect": [238, 3344, 37, 11]
+      },
+      "gold163": {
+        "union": ["base/w"],
+        "rect": [2989, 3344, 37, 12]
+      },
+      "gold164": {
+        "union": ["base/w"],
+        "rect": [2916, 3342, 13, 16]
+      },
+      "gold165": {
+        "union": ["base/w"],
+        "rect": [333, 3347, 18, 16]
+      },
+      "gold166": {
+        "union": ["base/w"],
+        "rect": [238, 3355, 44, 12]
+      },
+      "gold167": {
+        "union": ["base/w"],
+        "rect": [2982, 3356, 44, 13]
+      },
+      "gold168": {
+        "union": ["base/w"],
+        "rect": [2916, 3358, 19, 15]
+      },
+      "gold169": {
+        "union": ["base/w"],
+        "rect": [327, 3363, 24, 15]
+      },
+      "gold170": {
+        "union": ["base/w"],
+        "rect": [2916, 3373, 25, 15]
+      },
+      "gold171": {
+        "union": ["base/w"],
+        "rect": [322, 3378, 29, 11]
+      },
+      "gold172": {
+        "union": ["base/w"],
+        "rect": [238, 3367, 48, 23]
+      },
+      "gold173": {
+        "union": ["base/w"],
+        "rect": [2925, 3388, 22, 15]
+      },
+      "gold174": {
+        "union": ["base/w"],
+        "rect": [246, 3390, 42, 14]
+      },
+      "gold175": {
+        "union": ["base/w"],
+        "rect": [316, 3389, 30, 16]
+      },
+      "gold176": {
+        "union": ["base/w"],
+        "rect": [2926, 3403, 24, 6]
+      },
+      "gold177": {
+        "union": ["base/w"],
+        "rect": [310, 3405, 40, 15]
+      },
+      "gold178": {
+        "union": ["base/w"],
+        "rect": [2917, 3409, 39, 16]
+      },
+      "gold179": {
+        "union": ["base/w"],
+        "rect": [238, 3404, 53, 24]
+      },
+      "gold180": {
+        "union": ["base/w"],
+        "rect": [307, 3420, 43, 8]
+      },
+      "gold181": {
+        "union": ["base/w"],
+        "rect": [2975, 3369, 51, 60]
+      },
+      "gold182": {
+        "union": ["base/w"],
+        "rect": [2917, 3425, 41, 5]
+      },
+      "gold183": {
+        "union": ["base/w"],
+        "rect": [2974, 3429, 51, 1]
+      },
+      "gold184": {
+        "union": ["base/w"],
+        "rect": [238, 3428, 112, 279]
+      },
+      "gold185": {
+        "union": ["base/w"],
+        "rect": [2917, 3430, 108, 278]
+      },
+      "gold186": {
+        "union": ["base/w"],
+        "rect": [246, 3707, 97, 17]
+      },
+      "gold187": {
+        "union": ["base/w"],
+        "rect": [2924, 3708, 93, 17]
+      },
+      "gold188": {
+        "union": ["base/w"],
+        "rect": [239, 3724, 111, 28]
+      },
+      "gold189": {
+        "union": ["base/w"],
+        "rect": [2916, 3725, 109, 27]
+      },
+      "gold190": {
+        "union": ["base/w"],
+        "rect": [240, 3752, 22, 9]
+      },
+      "gold191": {
+        "union": ["base/w"],
+        "rect": [280, 3752, 70, 9]
+      },
+      "gold192": {
+        "union": ["base/w"],
+        "rect": [2916, 3752, 21, 9]
+      },
+      "gold193": {
+        "union": ["base/w"],
+        "rect": [2956, 3752, 69, 9]
+      },
+      "gold194": {
+        "union": ["base/w"],
+        "rect": [290, 3761, 60, 8]
+      },
+      "gold195": {
+        "union": ["base/w"],
+        "rect": [2916, 3761, 30, 8]
+      },
+      "gold196": {
+        "union": ["base/w"],
+        "rect": [2965, 3761, 60, 8]
+      },
+      "gold197": {
+        "union": ["base/w"],
+        "rect": [240, 3761, 31, 9]
+      },
+      "gold198": {
+        "union": ["base/w"],
+        "rect": [240, 3770, 37, 6]
+      },
+      "gold199": {
+        "union": ["base/w"],
+        "rect": [299, 3769, 51, 7]
+      },
+      "gold200": {
+        "union": ["base/w"],
+        "rect": [2917, 3769, 37, 7]
+      },
+      "gold201": {
+        "union": ["base/w"],
+        "rect": [2975, 3769, 50, 7]
+      },
+      "gold202": {
+        "union": ["base/w"],
+        "rect": [2941, 3776, 16, 3]
+      },
+      "gold203": {
+        "union": ["base/w"],
+        "rect": [2976, 3776, 18, 3]
+      },
+      "gold204": {
+        "union": ["base/w"],
+        "rect": [269, 3776, 12, 4]
+      },
+      "gold205": {
+        "union": ["base/w"],
+        "rect": [301, 3776, 20, 4]
+      },
+      "gold206": {
+        "union": ["base/w"],
+        "rect": [2917, 3776, 4, 4]
+      },
+      "gold207": {
+        "union": ["base/w"],
+        "rect": [3014, 3776, 11, 10]
+      },
+      "gold208": {
+        "union": ["base/w"],
+        "rect": [240, 3776, 9, 11]
+      },
+      "gold209": {
+        "union": ["base/w"],
+        "rect": [2944, 3779, 46, 8]
+      },
+      "gold210": {
+        "union": ["base/w"],
+        "rect": [273, 3780, 44, 8]
+      },
+      "gold211": {
+        "union": ["base/w"],
+        "rect": [2954, 3787, 28, 7]
+      },
+      "gold212": {
+        "union": ["base/w"],
+        "rect": [282, 3788, 27, 7]
+      },
+      "gold213": {
+        "union": ["base/w"],
+        "rect": [2962, 3794, 11, 3]
+      },
+      "gold214": {
+        "union": ["base/w"],
+        "rect": [290, 3795, 10, 3]
+      },
+      "gold215": {
+        "union": ["base/w"],
+        "rect": [240, 3787, 2, 14]
+      },
+      "gold216": {
+        "union": ["base/w"],
+        "rect": [343, 3776, 7, 32]
+      },
+      "gold217": {
+        "union": ["base/w"],
+        "rect": [3016, 3786, 9, 22]
+      },
+      "gold218": {
+        "union": ["base/w"],
+        "rect": [240, 3807, 7, 10]
+      },
+      "gold219": {
+        "union": ["base/w"],
+        "rect": [3008, 3808, 17, 9]
+      },
+      "gold220": {
+        "union": ["base/w"],
+        "rect": [335, 3808, 15, 10]
+      },
+      "gold221": {
+        "union": ["base/w"],
+        "rect": [2917, 3812, 8, 9]
+      },
+      "gold222": {
+        "union": ["base/w"],
+        "rect": [240, 3817, 16, 9]
+      },
+      "gold223": {
+        "union": ["base/w"],
+        "rect": [244, 3826, 13, 1]
+      },
+      "gold224": {
+        "union": ["base/w"],
+        "rect": [327, 3818, 23, 9]
+      },
+      "gold225": {
+        "union": ["base/w"],
+        "rect": [2917, 3821, 14, 6]
+      },
+      "gold226": {
+        "union": ["base/w"],
+        "rect": [2999, 3817, 26, 10]
+      },
+      "gold227": {
+        "union": ["base/w"],
+        "rect": [2918, 3827, 100, 8]
+      },
+      "gold228": {
+        "union": ["base/w"],
+        "rect": [245, 3827, 99, 9]
+      },
+      "gold229": {
+        "union": ["base/w"],
+        "rect": [2927, 3835, 82, 9]
+      },
+      "gold230": {
+        "union": ["base/w"],
+        "rect": [260, 3836, 75, 9]
+      },
+      "gold231": {
+        "union": ["base/w"],
+        "rect": [2935, 3844, 65, 9]
+      },
+      "gold232": {
+        "union": ["base/w"],
+        "rect": [263, 3845, 63, 9]
+      },
+      "gold233": {
+        "union": ["base/w"],
+        "rect": [2946, 3853, 45, 9]
+      },
+      "gold234": {
+        "union": ["base/w"],
+        "rect": [272, 3854, 45, 9]
+      },
+      "gold235": {
+        "union": ["base/w"],
+        "rect": [2956, 3862, 26, 9]
+      },
+      "gold236": {
+        "union": ["base/w"],
+        "rect": [281, 3863, 27, 9]
+      },
+      "gold237": {
+        "union": ["base/w"],
+        "rect": [2965, 3871, 8, 4]
+      },
+      "gold238": {
+        "union": ["base/w"],
+        "rect": [290, 3872, 9, 5]
+      },
+      "titleAndType": {
+        "union": [
+          "gold0",
+          "gold1",
+          "gold2",
+          "gold3",
+          "gold4",
+          "gold5",
+          "gold6",
+          "gold7",
+          "gold8",
+          "gold9",
+          "gold10",
+          "gold11",
+          "gold12",
+          "gold13",
+          "gold14",
+          "gold15",
+          "gold16",
+          "gold17",
+          "gold18",
+          "gold19",
+          "gold20",
+          "gold21",
+          "gold22",
+          "gold23",
+          "gold24",
+          "gold25",
+          "gold26",
+          "gold27",
+          "gold28",
+          "gold29",
+          "gold30",
+          "gold31",
+          "gold32",
+          "gold33",
+          "gold34",
+          "gold35",
+          "gold36",
+          "gold37",
+          "gold38",
+          "gold39",
+          "gold40",
+          "gold41",
+          "gold42",
+          "gold43",
+          "gold44",
+          "gold45",
+          "gold46",
+          "gold47",
+          "gold48",
+          "gold49",
+          "gold50",
+          "gold51",
+          "gold52",
+          "gold53",
+          "gold54",
+          "gold55",
+          "gold56",
+          "gold57",
+          "gold58",
+          "gold59",
+          "gold60",
+          "gold61",
+          "gold62",
+          "gold63",
+          "gold64",
+          "gold65",
+          "gold66",
+          "gold67",
+          "gold68",
+          "gold69",
+          "gold70",
+          "gold71",
+          "gold72",
+          "gold73",
+          "gold74",
+          "gold75",
+          "gold76",
+          "gold77",
+          "gold78",
+          "gold79",
+          "gold80",
+          "gold81",
+          "gold82",
+          "gold83",
+          "gold84",
+          "gold85",
+          "gold86",
+          "gold87",
+          "gold88",
+          "gold89",
+          "gold90",
+          "gold91",
+          "gold92",
+          "gold93",
+          "gold94",
+          "gold95",
+          "gold96",
+          "gold97",
+          "gold98",
+          "gold99",
+          "gold100",
+          "gold101",
+          "gold102",
+          "gold103",
+          "gold104",
+          "gold105",
+          "gold106",
+          "gold107",
+          "gold108",
+          "gold109",
+          "gold110",
+          "gold111",
+          "gold112",
+          "gold113",
+          "gold114",
+          "gold115",
+          "gold116",
+          "gold117",
+          "gold118",
+          "gold119",
+          "gold120",
+          "gold121",
+          "gold122",
+          "gold123",
+          "gold124",
+          "gold125",
+          "gold126",
+          "gold127",
+          "gold128",
+          "gold129",
+          "gold130",
+          "gold131",
+          "gold132",
+          "gold133",
+          "gold134",
+          "gold135",
+          "gold136",
+          "gold137",
+          "gold138",
+          "gold139",
+          "gold140",
+          "gold141",
+          "gold142",
+          "gold143",
+          "gold144",
+          "gold145",
+          "gold146",
+          "gold147",
+          "gold148",
+          "gold149",
+          "gold150",
+          "gold151",
+          "gold152",
+          "gold153",
+          "gold154",
+          "gold155",
+          "gold156",
+          "gold157",
+          "gold158",
+          "gold159",
+          "gold160",
+          "gold161",
+          "gold162",
+          "gold163",
+          "gold164",
+          "gold165",
+          "gold166",
+          "gold167",
+          "gold168",
+          "gold169",
+          "gold170",
+          "gold171",
+          "gold172",
+          "gold173",
+          "gold174",
+          "gold175",
+          "gold176",
+          "gold177",
+          "gold178",
+          "gold179",
+          "gold180",
+          "gold181",
+          "gold182",
+          "gold183",
+          "gold184",
+          "gold185",
+          "gold186",
+          "gold187",
+          "gold188",
+          "gold189",
+          "gold190",
+          "gold191",
+          "gold192",
+          "gold193",
+          "gold194",
+          "gold195",
+          "gold196",
+          "gold197",
+          "gold198",
+          "gold199",
+          "gold200",
+          "gold201",
+          "gold202",
+          "gold203",
+          "gold204",
+          "gold205",
+          "gold206",
+          "gold207",
+          "gold208",
+          "gold209",
+          "gold210",
+          "gold211",
+          "gold212",
+          "gold213",
+          "gold214",
+          "gold215",
+          "gold216",
+          "gold217",
+          "gold218",
+          "gold219",
+          "gold220",
+          "gold221",
+          "gold222",
+          "gold223",
+          "gold224",
+          "gold225",
+          "gold226",
+          "gold227",
+          "gold228",
+          "gold229",
+          "gold230",
+          "gold231",
+          "gold232",
+          "gold233",
+          "gold234",
+          "gold235",
+          "gold236",
+          "gold237",
+          "gold238"
+        ],
+        "minus": ["border"]
+      },
       "rules": {
         "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
         "rect": [358, 2748, 2566, 1146],
-        "minus": ["border"]
+        "minus": ["titleAndType", "border"]
       },
       "pinlines": {
         "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "minus": ["rules", "border"]
+        "minus": ["titleAndType", "rules", "border"]
       }
     },
     "writeMasks": {
       "pinlines": "glitch/masks/pinlines.png",
       "rules": "glitch/masks/rules.png",
-      "border": "glitch/masks/border.png"
+      "border": "glitch/masks/border.png",
+      "titleAndType": "glitch/masks/titleAndType.png"
     },
     "boxes": {
       "art": {
