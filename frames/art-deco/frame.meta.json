@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
+  "id": "com.github.alex-taxiera.art-deco",
+  "entry": "./index.ts",
+  "export": "artDecoFrame",
+  "author": {
+    "name": "Caalyx"
+  },
+  "license": "MPL-2.0"
+}
