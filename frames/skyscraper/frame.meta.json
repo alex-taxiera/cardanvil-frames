@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
+  "id": "com.github.alex-taxiera.skyscraper",
+  "entry": "./index.ts",
+  "export": "skyscraperFrame",
+  "author": {
+    "name": "Caalyx"
+  },
+  "license": "MPL-2.0"
+}
