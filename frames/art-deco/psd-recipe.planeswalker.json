@@ -1,0 +1,1502 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "art-deco-pw",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
+    ],
+    "tallColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": [
+      "Loyalty Graphics",
+      "Loyalty Graphics/Starting Loyalty",
+      "Loyalty Graphics/+",
+      "Loyalty Graphics/0",
+      "Loyalty Graphics/-",
+      "Name & Title Boxes",
+      "pw-3/Pinlines",
+      "pw-4/Pinlines"
+    ],
+    "hide": [
+      "Border Crop",
+      "Masks",
+      "Legal",
+      "Art Frame",
+      "Full Art Frame",
+      "Borderless Frame",
+      "Layer 1",
+      "pw-3/Text and Icons",
+      "pw-3/Color Indicator",
+      "pw-4/Text and Icons",
+      "pw-4/Color Indicator",
+      "pw-3/Textbox/Ability Dividers",
+      "pw-4/Textbox/Ability Dividers",
+      "pw-3",
+      "pw-4"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "hide": [
+        "Border",
+        "Loyalty Graphics/+",
+        "Loyalty Graphics/0",
+        "Loyalty Graphics/-"
+      ],
+      "show": [
+        "Loyalty Graphics/Starting Loyalty/Symbol",
+        "pw-3/Pinlines/{C}",
+        "Name & Title Boxes/{C}",
+        "pw-3/Textbox/Textbox"
+      ]
+    },
+    {
+      "name": "tall/{c}",
+      "each": "tallColors",
+      "hide": [
+        "Border",
+        "Loyalty Graphics/+",
+        "Loyalty Graphics/0",
+        "Loyalty Graphics/-"
+      ],
+      "show": [
+        "Loyalty Graphics/Starting Loyalty/Symbol",
+        "pw-4/Pinlines/{C}",
+        "Name & Title Boxes/{C}",
+        "pw-4/Textbox/Textbox"
+      ]
+    },
+    {
+      "name": "badge/plus",
+      "hide": [
+        "pw-3",
+        "pw-4",
+        "Name & Title Boxes",
+        "Border",
+        "Loyalty Graphics/Starting Loyalty",
+        "Loyalty Graphics/0",
+        "Loyalty Graphics/-"
+      ],
+      "show": ["Loyalty Graphics/+/Symbol"]
+    },
+    {
+      "name": "badge/minus",
+      "hide": [
+        "pw-3",
+        "pw-4",
+        "Name & Title Boxes",
+        "Border",
+        "Loyalty Graphics/Starting Loyalty",
+        "Loyalty Graphics/+",
+        "Loyalty Graphics/0"
+      ],
+      "show": ["Loyalty Graphics/-/Symbol"]
+    },
+    {
+      "name": "badge/zero",
+      "hide": [
+        "pw-3",
+        "pw-4",
+        "Name & Title Boxes",
+        "Border",
+        "Loyalty Graphics/Starting Loyalty",
+        "Loyalty Graphics/+",
+        "Loyalty Graphics/-"
+      ],
+      "show": ["Loyalty Graphics/0/Symbol"]
+    },
+    {
+      "name": "badge/loyalty",
+      "hide": [
+        "pw-3",
+        "pw-4",
+        "Name & Title Boxes",
+        "Border",
+        "Loyalty Graphics/+",
+        "Loyalty Graphics/0",
+        "Loyalty Graphics/-"
+      ],
+      "show": ["Loyalty Graphics/Starting Loyalty/Symbol"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/art-deco",
+    "artWindow": [265, 627, 2734, 1560],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "planeswalker/base/{c}.png",
+        "each": "colors"
+      },
+      {
+        "from": "tall/{c}",
+        "to": "planeswalker/tall/{c}.png",
+        "each": "tallColors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "badge/plus",
+        "to": "planeswalker/abilities/plus.png",
+        "group": "plus"
+      },
+      {
+        "from": "badge/minus",
+        "to": "planeswalker/abilities/minus.png",
+        "group": "minus"
+      },
+      {
+        "from": "badge/zero",
+        "to": "planeswalker/abilities/zero.png",
+        "group": "zero"
+      },
+      {
+        "from": "badge/loyalty",
+        "to": "planeswalker/abilities/startingLoyalty.png",
+        "group": "loyalty"
+      }
+    ],
+    "masks": {
+      "ring0": {
+        "union": ["base/w"],
+        "rect": [0, 0, 3264, 201]
+      },
+      "ring1": {
+        "union": ["base/w"],
+        "rect": [0, 201, 1330, 14]
+      },
+      "ring2": {
+        "union": ["base/w"],
+        "rect": [0, 215, 1335, 10]
+      },
+      "ring3": {
+        "union": ["base/w"],
+        "rect": [0, 225, 1333, 1]
+      },
+      "ring4": {
+        "union": ["base/w"],
+        "rect": [0, 226, 950, 1]
+      },
+      "ring5": {
+        "union": ["base/w"],
+        "rect": [0, 227, 738, 1]
+      },
+      "ring6": {
+        "union": ["base/w"],
+        "rect": [0, 228, 727, 1]
+      },
+      "ring7": {
+        "union": ["base/w"],
+        "rect": [0, 229, 640, 1]
+      },
+      "ring8": {
+        "union": ["base/w"],
+        "rect": [0, 230, 400, 26]
+      },
+      "ring9": {
+        "union": ["base/w"],
+        "rect": [0, 256, 226, 40]
+      },
+      "ring10": {
+        "union": ["base/w"],
+        "rect": [0, 296, 646, 6]
+      },
+      "ring11": {
+        "union": ["base/w"],
+        "rect": [0, 302, 345, 1]
+      },
+      "ring12": {
+        "union": ["base/w"],
+        "rect": [0, 303, 377, 1]
+      },
+      "ring13": {
+        "union": ["base/w"],
+        "rect": [0, 304, 226, 1]
+      },
+      "ring14": {
+        "union": ["base/w"],
+        "rect": [0, 305, 215, 28]
+      },
+      "ring15": {
+        "union": ["base/w"],
+        "rect": [0, 333, 222, 29]
+      },
+      "ring16": {
+        "union": ["base/w"],
+        "rect": [0, 362, 229, 23]
+      },
+      "ring17": {
+        "union": ["base/w"],
+        "rect": [0, 385, 236, 11]
+      },
+      "ring18": {
+        "union": ["base/w"],
+        "rect": [0, 396, 227, 2071]
+      },
+      "ring19": {
+        "union": ["base/w"],
+        "rect": [0, 2467, 3264, 8]
+      },
+      "ring20": {
+        "union": ["base/w"],
+        "rect": [0, 2475, 215, 25]
+      },
+      "ring21": {
+        "union": ["base/w"],
+        "rect": [0, 2500, 222, 24]
+      },
+      "ring22": {
+        "union": ["base/w"],
+        "rect": [0, 2524, 229, 22]
+      },
+      "ring23": {
+        "union": ["base/w"],
+        "rect": [0, 2546, 236, 19]
+      },
+      "ring24": {
+        "union": ["base/w"],
+        "rect": [0, 2565, 227, 1184]
+      },
+      "ring25": {
+        "union": ["base/w"],
+        "rect": [0, 3749, 234, 7]
+      },
+      "ring26": {
+        "union": ["base/w"],
+        "rect": [0, 3756, 241, 7]
+      },
+      "ring27": {
+        "union": ["base/w"],
+        "rect": [0, 3763, 248, 7]
+      },
+      "ring28": {
+        "union": ["base/w"],
+        "rect": [0, 3770, 255, 7]
+      },
+      "ring29": {
+        "union": ["base/w"],
+        "rect": [0, 3777, 262, 7]
+      },
+      "ring30": {
+        "union": ["base/w"],
+        "rect": [0, 3784, 269, 7]
+      },
+      "ring31": {
+        "union": ["base/w"],
+        "rect": [0, 3791, 276, 7]
+      },
+      "ring32": {
+        "union": ["base/w"],
+        "rect": [0, 3798, 283, 7]
+      },
+      "ring33": {
+        "union": ["base/w"],
+        "rect": [0, 3805, 290, 7]
+      },
+      "ring34": {
+        "union": ["base/w"],
+        "rect": [0, 3812, 297, 8]
+      },
+      "ring35": {
+        "union": ["base/w"],
+        "rect": [0, 3820, 304, 4]
+      },
+      "ring36": {
+        "union": ["base/w"],
+        "rect": [0, 3824, 328, 197]
+      },
+      "ring37": {
+        "union": ["base/w"],
+        "rect": [0, 4021, 2570, 9]
+      },
+      "ring38": {
+        "union": ["base/w"],
+        "rect": [0, 4030, 2578, 3]
+      },
+      "ring39": {
+        "union": ["base/w"],
+        "rect": [0, 4033, 2586, 3]
+      },
+      "ring40": {
+        "union": ["base/w"],
+        "rect": [0, 4036, 2594, 3]
+      },
+      "ring41": {
+        "union": ["base/w"],
+        "rect": [0, 4039, 2603, 3]
+      },
+      "ring42": {
+        "union": ["base/w"],
+        "rect": [0, 4042, 2611, 3]
+      },
+      "ring43": {
+        "union": ["base/w"],
+        "rect": [0, 4045, 2620, 3]
+      },
+      "ring44": {
+        "union": ["base/w"],
+        "rect": [0, 4048, 2628, 3]
+      },
+      "ring45": {
+        "union": ["base/w"],
+        "rect": [0, 4051, 2636, 3]
+      },
+      "ring46": {
+        "union": ["base/w"],
+        "rect": [0, 4054, 2645, 3]
+      },
+      "ring47": {
+        "union": ["base/w"],
+        "rect": [0, 4057, 2653, 3]
+      },
+      "ring48": {
+        "union": ["base/w"],
+        "rect": [0, 4060, 2661, 3]
+      },
+      "ring49": {
+        "union": ["base/w"],
+        "rect": [0, 4063, 2670, 3]
+      },
+      "ring50": {
+        "union": ["base/w"],
+        "rect": [0, 4066, 2678, 3]
+      },
+      "ring51": {
+        "union": ["base/w"],
+        "rect": [0, 4069, 2686, 3]
+      },
+      "ring52": {
+        "union": ["base/w"],
+        "rect": [0, 4072, 2695, 3]
+      },
+      "ring53": {
+        "union": ["base/w"],
+        "rect": [0, 4075, 2703, 3]
+      },
+      "ring54": {
+        "union": ["base/w"],
+        "rect": [0, 4078, 2711, 3]
+      },
+      "ring55": {
+        "union": ["base/w"],
+        "rect": [0, 4081, 2719, 3]
+      },
+      "ring56": {
+        "union": ["base/w"],
+        "rect": [0, 4084, 2728, 3]
+      },
+      "ring57": {
+        "union": ["base/w"],
+        "rect": [0, 4087, 2736, 3]
+      },
+      "ring58": {
+        "union": ["base/w"],
+        "rect": [0, 4090, 2744, 3]
+      },
+      "ring59": {
+        "union": ["base/w"],
+        "rect": [0, 4093, 2753, 3]
+      },
+      "ring60": {
+        "union": ["base/w"],
+        "rect": [0, 4096, 3264, 344]
+      },
+      "ring61": {
+        "union": ["base/w"],
+        "rect": [1935, 201, 1329, 13]
+      },
+      "ring62": {
+        "union": ["base/w"],
+        "rect": [1928, 214, 1336, 10]
+      },
+      "ring63": {
+        "union": ["base/w"],
+        "rect": [1934, 224, 1330, 2]
+      },
+      "ring64": {
+        "union": ["base/w"],
+        "rect": [2557, 226, 707, 1]
+      },
+      "ring65": {
+        "union": ["base/w"],
+        "rect": [2623, 227, 641, 3]
+      },
+      "ring66": {
+        "union": ["base/w"],
+        "rect": [2864, 230, 400, 26]
+      },
+      "ring67": {
+        "union": ["base/w"],
+        "rect": [3038, 256, 226, 41]
+      },
+      "ring68": {
+        "union": ["base/w"],
+        "rect": [2617, 297, 647, 5]
+      },
+      "ring69": {
+        "union": ["base/w"],
+        "rect": [3032, 302, 232, 2]
+      },
+      "ring70": {
+        "union": ["base/w"],
+        "rect": [3038, 304, 226, 1]
+      },
+      "ring71": {
+        "union": ["base/w"],
+        "rect": [3049, 305, 215, 28]
+      },
+      "ring72": {
+        "union": ["base/w"],
+        "rect": [3042, 333, 222, 27]
+      },
+      "ring73": {
+        "union": ["base/w"],
+        "rect": [3035, 360, 229, 28]
+      },
+      "ring74": {
+        "union": ["base/w"],
+        "rect": [3028, 388, 236, 8]
+      },
+      "ring75": {
+        "union": ["base/w"],
+        "rect": [3037, 396, 227, 2071]
+      },
+      "ring76": {
+        "union": ["base/w"],
+        "rect": [3049, 2475, 215, 24]
+      },
+      "ring77": {
+        "union": ["base/w"],
+        "rect": [3042, 2499, 222, 27]
+      },
+      "ring78": {
+        "union": ["base/w"],
+        "rect": [3035, 2526, 229, 25]
+      },
+      "ring79": {
+        "union": ["base/w"],
+        "rect": [3028, 2551, 236, 13]
+      },
+      "ring80": {
+        "union": ["base/w"],
+        "rect": [3037, 2564, 227, 1185]
+      },
+      "ring81": {
+        "union": ["base/w"],
+        "rect": [3030, 3749, 234, 7]
+      },
+      "ring82": {
+        "union": ["base/w"],
+        "rect": [3023, 3756, 241, 7]
+      },
+      "ring83": {
+        "union": ["base/w"],
+        "rect": [3016, 3763, 248, 7]
+      },
+      "ring84": {
+        "union": ["base/w"],
+        "rect": [3009, 3770, 255, 7]
+      },
+      "ring85": {
+        "union": ["base/w"],
+        "rect": [3002, 3777, 262, 7]
+      },
+      "ring86": {
+        "union": ["base/w"],
+        "rect": [2995, 3784, 269, 7]
+      },
+      "ring87": {
+        "union": ["base/w"],
+        "rect": [2988, 3791, 276, 7]
+      },
+      "ring88": {
+        "union": ["base/w"],
+        "rect": [2981, 3798, 283, 7]
+      },
+      "ring89": {
+        "union": ["base/w"],
+        "rect": [2974, 3805, 290, 7]
+      },
+      "ring90": {
+        "union": ["base/w"],
+        "rect": [2967, 3812, 297, 8]
+      },
+      "ring91": {
+        "union": ["base/w"],
+        "rect": [2960, 3820, 304, 3]
+      },
+      "ring92": {
+        "union": ["base/w"],
+        "rect": [2941, 3823, 323, 33]
+      },
+      "ring93": {
+        "union": ["base/w"],
+        "rect": [2950, 3856, 314, 3]
+      },
+      "ring94": {
+        "union": ["base/w"],
+        "rect": [2958, 3859, 306, 3]
+      },
+      "ring95": {
+        "union": ["base/w"],
+        "rect": [2967, 3862, 297, 3]
+      },
+      "ring96": {
+        "union": ["base/w"],
+        "rect": [2975, 3865, 289, 3]
+      },
+      "ring97": {
+        "union": ["base/w"],
+        "rect": [2984, 3868, 280, 3]
+      },
+      "ring98": {
+        "union": ["base/w"],
+        "rect": [2991, 3871, 273, 10]
+      },
+      "ring99": {
+        "union": ["base/w"],
+        "rect": [2984, 3881, 280, 9]
+      },
+      "ring100": {
+        "union": ["base/w"],
+        "rect": [2977, 3890, 287, 11]
+      },
+      "ring101": {
+        "union": ["base/w"],
+        "rect": [2970, 3901, 294, 14]
+      },
+      "ring102": {
+        "union": ["base/w"],
+        "rect": [2963, 3915, 301, 18]
+      },
+      "ring103": {
+        "union": ["base/w"],
+        "rect": [2956, 3933, 308, 32]
+      },
+      "ring104": {
+        "union": ["base/w"],
+        "rect": [2951, 3965, 313, 65]
+      },
+      "ring105": {
+        "union": ["base/w"],
+        "rect": [2944, 4030, 320, 3]
+      },
+      "ring106": {
+        "union": ["base/w"],
+        "rect": [2935, 4033, 329, 3]
+      },
+      "ring107": {
+        "union": ["base/w"],
+        "rect": [2927, 4036, 337, 3]
+      },
+      "ring108": {
+        "union": ["base/w"],
+        "rect": [2918, 4039, 346, 3]
+      },
+      "ring109": {
+        "union": ["base/w"],
+        "rect": [2910, 4042, 354, 3]
+      },
+      "ring110": {
+        "union": ["base/w"],
+        "rect": [2901, 4045, 363, 3]
+      },
+      "ring111": {
+        "union": ["base/w"],
+        "rect": [2893, 4048, 371, 3]
+      },
+      "ring112": {
+        "union": ["base/w"],
+        "rect": [2885, 4051, 379, 3]
+      },
+      "ring113": {
+        "union": ["base/w"],
+        "rect": [2876, 4054, 388, 3]
+      },
+      "ring114": {
+        "union": ["base/w"],
+        "rect": [2868, 4057, 396, 3]
+      },
+      "ring115": {
+        "union": ["base/w"],
+        "rect": [2860, 4060, 404, 3]
+      },
+      "ring116": {
+        "union": ["base/w"],
+        "rect": [2851, 4063, 413, 3]
+      },
+      "ring117": {
+        "union": ["base/w"],
+        "rect": [2843, 4066, 421, 3]
+      },
+      "ring118": {
+        "union": ["base/w"],
+        "rect": [2835, 4069, 429, 3]
+      },
+      "ring119": {
+        "union": ["base/w"],
+        "rect": [2827, 4072, 437, 3]
+      },
+      "ring120": {
+        "union": ["base/w"],
+        "rect": [2818, 4075, 446, 3]
+      },
+      "ring121": {
+        "union": ["base/w"],
+        "rect": [2810, 4078, 454, 3]
+      },
+      "ring122": {
+        "union": ["base/w"],
+        "rect": [2802, 4081, 462, 3]
+      },
+      "ring123": {
+        "union": ["base/w"],
+        "rect": [2793, 4084, 471, 3]
+      },
+      "ring124": {
+        "union": ["base/w"],
+        "rect": [2785, 4087, 479, 3]
+      },
+      "ring125": {
+        "union": ["base/w"],
+        "rect": [2777, 4090, 487, 3]
+      },
+      "ring126": {
+        "union": ["base/w"],
+        "rect": [2768, 4093, 496, 3]
+      },
+      "border": {
+        "union": [
+          "ring0",
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6",
+          "ring7",
+          "ring8",
+          "ring9",
+          "ring10",
+          "ring11",
+          "ring12",
+          "ring13",
+          "ring14",
+          "ring15",
+          "ring16",
+          "ring17",
+          "ring18",
+          "ring19",
+          "ring20",
+          "ring21",
+          "ring22",
+          "ring23",
+          "ring24",
+          "ring25",
+          "ring26",
+          "ring27",
+          "ring28",
+          "ring29",
+          "ring30",
+          "ring31",
+          "ring32",
+          "ring33",
+          "ring34",
+          "ring35",
+          "ring36",
+          "ring37",
+          "ring38",
+          "ring39",
+          "ring40",
+          "ring41",
+          "ring42",
+          "ring43",
+          "ring44",
+          "ring45",
+          "ring46",
+          "ring47",
+          "ring48",
+          "ring49",
+          "ring50",
+          "ring51",
+          "ring52",
+          "ring53",
+          "ring54",
+          "ring55",
+          "ring56",
+          "ring57",
+          "ring58",
+          "ring59",
+          "ring60",
+          "ring61",
+          "ring62",
+          "ring63",
+          "ring64",
+          "ring65",
+          "ring66",
+          "ring67",
+          "ring68",
+          "ring69",
+          "ring70",
+          "ring71",
+          "ring72",
+          "ring73",
+          "ring74",
+          "ring75",
+          "ring76",
+          "ring77",
+          "ring78",
+          "ring79",
+          "ring80",
+          "ring81",
+          "ring82",
+          "ring83",
+          "ring84",
+          "ring85",
+          "ring86",
+          "ring87",
+          "ring88",
+          "ring89",
+          "ring90",
+          "ring91",
+          "ring92",
+          "ring93",
+          "ring94",
+          "ring95",
+          "ring96",
+          "ring97",
+          "ring98",
+          "ring99",
+          "ring100",
+          "ring101",
+          "ring102",
+          "ring103",
+          "ring104",
+          "ring105",
+          "ring106",
+          "ring107",
+          "ring108",
+          "ring109",
+          "ring110",
+          "ring111",
+          "ring112",
+          "ring113",
+          "ring114",
+          "ring115",
+          "ring116",
+          "ring117",
+          "ring118",
+          "ring119",
+          "ring120",
+          "ring121",
+          "ring122",
+          "ring123",
+          "ring124",
+          "ring125",
+          "ring126"
+        ]
+      },
+      "pinlines": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "minus": ["border"]
+      },
+      "ringTall0": {
+        "union": ["tall/w"],
+        "rect": [0, 0, 3264, 201]
+      },
+      "ringTall1": {
+        "union": ["tall/w"],
+        "rect": [0, 201, 1330, 14]
+      },
+      "ringTall2": {
+        "union": ["tall/w"],
+        "rect": [0, 215, 1335, 10]
+      },
+      "ringTall3": {
+        "union": ["tall/w"],
+        "rect": [0, 225, 1333, 1]
+      },
+      "ringTall4": {
+        "union": ["tall/w"],
+        "rect": [0, 226, 950, 1]
+      },
+      "ringTall5": {
+        "union": ["tall/w"],
+        "rect": [0, 227, 738, 1]
+      },
+      "ringTall6": {
+        "union": ["tall/w"],
+        "rect": [0, 228, 727, 1]
+      },
+      "ringTall7": {
+        "union": ["tall/w"],
+        "rect": [0, 229, 640, 1]
+      },
+      "ringTall8": {
+        "union": ["tall/w"],
+        "rect": [0, 230, 400, 26]
+      },
+      "ringTall9": {
+        "union": ["tall/w"],
+        "rect": [0, 256, 226, 40]
+      },
+      "ringTall10": {
+        "union": ["tall/w"],
+        "rect": [0, 296, 646, 6]
+      },
+      "ringTall11": {
+        "union": ["tall/w"],
+        "rect": [0, 302, 345, 1]
+      },
+      "ringTall12": {
+        "union": ["tall/w"],
+        "rect": [0, 303, 377, 1]
+      },
+      "ringTall13": {
+        "union": ["tall/w"],
+        "rect": [0, 304, 226, 1]
+      },
+      "ringTall14": {
+        "union": ["tall/w"],
+        "rect": [0, 305, 215, 28]
+      },
+      "ringTall15": {
+        "union": ["tall/w"],
+        "rect": [0, 333, 222, 29]
+      },
+      "ringTall16": {
+        "union": ["tall/w"],
+        "rect": [0, 362, 229, 23]
+      },
+      "ringTall17": {
+        "union": ["tall/w"],
+        "rect": [0, 385, 236, 11]
+      },
+      "ringTall18": {
+        "union": ["tall/w"],
+        "rect": [0, 396, 227, 1820]
+      },
+      "ringTall19": {
+        "union": ["tall/w"],
+        "rect": [0, 2216, 215, 37]
+      },
+      "ringTall20": {
+        "union": ["tall/w"],
+        "rect": [0, 2253, 222, 22]
+      },
+      "ringTall21": {
+        "union": ["tall/w"],
+        "rect": [0, 2275, 229, 23]
+      },
+      "ringTall22": {
+        "union": ["tall/w"],
+        "rect": [0, 2298, 236, 2]
+      },
+      "ringTall23": {
+        "union": ["tall/w"],
+        "rect": [0, 2300, 227, 1449]
+      },
+      "ringTall24": {
+        "union": ["tall/w"],
+        "rect": [0, 3749, 234, 7]
+      },
+      "ringTall25": {
+        "union": ["tall/w"],
+        "rect": [0, 3756, 241, 7]
+      },
+      "ringTall26": {
+        "union": ["tall/w"],
+        "rect": [0, 3763, 248, 7]
+      },
+      "ringTall27": {
+        "union": ["tall/w"],
+        "rect": [0, 3770, 255, 7]
+      },
+      "ringTall28": {
+        "union": ["tall/w"],
+        "rect": [0, 3777, 262, 7]
+      },
+      "ringTall29": {
+        "union": ["tall/w"],
+        "rect": [0, 3784, 269, 7]
+      },
+      "ringTall30": {
+        "union": ["tall/w"],
+        "rect": [0, 3791, 276, 7]
+      },
+      "ringTall31": {
+        "union": ["tall/w"],
+        "rect": [0, 3798, 283, 7]
+      },
+      "ringTall32": {
+        "union": ["tall/w"],
+        "rect": [0, 3805, 290, 7]
+      },
+      "ringTall33": {
+        "union": ["tall/w"],
+        "rect": [0, 3812, 297, 8]
+      },
+      "ringTall34": {
+        "union": ["tall/w"],
+        "rect": [0, 3820, 304, 4]
+      },
+      "ringTall35": {
+        "union": ["tall/w"],
+        "rect": [0, 3824, 328, 197]
+      },
+      "ringTall36": {
+        "union": ["tall/w"],
+        "rect": [0, 4021, 2570, 9]
+      },
+      "ringTall37": {
+        "union": ["tall/w"],
+        "rect": [0, 4030, 2578, 3]
+      },
+      "ringTall38": {
+        "union": ["tall/w"],
+        "rect": [0, 4033, 2586, 3]
+      },
+      "ringTall39": {
+        "union": ["tall/w"],
+        "rect": [0, 4036, 2594, 3]
+      },
+      "ringTall40": {
+        "union": ["tall/w"],
+        "rect": [0, 4039, 2603, 3]
+      },
+      "ringTall41": {
+        "union": ["tall/w"],
+        "rect": [0, 4042, 2611, 3]
+      },
+      "ringTall42": {
+        "union": ["tall/w"],
+        "rect": [0, 4045, 2620, 3]
+      },
+      "ringTall43": {
+        "union": ["tall/w"],
+        "rect": [0, 4048, 2628, 3]
+      },
+      "ringTall44": {
+        "union": ["tall/w"],
+        "rect": [0, 4051, 2636, 3]
+      },
+      "ringTall45": {
+        "union": ["tall/w"],
+        "rect": [0, 4054, 2645, 3]
+      },
+      "ringTall46": {
+        "union": ["tall/w"],
+        "rect": [0, 4057, 2653, 3]
+      },
+      "ringTall47": {
+        "union": ["tall/w"],
+        "rect": [0, 4060, 2661, 3]
+      },
+      "ringTall48": {
+        "union": ["tall/w"],
+        "rect": [0, 4063, 2670, 3]
+      },
+      "ringTall49": {
+        "union": ["tall/w"],
+        "rect": [0, 4066, 2678, 3]
+      },
+      "ringTall50": {
+        "union": ["tall/w"],
+        "rect": [0, 4069, 2686, 3]
+      },
+      "ringTall51": {
+        "union": ["tall/w"],
+        "rect": [0, 4072, 2695, 3]
+      },
+      "ringTall52": {
+        "union": ["tall/w"],
+        "rect": [0, 4075, 2703, 3]
+      },
+      "ringTall53": {
+        "union": ["tall/w"],
+        "rect": [0, 4078, 2711, 3]
+      },
+      "ringTall54": {
+        "union": ["tall/w"],
+        "rect": [0, 4081, 2719, 3]
+      },
+      "ringTall55": {
+        "union": ["tall/w"],
+        "rect": [0, 4084, 2728, 3]
+      },
+      "ringTall56": {
+        "union": ["tall/w"],
+        "rect": [0, 4087, 2736, 3]
+      },
+      "ringTall57": {
+        "union": ["tall/w"],
+        "rect": [0, 4090, 2744, 3]
+      },
+      "ringTall58": {
+        "union": ["tall/w"],
+        "rect": [0, 4093, 2753, 3]
+      },
+      "ringTall59": {
+        "union": ["tall/w"],
+        "rect": [0, 4096, 3264, 344]
+      },
+      "ringTall60": {
+        "union": ["tall/w"],
+        "rect": [1935, 201, 1329, 13]
+      },
+      "ringTall61": {
+        "union": ["tall/w"],
+        "rect": [1928, 214, 1336, 10]
+      },
+      "ringTall62": {
+        "union": ["tall/w"],
+        "rect": [1934, 224, 1330, 2]
+      },
+      "ringTall63": {
+        "union": ["tall/w"],
+        "rect": [2557, 226, 707, 1]
+      },
+      "ringTall64": {
+        "union": ["tall/w"],
+        "rect": [2623, 227, 641, 3]
+      },
+      "ringTall65": {
+        "union": ["tall/w"],
+        "rect": [2864, 230, 400, 26]
+      },
+      "ringTall66": {
+        "union": ["tall/w"],
+        "rect": [3038, 256, 226, 41]
+      },
+      "ringTall67": {
+        "union": ["tall/w"],
+        "rect": [2617, 297, 647, 5]
+      },
+      "ringTall68": {
+        "union": ["tall/w"],
+        "rect": [3032, 302, 232, 2]
+      },
+      "ringTall69": {
+        "union": ["tall/w"],
+        "rect": [3038, 304, 226, 1]
+      },
+      "ringTall70": {
+        "union": ["tall/w"],
+        "rect": [3049, 305, 215, 28]
+      },
+      "ringTall71": {
+        "union": ["tall/w"],
+        "rect": [3042, 333, 222, 27]
+      },
+      "ringTall72": {
+        "union": ["tall/w"],
+        "rect": [3035, 360, 229, 27]
+      },
+      "ringTall73": {
+        "union": ["tall/w"],
+        "rect": [3028, 387, 236, 9]
+      },
+      "ringTall74": {
+        "union": ["tall/w"],
+        "rect": [3037, 396, 227, 1820]
+      },
+      "ringTall75": {
+        "union": ["tall/w"],
+        "rect": [3049, 2216, 215, 36]
+      },
+      "ringTall76": {
+        "union": ["tall/w"],
+        "rect": [3042, 2252, 222, 24]
+      },
+      "ringTall77": {
+        "union": ["tall/w"],
+        "rect": [3037, 2276, 227, 1473]
+      },
+      "ringTall78": {
+        "union": ["tall/w"],
+        "rect": [3030, 3749, 234, 7]
+      },
+      "ringTall79": {
+        "union": ["tall/w"],
+        "rect": [3023, 3756, 241, 7]
+      },
+      "ringTall80": {
+        "union": ["tall/w"],
+        "rect": [3016, 3763, 248, 7]
+      },
+      "ringTall81": {
+        "union": ["tall/w"],
+        "rect": [3009, 3770, 255, 7]
+      },
+      "ringTall82": {
+        "union": ["tall/w"],
+        "rect": [3002, 3777, 262, 7]
+      },
+      "ringTall83": {
+        "union": ["tall/w"],
+        "rect": [2995, 3784, 269, 7]
+      },
+      "ringTall84": {
+        "union": ["tall/w"],
+        "rect": [2988, 3791, 276, 7]
+      },
+      "ringTall85": {
+        "union": ["tall/w"],
+        "rect": [2981, 3798, 283, 7]
+      },
+      "ringTall86": {
+        "union": ["tall/w"],
+        "rect": [2974, 3805, 290, 7]
+      },
+      "ringTall87": {
+        "union": ["tall/w"],
+        "rect": [2967, 3812, 297, 8]
+      },
+      "ringTall88": {
+        "union": ["tall/w"],
+        "rect": [2960, 3820, 304, 3]
+      },
+      "ringTall89": {
+        "union": ["tall/w"],
+        "rect": [2941, 3823, 323, 33]
+      },
+      "ringTall90": {
+        "union": ["tall/w"],
+        "rect": [2950, 3856, 314, 3]
+      },
+      "ringTall91": {
+        "union": ["tall/w"],
+        "rect": [2958, 3859, 306, 3]
+      },
+      "ringTall92": {
+        "union": ["tall/w"],
+        "rect": [2967, 3862, 297, 3]
+      },
+      "ringTall93": {
+        "union": ["tall/w"],
+        "rect": [2975, 3865, 289, 3]
+      },
+      "ringTall94": {
+        "union": ["tall/w"],
+        "rect": [2984, 3868, 280, 3]
+      },
+      "ringTall95": {
+        "union": ["tall/w"],
+        "rect": [2991, 3871, 273, 10]
+      },
+      "ringTall96": {
+        "union": ["tall/w"],
+        "rect": [2984, 3881, 280, 9]
+      },
+      "ringTall97": {
+        "union": ["tall/w"],
+        "rect": [2977, 3890, 287, 11]
+      },
+      "ringTall98": {
+        "union": ["tall/w"],
+        "rect": [2970, 3901, 294, 14]
+      },
+      "ringTall99": {
+        "union": ["tall/w"],
+        "rect": [2963, 3915, 301, 18]
+      },
+      "ringTall100": {
+        "union": ["tall/w"],
+        "rect": [2956, 3933, 308, 32]
+      },
+      "ringTall101": {
+        "union": ["tall/w"],
+        "rect": [2951, 3965, 313, 65]
+      },
+      "ringTall102": {
+        "union": ["tall/w"],
+        "rect": [2944, 4030, 320, 3]
+      },
+      "ringTall103": {
+        "union": ["tall/w"],
+        "rect": [2935, 4033, 329, 3]
+      },
+      "ringTall104": {
+        "union": ["tall/w"],
+        "rect": [2927, 4036, 337, 3]
+      },
+      "ringTall105": {
+        "union": ["tall/w"],
+        "rect": [2918, 4039, 346, 3]
+      },
+      "ringTall106": {
+        "union": ["tall/w"],
+        "rect": [2910, 4042, 354, 3]
+      },
+      "ringTall107": {
+        "union": ["tall/w"],
+        "rect": [2901, 4045, 363, 3]
+      },
+      "ringTall108": {
+        "union": ["tall/w"],
+        "rect": [2893, 4048, 371, 3]
+      },
+      "ringTall109": {
+        "union": ["tall/w"],
+        "rect": [2885, 4051, 379, 3]
+      },
+      "ringTall110": {
+        "union": ["tall/w"],
+        "rect": [2876, 4054, 388, 3]
+      },
+      "ringTall111": {
+        "union": ["tall/w"],
+        "rect": [2868, 4057, 396, 3]
+      },
+      "ringTall112": {
+        "union": ["tall/w"],
+        "rect": [2860, 4060, 404, 3]
+      },
+      "ringTall113": {
+        "union": ["tall/w"],
+        "rect": [2851, 4063, 413, 3]
+      },
+      "ringTall114": {
+        "union": ["tall/w"],
+        "rect": [2843, 4066, 421, 3]
+      },
+      "ringTall115": {
+        "union": ["tall/w"],
+        "rect": [2835, 4069, 429, 3]
+      },
+      "ringTall116": {
+        "union": ["tall/w"],
+        "rect": [2827, 4072, 437, 3]
+      },
+      "ringTall117": {
+        "union": ["tall/w"],
+        "rect": [2818, 4075, 446, 3]
+      },
+      "ringTall118": {
+        "union": ["tall/w"],
+        "rect": [2810, 4078, 454, 3]
+      },
+      "ringTall119": {
+        "union": ["tall/w"],
+        "rect": [2802, 4081, 462, 3]
+      },
+      "ringTall120": {
+        "union": ["tall/w"],
+        "rect": [2793, 4084, 471, 3]
+      },
+      "ringTall121": {
+        "union": ["tall/w"],
+        "rect": [2785, 4087, 479, 3]
+      },
+      "ringTall122": {
+        "union": ["tall/w"],
+        "rect": [2777, 4090, 487, 3]
+      },
+      "ringTall123": {
+        "union": ["tall/w"],
+        "rect": [2768, 4093, 496, 3]
+      },
+      "borderTall": {
+        "union": [
+          "ringTall0",
+          "ringTall1",
+          "ringTall2",
+          "ringTall3",
+          "ringTall4",
+          "ringTall5",
+          "ringTall6",
+          "ringTall7",
+          "ringTall8",
+          "ringTall9",
+          "ringTall10",
+          "ringTall11",
+          "ringTall12",
+          "ringTall13",
+          "ringTall14",
+          "ringTall15",
+          "ringTall16",
+          "ringTall17",
+          "ringTall18",
+          "ringTall19",
+          "ringTall20",
+          "ringTall21",
+          "ringTall22",
+          "ringTall23",
+          "ringTall24",
+          "ringTall25",
+          "ringTall26",
+          "ringTall27",
+          "ringTall28",
+          "ringTall29",
+          "ringTall30",
+          "ringTall31",
+          "ringTall32",
+          "ringTall33",
+          "ringTall34",
+          "ringTall35",
+          "ringTall36",
+          "ringTall37",
+          "ringTall38",
+          "ringTall39",
+          "ringTall40",
+          "ringTall41",
+          "ringTall42",
+          "ringTall43",
+          "ringTall44",
+          "ringTall45",
+          "ringTall46",
+          "ringTall47",
+          "ringTall48",
+          "ringTall49",
+          "ringTall50",
+          "ringTall51",
+          "ringTall52",
+          "ringTall53",
+          "ringTall54",
+          "ringTall55",
+          "ringTall56",
+          "ringTall57",
+          "ringTall58",
+          "ringTall59",
+          "ringTall60",
+          "ringTall61",
+          "ringTall62",
+          "ringTall63",
+          "ringTall64",
+          "ringTall65",
+          "ringTall66",
+          "ringTall67",
+          "ringTall68",
+          "ringTall69",
+          "ringTall70",
+          "ringTall71",
+          "ringTall72",
+          "ringTall73",
+          "ringTall74",
+          "ringTall75",
+          "ringTall76",
+          "ringTall77",
+          "ringTall78",
+          "ringTall79",
+          "ringTall80",
+          "ringTall81",
+          "ringTall82",
+          "ringTall83",
+          "ringTall84",
+          "ringTall85",
+          "ringTall86",
+          "ringTall87",
+          "ringTall88",
+          "ringTall89",
+          "ringTall90",
+          "ringTall91",
+          "ringTall92",
+          "ringTall93",
+          "ringTall94",
+          "ringTall95",
+          "ringTall96",
+          "ringTall97",
+          "ringTall98",
+          "ringTall99",
+          "ringTall100",
+          "ringTall101",
+          "ringTall102",
+          "ringTall103",
+          "ringTall104",
+          "ringTall105",
+          "ringTall106",
+          "ringTall107",
+          "ringTall108",
+          "ringTall109",
+          "ringTall110",
+          "ringTall111",
+          "ringTall112",
+          "ringTall113",
+          "ringTall114",
+          "ringTall115",
+          "ringTall116",
+          "ringTall117",
+          "ringTall118",
+          "ringTall119",
+          "ringTall120",
+          "ringTall121",
+          "ringTall122",
+          "ringTall123"
+        ]
+      },
+      "pinlinesTall": {
+        "union": ["tall/w", "tall/u", "tall/b", "tall/r", "tall/g"],
+        "minus": ["borderTall"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "planeswalker/masks/pinlines.png",
+      "border": "planeswalker/masks/border.png",
+      "pinlinesTall": "planeswalker/tall-masks/pinlines.png",
+      "borderTall": "planeswalker/tall-masks/border.png"
+    }
+  }
+}
