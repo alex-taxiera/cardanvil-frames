@@ -50,7 +50,7 @@ function withToken(card: LayoutConfig) {
       ...card,
       boxes: {
         ...card.boxes,
-        title: { ...card.boxes.title, width: 2492, textAlign: "center" },
+        title: { ...card.boxes.title, width: 2600, textAlign: "center" },
       },
     },
   } satisfies Record<string, LayoutConfig>;
