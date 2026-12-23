@@ -17,7 +17,12 @@ import * as pt from "./regular/pt";
  * the bars and the background gold, so those come from the Gold sheet. The masks
  * are the PSD's own layer shapes: `titleAndType` is the bars, and `pinlines` and
  * `rules` split its one pinlines-and-text-box layer. Card Anvil does the
- * blending, through its shared `rightHalf`; the frame ships no two-colour art.
+ * blending; the frame ships no two-colour art.
+ *
+ * The two colours meet in a paint splatter, as printed, so the frame ships a
+ * `rightHalf` of its own (`build-right-half.ts` solves it from the PSD's pair
+ * layers). The PSD splits its crowns with the same splatter. An app older than
+ * contract 1.22 splits the crown with its own soft fade instead.
  *
  * Hybrid cards get the Land bars (`c2` is the Land sheet) and a two-colour
  * background, as Proxyshop draws them.

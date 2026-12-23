@@ -77,6 +77,17 @@
         "c": "l",
         "C": "Land"
       }
+    ],
+    "pairs": [
+      {
+        "P": "WB"
+      },
+      {
+        "P": "UR"
+      },
+      {
+        "P": "BG"
+      }
     ]
   },
   "baseline": {
@@ -147,6 +158,27 @@
         "Border"
       ],
       "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "pair/{P}",
+      "each": "pairs",
+      "show": [
+        "Pinlines & Textbox/{P}",
+        "Name & Title Boxes/Gold",
+        "Background/{P}"
+      ]
+    },
+    {
+      "name": "crownPair/{P}",
+      "each": "pairs",
+      "show": [
+        "Pinlines & Textbox/{P}",
+        "Name & Title Boxes/Gold",
+        "Background/{P}",
+        "Legendary Crown/{P}",
+        "Border/Legendary Border"
+      ],
+      "hide": ["Border/Normal Border"]
     },
     {
       "name": "mask/bars",
