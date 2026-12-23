@@ -647,19 +647,704 @@
           "ring108"
         ]
       },
-      "rules": {
-        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "rect": [349, 2744, 2566, 1241],
-        "minus": ["border"]
+      "split0": {
+        "union": ["base/w"],
+        "rect": [1032, 0, 572, 168]
+      },
+      "split1": {
+        "union": ["base/w"],
+        "rect": [1659, 0, 573, 168]
+      },
+      "split2": {
+        "union": ["base/w"],
+        "rect": [1848, 168, 404, 73]
+      },
+      "split3": {
+        "union": ["base/w"],
+        "rect": [1931, 241, 79, 1]
+      },
+      "split4": {
+        "union": ["base/w"],
+        "rect": [2165, 241, 87, 1]
+      },
+      "split5": {
+        "union": ["base/w"],
+        "rect": [1008, 168, 408, 88]
+      },
+      "split6": {
+        "union": ["base/w"],
+        "rect": [1932, 242, 324, 17]
+      },
+      "split7": {
+        "union": ["base/w"],
+        "rect": [1234, 256, 82, 4]
+      },
+      "split8": {
+        "union": ["base/w"],
+        "rect": [1952, 259, 78, 2]
+      },
+      "split9": {
+        "union": ["base/w"],
+        "rect": [1226, 260, 85, 6]
+      },
+      "split10": {
+        "union": ["base/w"],
+        "rect": [1954, 261, 84, 6]
+      },
+      "split11": {
+        "union": ["base/w"],
+        "rect": [1222, 266, 82, 5]
+      },
+      "split12": {
+        "union": ["base/w"],
+        "rect": [1961, 267, 83, 5]
+      },
+      "split13": {
+        "union": ["base/w"],
+        "rect": [1215, 271, 84, 5]
+      },
+      "split14": {
+        "union": ["base/w"],
+        "rect": [1966, 272, 83, 5]
+      },
+      "split15": {
+        "union": ["base/w"],
+        "rect": [1211, 276, 82, 5]
+      },
+      "split16": {
+        "union": ["base/w"],
+        "rect": [1972, 277, 83, 5]
+      },
+      "split17": {
+        "union": ["base/w"],
+        "rect": [1203, 281, 84, 6]
+      },
+      "split18": {
+        "union": ["base/w"],
+        "rect": [1977, 282, 84, 5]
+      },
+      "split19": {
+        "union": ["base/w"],
+        "rect": [1199, 287, 82, 5]
+      },
+      "split20": {
+        "union": ["base/w"],
+        "rect": [1983, 287, 82, 5]
+      },
+      "split21": {
+        "union": ["base/w"],
+        "rect": [1193, 292, 82, 4]
+      },
+      "split22": {
+        "union": ["base/w"],
+        "rect": [1989, 292, 82, 4]
+      },
+      "split23": {
+        "union": ["base/w"],
+        "rect": [1186, 296, 85, 4]
+      },
+      "split24": {
+        "union": ["base/w"],
+        "rect": [1993, 296, 85, 4]
+      },
+      "split25": {
+        "union": ["base/w"],
+        "rect": [1182, 300, 84, 2]
+      },
+      "split26": {
+        "union": ["base/w"],
+        "rect": [1175, 303, 1, 1]
+      },
+      "split27": {
+        "union": ["base/w"],
+        "rect": [1177, 302, 87, 2]
+      },
+      "split28": {
+        "union": ["base/w"],
+        "rect": [1998, 300, 89, 4]
+      },
+      "split29": {
+        "union": ["base/w"],
+        "rect": [2088, 303, 1, 1]
+      },
+      "split30": {
+        "union": ["base/w"],
+        "rect": [290, 260, 289, 48]
+      },
+      "split31": {
+        "union": ["base/w"],
+        "rect": [1162, 304, 99, 4]
+      },
+      "split32": {
+        "union": ["base/w"],
+        "rect": [2003, 304, 99, 4]
+      },
+      "split33": {
+        "union": ["base/w"],
+        "rect": [2685, 260, 289, 48]
+      },
+      "split34": {
+        "union": ["base/w"],
+        "rect": [205, 308, 1052, 268]
+      },
+      "split35": {
+        "union": ["base/w"],
+        "rect": [2007, 308, 1052, 268]
+      },
+      "split36": {
+        "union": ["base/w"],
+        "rect": [290, 576, 302, 11]
+      },
+      "split37": {
+        "union": ["base/w"],
+        "rect": [666, 576, 573, 11]
+      },
+      "split38": {
+        "union": ["base/w"],
+        "rect": [2025, 576, 573, 11]
+      },
+      "split39": {
+        "union": ["base/w"],
+        "rect": [2672, 576, 302, 11]
+      },
+      "split40": {
+        "union": ["base/w"],
+        "rect": [295, 587, 290, 7]
+      },
+      "split41": {
+        "union": ["base/w"],
+        "rect": [2679, 587, 290, 7]
+      },
+      "split42": {
+        "union": ["base/w"],
+        "rect": [659, 587, 584, 8]
+      },
+      "split43": {
+        "union": ["base/w"],
+        "rect": [2021, 587, 584, 8]
+      },
+      "split44": {
+        "union": ["base/w"],
+        "rect": [297, 594, 282, 8]
+      },
+      "split45": {
+        "union": ["base/w"],
+        "rect": [654, 595, 593, 7]
+      },
+      "split46": {
+        "union": ["base/w"],
+        "rect": [2685, 594, 282, 8]
+      },
+      "split47": {
+        "union": ["base/w"],
+        "rect": [2016, 595, 595, 8]
+      },
+      "split48": {
+        "union": ["base/w"],
+        "rect": [301, 602, 272, 6]
+      },
+      "split49": {
+        "union": ["base/w"],
+        "rect": [2691, 602, 272, 6]
+      },
+      "split50": {
+        "union": ["base/w"],
+        "rect": [648, 602, 605, 8]
+      },
+      "split51": {
+        "union": ["base/w"],
+        "rect": [2011, 603, 605, 7]
+      },
+      "split52": {
+        "union": ["base/w"],
+        "rect": [304, 608, 263, 7]
+      },
+      "split53": {
+        "union": ["base/w"],
+        "rect": [2697, 608, 263, 7]
+      },
+      "split54": {
+        "union": ["base/w"],
+        "rect": [642, 610, 614, 7]
+      },
+      "split55": {
+        "union": ["base/w"],
+        "rect": [2008, 610, 614, 7]
+      },
+      "split56": {
+        "union": ["base/w"],
+        "rect": [307, 615, 254, 6]
+      },
+      "split57": {
+        "union": ["base/w"],
+        "rect": [2703, 615, 254, 6]
+      },
+      "split58": {
+        "union": ["base/w"],
+        "rect": [310, 621, 245, 3]
+      },
+      "split59": {
+        "union": ["base/w"],
+        "rect": [638, 617, 621, 7]
+      },
+      "split60": {
+        "union": ["base/w"],
+        "rect": [2005, 617, 621, 7]
+      },
+      "split61": {
+        "union": ["base/w"],
+        "rect": [2709, 621, 245, 3]
+      },
+      "split62": {
+        "union": ["base/w"],
+        "rect": [290, 2346, 229, 89]
+      },
+      "split63": {
+        "union": ["base/w"],
+        "rect": [297, 2435, 227, 3]
+      },
+      "split64": {
+        "union": ["base/w"],
+        "rect": [298, 2438, 75, 6]
+      },
+      "split65": {
+        "union": ["base/w"],
+        "rect": [389, 2438, 149, 6]
+      },
+      "split66": {
+        "union": ["base/w"],
+        "rect": [398, 2444, 154, 5]
+      },
+      "split67": {
+        "union": ["base/w"],
+        "rect": [302, 2444, 65, 6]
+      },
+      "split68": {
+        "union": ["base/w"],
+        "rect": [2857, 2406, 113, 46]
+      },
+      "split69": {
+        "union": ["base/w"],
+        "rect": [405, 2449, 157, 5]
+      },
+      "split70": {
+        "union": ["base/w"],
+        "rect": [305, 2450, 58, 5]
+      },
+      "split71": {
+        "union": ["base/w"],
+        "rect": [2842, 2452, 132, 7]
+      },
+      "split72": {
+        "union": ["base/w"],
+        "rect": [416, 2454, 162, 6]
+      },
+      "split73": {
+        "union": ["base/w"],
+        "rect": [307, 2455, 50, 9]
+      },
+      "split74": {
+        "union": ["base/w"],
+        "rect": [427, 2460, 167, 5]
+      },
+      "split75": {
+        "union": ["base/w"],
+        "rect": [2830, 2459, 148, 7]
+      },
+      "split76": {
+        "union": ["base/w"],
+        "rect": [435, 2465, 164, 3]
+      },
+      "split77": {
+        "union": ["base/w"],
+        "rect": [309, 2464, 44, 6]
+      },
+      "split78": {
+        "union": ["base/w"],
+        "rect": [444, 2468, 166, 4]
+      },
+      "split79": {
+        "union": ["base/w"],
+        "rect": [2817, 2466, 163, 6]
+      },
+      "split80": {
+        "union": ["base/w"],
+        "rect": [454, 2472, 167, 4]
+      },
+      "split81": {
+        "union": ["base/w"],
+        "rect": [2804, 2472, 178, 6]
+      },
+      "split82": {
+        "union": ["base/w"],
+        "rect": [309, 2470, 40, 9]
+      },
+      "split83": {
+        "union": ["base/w"],
+        "rect": [464, 2476, 169, 8]
+      },
+      "split84": {
+        "union": ["base/w"],
+        "rect": [2799, 2478, 187, 7]
+      },
+      "split85": {
+        "union": ["base/w"],
+        "rect": [2923, 2485, 68, 17]
+      },
+      "split86": {
+        "union": ["base/w"],
+        "rect": [307, 2479, 38, 35]
+      },
+      "split87": {
+        "union": ["base/w"],
+        "rect": [2933, 2502, 64, 19]
+      },
+      "split88": {
+        "union": ["base/w"],
+        "rect": [301, 2514, 22, 17]
+      },
+      "split89": {
+        "union": ["base/w"],
+        "rect": [296, 2531, 19, 8]
+      },
+      "split90": {
+        "union": ["base/w"],
+        "rect": [2943, 2521, 60, 23]
+      },
+      "split91": {
+        "union": ["base/w"],
+        "rect": [290, 2539, 23, 6]
+      },
+      "split92": {
+        "union": ["base/w"],
+        "rect": [281, 2545, 30, 6]
+      },
+      "split93": {
+        "union": ["base/w"],
+        "rect": [267, 2551, 42, 5]
+      },
+      "split94": {
+        "union": ["base/w"],
+        "rect": [2953, 2544, 56, 28]
+      },
+      "split95": {
+        "union": ["base/w"],
+        "rect": [247, 2556, 62, 94]
+      },
+      "split96": {
+        "union": ["base/w"],
+        "rect": [2955, 2572, 58, 83]
+      },
+      "split97": {
+        "union": ["base/w"],
+        "rect": [252, 2650, 61, 17]
+      },
+      "split98": {
+        "union": ["base/w"],
+        "rect": [2949, 2655, 59, 18]
+      },
+      "split99": {
+        "union": ["base/w"],
+        "rect": [256, 2667, 61, 12]
+      },
+      "split100": {
+        "union": ["base/w"],
+        "rect": [2943, 2673, 61, 13]
+      },
+      "split101": {
+        "union": ["base/w"],
+        "rect": [260, 2679, 61, 11]
+      },
+      "split102": {
+        "union": ["base/w"],
+        "rect": [2939, 2686, 61, 11]
+      },
+      "split103": {
+        "union": ["base/w"],
+        "rect": [264, 2690, 63, 10]
+      },
+      "split104": {
+        "union": ["base/w"],
+        "rect": [2931, 2697, 64, 13]
+      },
+      "split105": {
+        "union": ["base/w"],
+        "rect": [269, 2700, 66, 12]
+      },
+      "split106": {
+        "union": ["base/w"],
+        "rect": [2925, 2710, 65, 9]
+      },
+      "split107": {
+        "union": ["base/w"],
+        "rect": [274, 2712, 65, 8]
+      },
+      "split108": {
+        "union": ["base/w"],
+        "rect": [2923, 2719, 62, 5]
+      },
+      "split109": {
+        "union": ["base/w"],
+        "rect": [279, 2720, 2703, 10]
+      },
+      "split110": {
+        "union": ["base/w"],
+        "rect": [284, 2730, 2694, 66]
+      },
+      "split111": {
+        "union": ["base/w"],
+        "rect": [306, 2796, 57, 466]
+      },
+      "split112": {
+        "union": ["base/w"],
+        "rect": [2901, 2762, 57, 500]
+      },
+      "split113": {
+        "union": ["base/w"],
+        "rect": [294, 3262, 69, 6]
+      },
+      "split114": {
+        "union": ["base/w"],
+        "rect": [2901, 3262, 69, 6]
+      },
+      "split115": {
+        "union": ["base/w"],
+        "rect": [284, 3268, 79, 6]
+      },
+      "split116": {
+        "union": ["base/w"],
+        "rect": [2901, 3268, 79, 6]
+      },
+      "split117": {
+        "union": ["base/w"],
+        "rect": [276, 3274, 87, 6]
+      },
+      "split118": {
+        "union": ["base/w"],
+        "rect": [2901, 3274, 87, 6]
+      },
+      "split119": {
+        "union": ["base/w"],
+        "rect": [268, 3280, 95, 8]
+      },
+      "split120": {
+        "union": ["base/w"],
+        "rect": [2901, 3280, 95, 8]
+      },
+      "split121": {
+        "union": ["base/w"],
+        "rect": [261, 3288, 102, 7]
+      },
+      "split122": {
+        "union": ["base/w"],
+        "rect": [2901, 3288, 102, 7]
+      },
+      "split123": {
+        "union": ["base/w"],
+        "rect": [233, 3295, 130, 155]
+      },
+      "split124": {
+        "union": ["base/w"],
+        "rect": [2901, 3295, 130, 155]
+      },
+      "split125": {
+        "union": ["base/w"],
+        "rect": [266, 3450, 97, 8]
+      },
+      "split126": {
+        "union": ["base/w"],
+        "rect": [2901, 3450, 97, 8]
+      },
+      "split127": {
+        "union": ["base/w"],
+        "rect": [274, 3458, 89, 7]
+      },
+      "split128": {
+        "union": ["base/w"],
+        "rect": [2901, 3458, 89, 7]
+      },
+      "split129": {
+        "union": ["base/w"],
+        "rect": [282, 3465, 81, 5]
+      },
+      "split130": {
+        "union": ["base/w"],
+        "rect": [2901, 3465, 81, 5]
+      },
+      "split131": {
+        "union": ["base/w"],
+        "rect": [290, 3470, 73, 6]
+      },
+      "split132": {
+        "union": ["base/w"],
+        "rect": [2901, 3470, 73, 6]
+      },
+      "split133": {
+        "union": ["base/w"],
+        "rect": [302, 3476, 61, 6]
+      },
+      "split134": {
+        "union": ["base/w"],
+        "rect": [2901, 3476, 61, 6]
+      },
+      "split135": {
+        "union": ["base/w"],
+        "rect": [311, 3482, 52, 535]
+      },
+      "split136": {
+        "union": ["base/w"],
+        "rect": [2901, 3482, 52, 536]
       },
       "pinlines": {
+        "union": [
+          "split0",
+          "split1",
+          "split2",
+          "split3",
+          "split4",
+          "split5",
+          "split6",
+          "split7",
+          "split8",
+          "split9",
+          "split10",
+          "split11",
+          "split12",
+          "split13",
+          "split14",
+          "split15",
+          "split16",
+          "split17",
+          "split18",
+          "split19",
+          "split20",
+          "split21",
+          "split22",
+          "split23",
+          "split24",
+          "split25",
+          "split26",
+          "split27",
+          "split28",
+          "split29",
+          "split30",
+          "split31",
+          "split32",
+          "split33",
+          "split34",
+          "split35",
+          "split36",
+          "split37",
+          "split38",
+          "split39",
+          "split40",
+          "split41",
+          "split42",
+          "split43",
+          "split44",
+          "split45",
+          "split46",
+          "split47",
+          "split48",
+          "split49",
+          "split50",
+          "split51",
+          "split52",
+          "split53",
+          "split54",
+          "split55",
+          "split56",
+          "split57",
+          "split58",
+          "split59",
+          "split60",
+          "split61",
+          "split62",
+          "split63",
+          "split64",
+          "split65",
+          "split66",
+          "split67",
+          "split68",
+          "split69",
+          "split70",
+          "split71",
+          "split72",
+          "split73",
+          "split74",
+          "split75",
+          "split76",
+          "split77",
+          "split78",
+          "split79",
+          "split80",
+          "split81",
+          "split82",
+          "split83",
+          "split84",
+          "split85",
+          "split86",
+          "split87",
+          "split88",
+          "split89",
+          "split90",
+          "split91",
+          "split92",
+          "split93",
+          "split94",
+          "split95",
+          "split96",
+          "split97",
+          "split98",
+          "split99",
+          "split100",
+          "split101",
+          "split102",
+          "split103",
+          "split104",
+          "split105",
+          "split106",
+          "split107",
+          "split108",
+          "split109",
+          "split110",
+          "split111",
+          "split112",
+          "split113",
+          "split114",
+          "split115",
+          "split116",
+          "split117",
+          "split118",
+          "split119",
+          "split120",
+          "split121",
+          "split122",
+          "split123",
+          "split124",
+          "split125",
+          "split126",
+          "split127",
+          "split128",
+          "split129",
+          "split130",
+          "split131",
+          "split132",
+          "split133",
+          "split134",
+          "split135",
+          "split136"
+        ],
+        "minus": ["border"]
+      },
+      "titleAndType": {
         "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "minus": ["rules", "border"]
+        "minus": ["pinlines", "border"]
       }
     },
     "writeMasks": {
       "pinlines": "regular/masks/pinlines.png",
-      "rules": "regular/masks/rules.png",
+      "titleAndType": "regular/masks/titleAndType.png",
       "border": "regular/masks/border.png"
     },
     "boxes": {
