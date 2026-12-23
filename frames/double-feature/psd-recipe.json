@@ -197,6 +197,24 @@
       "show": ["Background/{C}", "Legendary Crown/{C}"]
     },
     {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": [
+        "Background/{C}",
+        "Legendary Crown/W",
+        "Legendary Crown/U",
+        "Legendary Crown/B",
+        "Legendary Crown/R",
+        "Legendary Crown/G",
+        "Legendary Crown/Gold",
+        "Legendary Crown/Artifact",
+        "Legendary Crown/Colorless",
+        "Legendary Crown/Land",
+        "Legendary Crown/Vehicle"
+      ],
+      "fill": [{ "layer": "Legendary Crown", "color": "#ff00ff" }]
+    },
+    {
       "name": "crown-only/{c}",
       "each": "colors",
       "hide": ["Border", "Textbox"],
@@ -265,7 +283,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "regular/crowns/{c}.png",
         "each": "colors",
         "group": "crown"
