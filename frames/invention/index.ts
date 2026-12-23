@@ -7,14 +7,21 @@ import * as crowns from "./regular/crowns";
 import * as land from "./regular/land";
 import * as masks from "./regular/masks";
 import * as pt from "./regular/pt";
+import * as silverBase from "./silver/base";
+import * as silverCrowns from "./silver/crowns";
+import * as silverLand from "./silver/land";
+import * as silverPt from "./silver/pt";
 
 /**
  * Kaladesh's Masterpiece Series: Inventions frame, converted from the Proxyshop
- * template (`masterpiece.psd`) with `frame-kit psd`, from `psd-recipe.json`.
+ * template (`masterpiece.psd`) with `frame-kit psd`, from `psd-recipe.json` and
+ * `psd-recipe.silver.json`.
  *
- * This is the PSD's silver version: every colour shares the silver filigree, bars
+ * The `frameVariant` setting picks the metal: bronze, as every Invention was
+ * printed, or the PSD's silver. Every colour shares the metal's filigree, bars
  * and P/T plate, and the pinlines and the translucent text box change colour. The
- * art runs behind the whole frame and shows through both.
+ * art runs behind the whole frame and shows through both. The two metals have the
+ * same shapes, so they share their masks and boxes.
  *
  * Every colour is one flat layer: frame, bars and text box together. The PSD's
  * two-colour layers are its colours' own halves, bars included, so `pinlines`
@@ -29,12 +36,22 @@ import * as pt from "./regular/pt";
  * the Artifact sheet.
  */
 
-const regular: LayoutConfig = {
+const bronze: LayoutConfig = {
   boxes: { ...boxes, ptImage: { x: 2441, y: 3847 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   /** Where the crowns were cut from the sheet (see the recipe). */
   crownConfig: { x: 231, y: 222 },
+};
+
+const silver: LayoutConfig = {
+  ...bronze,
+  frameAssets: {
+    base: silverBase,
+    land: silverLand,
+    pt: silverPt,
+    crown: { base: silverCrowns },
+  },
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
@@ -54,10 +71,20 @@ function withToken(card: LayoutConfig) {
 export const inventionFrame = {
   name: "Invention",
   description:
-    "Kaladesh's Masterpiece Series: Inventions frame in silver, converted from the Proxyshop template.",
+    "Kaladesh's Masterpiece Series: Inventions frame in bronze or silver, converted from the Proxyshop template.",
   previewImage: preview,
   tags: ["Showcase", "Kaladesh", "Masterpiece"],
   config: {
-    layouts: withToken(regular),
+    layouts: withToken(bronze),
+    alternateLayouts: { silver: withToken(silver) },
+  },
+  templateSettings: {
+    frameVariant: {
+      type: "select",
+      label: "Style",
+      helperText: "Inventions were printed in bronze.",
+      defaultValue: "normal",
+      options: ["normal", "silver"],
+    },
   },
 } as const satisfies Frame;
