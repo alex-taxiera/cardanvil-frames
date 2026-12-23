@@ -32,7 +32,7 @@ import * as pt from "./regular/pt";
  */
 
 /** Where the crowns and P/T plates were cut from the sheet (see report.json). */
-const crownConfig = { x: 3, y: 9 };
+const crownConfig = { x: 3, y: 2 };
 const ptImage = { x: 2486, y: 3881 };
 
 const regular: LayoutConfig = {

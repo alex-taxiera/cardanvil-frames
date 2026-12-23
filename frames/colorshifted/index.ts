@@ -42,8 +42,13 @@ import * as pt from "./regular/pt";
  * Artifact sheet's, as their frame is the Artifact frame.
  */
 
-/** Where the crowns and P/T plates were cut from the sheet (see report.json). */
-const crownConfig = { x: 195, y: 183 };
+/**
+ * Where the crowns and P/T plates were cut from the sheet (see report.json).
+ *
+ * The crowns leave out the title bar, so a two-colour legend shows the gold bar
+ * its own sheet has, as the PSD's two-colour crowns do.
+ */
+const crownConfig = { x: 192, y: 181 };
 const ptImage = { x: 2402, y: 3881 };
 
 /**

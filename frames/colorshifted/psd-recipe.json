@@ -107,8 +107,24 @@
       "show": [
         "Pinlines & Textbox/{C}",
         "Legendary Crown/{C}",
-        "Border/Legendary Border"
+        "Border/Legendary Border",
+        "Twins/Normal Artifact"
       ]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "crownColors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Legendary Crown/W",
+        "Legendary Crown/U",
+        "Legendary Crown/B",
+        "Legendary Crown/R",
+        "Legendary Crown/G",
+        "Legendary Crown/Artifact",
+        "Twins/Normal Artifact"
+      ],
+      "fill": [{ "layer": "Legendary Crown", "color": "#ff00ff" }]
     },
     {
       "name": "pt/{c}",
@@ -182,7 +198,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "regular/crowns/{c}.png",
         "each": "crownColors",
         "group": "crown"

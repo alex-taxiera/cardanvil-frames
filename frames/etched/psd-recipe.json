@@ -59,6 +59,15 @@
       "fill": [{ "layer": "Pinlines", "color": "{pin}" }]
     },
     {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": ["Textbox/{C}", "Name & Title Boxes/{C}", "Legendary Shadows"],
+      "fill": [
+        { "layer": "Pinlines", "color": "{pin}" },
+        { "layer": "Legendary Shadows", "color": "#ff00ff" }
+      ]
+    },
+    {
       "name": "pt/{c}",
       "each": "ptColors",
       "hide": [
@@ -121,7 +130,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "regular/crowns/{c}.png",
         "each": "colors",
         "group": "crown"
