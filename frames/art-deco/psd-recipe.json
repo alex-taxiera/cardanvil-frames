@@ -107,6 +107,17 @@
       "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"]
     },
     {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
       "name": "pt/{c}",
       "each": "ptColors",
       "hide": [
@@ -144,7 +155,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "regular/crowns/{c}.png",
         "each": "colors",
         "group": "crown"
