@@ -1,0 +1,10 @@
+export { default as w } from "./plate.png";
+export { default as u } from "./plate.png";
+export { default as b } from "./plate.png";
+export { default as r } from "./plate.png";
+export { default as g } from "./plate.png";
+export { default as m } from "./plate.png";
+export { default as a } from "./plate.png";
+export { default as c } from "./plate.png";
+export { default as l } from "./plate.png";
+export { default as v } from "./plate.png";

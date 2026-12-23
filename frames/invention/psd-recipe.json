@@ -59,8 +59,8 @@
       "each": "colors",
       "show": [
         "Pinlines & Textbox/{C}",
-        "Background/Silver",
-        "Name & Title Boxes/Silver"
+        "Background/Bronze",
+        "Name & Title Boxes/Bronze"
       ]
     },
     {
@@ -68,8 +68,8 @@
       "each": "colors",
       "show": [
         "Pinlines & Textbox/{C}",
-        "Background/Silver",
-        "Name & Title Boxes/Silver",
+        "Background/Bronze",
+        "Name & Title Boxes/Bronze",
         "Legendary Crown/{C}",
         "Border/Legendary Border"
       ],
@@ -80,8 +80,8 @@
       "each": "colors",
       "show": [
         "Pinlines & Textbox/{C}",
-        "Background/Silver",
-        "Name & Title Boxes/Silver",
+        "Background/Bronze",
+        "Name & Title Boxes/Bronze",
         "Legendary Crown/{C}"
       ],
       "fill": [
@@ -102,7 +102,7 @@
         "Shadows",
         "Background"
       ],
-      "show": ["PT Box/Silver"]
+      "show": ["PT Box/Bronze"]
     },
     {
       "name": "mask/bars",
@@ -115,7 +115,7 @@
         "Shadows",
         "Background"
       ],
-      "show": ["Name & Title Boxes/Silver"]
+      "show": ["Name & Title Boxes/Bronze"]
     },
     {
       "name": "mask/background",
@@ -128,7 +128,7 @@
         "Shadows",
         "Background"
       ],
-      "show": ["Background/Silver"]
+      "show": ["Background/Bronze"]
     },
     {
       "name": "mask/frame",
