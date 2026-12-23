@@ -859,10 +859,6 @@
           "ring126"
         ]
       },
-      "pinlines": {
-        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "minus": ["border"]
-      },
       "ringTall0": {
         "union": ["tall/w"],
         "rect": [0, 0, 3264, 201]
@@ -1487,16 +1483,122 @@
           "ringTall123"
         ]
       },
+      "gold0": {
+        "union": ["base/w"],
+        "rect": [216, 311, 2832, 91]
+      },
+      "gold1": {
+        "union": ["base/w"],
+        "rect": [243, 402, 2778, 48]
+      },
+      "gold2": {
+        "union": ["base/w"],
+        "rect": [257, 450, 2750, 164]
+      },
+      "gold3": {
+        "union": ["base/w"],
+        "rect": [216, 2476, 2832, 94]
+      },
+      "gold4": {
+        "union": ["base/w"],
+        "rect": [245, 2570, 2774, 52]
+      },
+      "gold5": {
+        "union": ["base/w"],
+        "rect": [261, 2622, 2742, 105]
+      },
+      "gold6": {
+        "union": ["base/w"],
+        "rect": [298, 2727, 2668, 38]
+      },
+      "gold7": {
+        "union": ["base/w"],
+        "rect": [328, 2765, 2607, 1256]
+      },
+      "titleAndType": {
+        "union": [
+          "gold0",
+          "gold1",
+          "gold2",
+          "gold3",
+          "gold4",
+          "gold5",
+          "gold6",
+          "gold7"
+        ],
+        "minus": ["border"]
+      },
+      "pinlines": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "minus": ["titleAndType", "border"]
+      },
+      "goldTall0": {
+        "union": ["tall/w"],
+        "rect": [216, 311, 2832, 91]
+      },
+      "goldTall1": {
+        "union": ["tall/w"],
+        "rect": [243, 402, 2778, 49]
+      },
+      "goldTall2": {
+        "union": ["tall/w"],
+        "rect": [257, 451, 2750, 163]
+      },
+      "goldTall3": {
+        "union": ["tall/w"],
+        "rect": [2048, 1144, 132, 854]
+      },
+      "goldTall4": {
+        "union": ["tall/w"],
+        "rect": [265, 2216, 2734, 4]
+      },
+      "goldTall5": {
+        "union": ["tall/w"],
+        "rect": [216, 2226, 2832, 94]
+      },
+      "goldTall6": {
+        "union": ["tall/w"],
+        "rect": [245, 2320, 2774, 52]
+      },
+      "goldTall7": {
+        "union": ["tall/w"],
+        "rect": [261, 2372, 2742, 105]
+      },
+      "goldTall8": {
+        "union": ["tall/w"],
+        "rect": [294, 2477, 2677, 33]
+      },
+      "goldTall9": {
+        "union": ["tall/w"],
+        "rect": [329, 2510, 2606, 1511]
+      },
+      "titleAndTypeTall": {
+        "union": [
+          "goldTall0",
+          "goldTall1",
+          "goldTall2",
+          "goldTall3",
+          "goldTall4",
+          "goldTall5",
+          "goldTall6",
+          "goldTall7",
+          "goldTall8",
+          "goldTall9"
+        ],
+        "minus": ["borderTall"]
+      },
       "pinlinesTall": {
         "union": ["tall/w", "tall/u", "tall/b", "tall/r", "tall/g"],
-        "minus": ["borderTall"]
+        "minus": ["titleAndTypeTall", "borderTall"]
       }
     },
     "writeMasks": {
       "pinlines": "planeswalker/masks/pinlines.png",
       "border": "planeswalker/masks/border.png",
       "pinlinesTall": "planeswalker/tall-masks/pinlines.png",
-      "borderTall": "planeswalker/tall-masks/border.png"
+      "borderTall": "planeswalker/tall-masks/border.png",
+      "titleAndType": "planeswalker/masks/titleAndType.png",
+      "titleAndTypeTall": "planeswalker/tall-masks/titleAndType.png"
     }
   }
 }

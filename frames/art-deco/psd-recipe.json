@@ -471,20 +471,65 @@
           "ring60"
         ]
       },
-      "rules": {
-        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "rect": [349, 2752, 2566, 1244],
+      "gold0": {
+        "union": ["base/w"],
+        "rect": [219, 311, 2826, 89]
+      },
+      "gold1": {
+        "union": ["base/w"],
+        "rect": [243, 400, 2778, 45]
+      },
+      "gold2": {
+        "union": ["base/w"],
+        "rect": [256, 445, 2752, 168]
+      },
+      "gold3": {
+        "union": ["base/w"],
+        "rect": [265, 2048, 2734, 417]
+      },
+      "gold4": {
+        "union": ["base/w"],
+        "rect": [218, 2478, 2828, 90]
+      },
+      "gold5": {
+        "union": ["base/w"],
+        "rect": [246, 2568, 2772, 52]
+      },
+      "gold6": {
+        "union": ["base/w"],
+        "rect": [262, 2620, 2740, 105]
+      },
+      "gold7": {
+        "union": ["base/w"],
+        "rect": [298, 2725, 2668, 38]
+      },
+      "gold8": {
+        "union": ["base/w"],
+        "rect": [329, 2763, 2605, 1256]
+      },
+      "titleAndType": {
+        "union": [
+          "gold0",
+          "gold1",
+          "gold2",
+          "gold3",
+          "gold4",
+          "gold5",
+          "gold6",
+          "gold7",
+          "gold8"
+        ],
         "minus": ["border"]
       },
       "pinlines": {
         "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
-        "minus": ["rules", "border"]
+        "minus": ["titleAndType", "border"]
       }
     },
     "writeMasks": {
       "pinlines": "regular/masks/pinlines.png",
-      "rules": "regular/masks/rules.png",
-      "border": "regular/masks/border.png"
+      "border": "regular/masks/border.png",
+      "titleAndType": "regular/masks/titleAndType.png"
     },
     "boxes": {
       "art": {
