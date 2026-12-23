@@ -76,6 +76,22 @@
       "hide": ["Border/Normal Border"]
     },
     {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver",
+        "Legendary Crown/{C}"
+      ],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
       "name": "pt/plate",
       "hide": [
         "Border",
@@ -159,7 +175,7 @@
     "crowns": [
       {
         "with": "crown/{c}",
-        "without": "base/{c}",
+        "without": "crownKey/{c}",
         "to": "regular/crowns/{c}.png",
         "each": "colors",
         "group": "crown"
