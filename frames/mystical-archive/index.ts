@@ -19,7 +19,12 @@ import * as pt from "./regular/pt";
  * `pinlines` is those, as rectangles in the recipe that stay clear of the parts
  * that turn gold, and `titleAndType` is everything else, drawn from the gold
  * sheet. The PSD's own two-colour layers halve the whole frame instead, so they
- * are not a guide here. Card Anvil blends the halves with its shared `rightHalf`.
+ * are not a guide here.
+ *
+ * `rightHalf` is the frame's own, unlike the other frames here. The printed line
+ * under the type line changes colour sharply at its notch, right of center,
+ * where Card Anvil's shared mask would fade it in the middle. The frame has no
+ * crown, which Card Anvil always splits with the shared one, to disagree with.
  *
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
