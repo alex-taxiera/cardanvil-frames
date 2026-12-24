@@ -183,3 +183,63 @@ export const glitchBoxes: CardBoxes = {
     textAlign: "right",
   },
 };
+
+/**
+ * The borderless style: the regular boxes, moved with the template, which sits one
+ * pixel left and eight down.
+ */
+export const borderlessBoxes: CardBoxes = {
+  /** The art fills the card, down to the black at its foot. */
+  art: { x: 0, y: 0, width: 3264, height: 4060 },
+  mana: { x: 379, y: 362, width: 2528, height: 177, fontSize: 55 },
+  title: {
+    x: 365,
+    y: 373,
+    width: 2300,
+    height: 172,
+    fontSize: 117,
+    color: "white",
+  },
+  type: {
+    x: 365,
+    y: 2542,
+    width: 2537,
+    height: 144,
+    fontSize: 99,
+    color: "white",
+  },
+  setSymbol: { x: 2603, y: 2524, width: 300, height: 173 },
+  rules: {
+    x: 403,
+    y: 2799,
+    width: 2476,
+    height: 1077,
+    fontSize: 112,
+    color: "white",
+  },
+  pt: {
+    x: 2445,
+    y: 3822,
+    width: 585,
+    height: 281,
+    fontSize: 119,
+    color: "white",
+  },
+  collectorInfo: {
+    x: 337,
+    y: 4041,
+    width: 2000,
+    height: 150,
+    fontSize: 50,
+    color: "white",
+  },
+  nicknameTitle: {
+    x: 2008,
+    y: 4098,
+    width: 1000,
+    height: 70,
+    fontSize: 50,
+    color: "white",
+    textAlign: "right",
+  },
+};

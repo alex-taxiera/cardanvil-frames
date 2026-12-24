@@ -1,6 +1,10 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes, glitchBoxes } from "./boxes";
+import * as borderlessBase from "./borderless/base";
+import * as borderlessCrowns from "./borderless/crowns";
+import * as borderlessLand from "./borderless/land";
+import * as borderlessMasks from "./borderless/masks";
+import { boxes, borderlessBoxes, glitchBoxes } from "./boxes";
 import * as glitchBase from "./glitch/base";
 import * as glitchCrowns from "./glitch/crowns";
 import * as glitchLand from "./glitch/land";
@@ -18,9 +22,17 @@ import * as pt from "./regular/pt";
  * Proxyshop templates (`Ninja.psd` and `NinjaGlitch.psd`) with
  * `frame-kit psd`, from `psd-recipe.json` and `psd-recipe.glitch.json`.
  *
- * The `frameVariant` setting picks the style: the regular frame, or the glitch
- * one, whose edges break up and whose art runs to the card's sides. Each has its
- * own art, masks and boxes.
+ * The `frameVariant` setting picks the style: the regular frame; the glitch one,
+ * whose edges break up and whose art runs to the card's sides; or the borderless
+ * one, whose bars and text box are see-through over art that fills the card. Each
+ * has its own art, masks and boxes.
+ *
+ * The borderless style is converted from TorresVisuals' Ninja Fullart template
+ * (`TorresNinjaFullart.psd`), from `psd-recipe.borderless.json`. It is the regular
+ * template, one pixel left and eight down, so the P/T plates and the silver and
+ * land crowns are the regular ones. `build-borderless.ts` gives its artifacts and
+ * lands the regular style's colours, which the template lacks. No such card was
+ * printed. Its art, in `borderless/`, is shared under CC-BY-4.0.
  *
  * Every colour is one flat layer: frame, bars and text box together. The PSD's two-
  * colour layers halve all of it, but the printed cards (NEO 352, 353) don't: the bars'
@@ -80,6 +92,21 @@ const glitch: LayoutConfig = {
   colorArtOverrides: { c: { x: 0, y: 329, width: 3264, height: 3594 } },
 };
 
+/** The borderless style: see-through bars and text box over the art. */
+const borderless: LayoutConfig = {
+  boxes: { ...borderlessBoxes, ptImage: { x: 2450, y: 3821 } },
+  frameAssets: {
+    base: borderlessBase,
+    land: borderlessLand,
+    pt,
+    crown: { base: borderlessCrowns },
+  },
+  masks: borderlessMasks,
+  sectionColors,
+  /** Where the crowns were cut from the sheet (see the recipe). */
+  crownConfig: { x: 242, y: 235 },
+};
+
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
 function withToken(card: LayoutConfig) {
   return {
@@ -97,19 +124,22 @@ function withToken(card: LayoutConfig) {
 export const ninjaFrame = {
   name: "Ninja",
   description:
-    "Kamigawa: Neon Dynasty's Ninja showcase frame with an optional glitch style, converted from WarpDandy's Proxyshop templates.",
+    "Kamigawa: Neon Dynasty's Ninja showcase frame with optional glitch and borderless styles, converted from WarpDandy's and TorresVisuals' Proxyshop templates.",
   previewImage: preview,
   tags: ["Showcase", "Kamigawa", "Neon Dynasty"],
   config: {
     layouts: withToken(regular),
-    alternateLayouts: { glitch: withToken(glitch) },
+    alternateLayouts: {
+      glitch: withToken(glitch),
+      borderless: withToken(borderless),
+    },
   },
   templateSettings: {
     frameVariant: {
       type: "select",
       label: "Style",
       defaultValue: "normal",
-      options: ["normal", "glitch"],
+      options: ["normal", "glitch", "borderless"],
     },
   },
 } as const satisfies Frame;

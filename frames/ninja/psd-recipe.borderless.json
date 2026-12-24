@@ -1,0 +1,1036 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "ninja-borderless",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["PT Box", "Legendary Crown", "Pinlines & Textbox"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/ninja",
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "borderless/base/{c}.png",
+        "each": "colors",
+        "artWindow": false
+      },
+      {
+        "from": "print/a",
+        "to": "borderless/base/a.png",
+        "artWindow": false
+      },
+      {
+        "from": "print/l",
+        "to": "borderless/base/l.png",
+        "artWindow": false
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "crownKey/{c}",
+        "to": "borderless/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "all": {
+        "union": ["base/w"],
+        "rect": [1000, 1000, 10, 10],
+        "invert": true
+      },
+      "line0": {
+        "union": ["all"],
+        "rect": [1828, 272, 1041, 19]
+      },
+      "line1": {
+        "union": ["all"],
+        "rect": [395, 272, 1041, 20]
+      },
+      "line2": {
+        "union": ["all"],
+        "rect": [446, 292, 569, 4]
+      },
+      "line3": {
+        "union": ["all"],
+        "rect": [2243, 291, 576, 5]
+      },
+      "line4": {
+        "union": ["all"],
+        "rect": [2236, 306, 694, 6]
+      },
+      "line5": {
+        "union": ["all"],
+        "rect": [317, 296, 738, 37]
+      },
+      "line6": {
+        "union": ["all"],
+        "rect": [317, 333, 739, 1]
+      },
+      "line7": {
+        "union": ["all"],
+        "rect": [1498, 331, 243, 3]
+      },
+      "line8": {
+        "union": ["all"],
+        "rect": [2208, 312, 737, 22]
+      },
+      "line9": {
+        "union": ["all"],
+        "rect": [299, 334, 2666, 14]
+      },
+      "line10": {
+        "union": ["all"],
+        "rect": [278, 348, 63, 23]
+      },
+      "line11": {
+        "union": ["all"],
+        "rect": [2922, 348, 71, 31]
+      },
+      "line12": {
+        "union": ["all"],
+        "rect": [273, 371, 55, 25]
+      },
+      "line13": {
+        "union": ["all"],
+        "rect": [2940, 379, 97, 95]
+      },
+      "line14": {
+        "union": ["all"],
+        "rect": [247, 396, 73, 88]
+      },
+      "line15": {
+        "union": ["all"],
+        "rect": [272, 485, 25, 1]
+      },
+      "line16": {
+        "union": ["all"],
+        "rect": [2942, 474, 74, 48]
+      },
+      "line17": {
+        "union": ["all"],
+        "rect": [263, 490, 59, 35]
+      },
+      "line18": {
+        "union": ["all"],
+        "rect": [246, 525, 88, 22]
+      },
+      "line19": {
+        "union": ["all"],
+        "rect": [2927, 522, 95, 27]
+      },
+      "line20": {
+        "union": ["all"],
+        "rect": [244, 547, 99, 14]
+      },
+      "line21": {
+        "union": ["all"],
+        "rect": [2919, 549, 99, 12]
+      },
+      "line22": {
+        "union": ["all"],
+        "rect": [234, 561, 2810, 210]
+      },
+      "line23": {
+        "union": ["all"],
+        "rect": [3011, 773, 33, 38]
+      },
+      "line24": {
+        "union": ["all"],
+        "rect": [2970, 2318, 1, 1]
+      },
+      "line25": {
+        "union": ["all"],
+        "rect": [2963, 2326, 1, 1]
+      },
+      "line26": {
+        "union": ["all"],
+        "rect": [2958, 2335, 1, 1]
+      },
+      "line27": {
+        "union": ["all"],
+        "rect": [219, 2339, 2826, 161]
+      },
+      "line28": {
+        "union": ["all"],
+        "rect": [2918, 2500, 108, 17]
+      },
+      "line29": {
+        "union": ["all"],
+        "rect": [236, 2500, 107, 20]
+      },
+      "line30": {
+        "union": ["all"],
+        "rect": [2929, 2517, 79, 14]
+      },
+      "line31": {
+        "union": ["all"],
+        "rect": [239, 2520, 92, 20]
+      },
+      "line32": {
+        "union": ["all"],
+        "rect": [2937, 2531, 57, 15]
+      },
+      "line33": {
+        "union": ["all"],
+        "rect": [2944, 2546, 32, 1]
+      },
+      "line34": {
+        "union": ["all"],
+        "rect": [3021, 2538, 6, 9]
+      },
+      "line35": {
+        "union": ["all"],
+        "rect": [2944, 2547, 83, 4]
+      },
+      "line36": {
+        "union": ["all"],
+        "rect": [2946, 2551, 30, 1]
+      },
+      "line37": {
+        "union": ["all"],
+        "rect": [3019, 2551, 8, 1]
+      },
+      "line38": {
+        "union": ["all"],
+        "rect": [2946, 2552, 81, 4]
+      },
+      "line39": {
+        "union": ["all"],
+        "rect": [2948, 2556, 23, 4]
+      },
+      "line40": {
+        "union": ["all"],
+        "rect": [3017, 2556, 10, 4]
+      },
+      "line41": {
+        "union": ["all"],
+        "rect": [2949, 2560, 78, 2]
+      },
+      "line42": {
+        "union": ["all"],
+        "rect": [2950, 2562, 15, 1]
+      },
+      "line43": {
+        "union": ["all"],
+        "rect": [3016, 2562, 11, 1]
+      },
+      "line44": {
+        "union": ["all"],
+        "rect": [236, 2540, 85, 24]
+      },
+      "line45": {
+        "union": ["all"],
+        "rect": [2950, 2563, 78, 11]
+      },
+      "line46": {
+        "union": ["all"],
+        "rect": [3021, 2574, 6, 2]
+      },
+      "line47": {
+        "union": ["all"],
+        "rect": [2989, 2592, 1, 3]
+      },
+      "line48": {
+        "union": ["all"],
+        "rect": [236, 2564, 80, 41]
+      },
+      "line49": {
+        "union": ["all"],
+        "rect": [2971, 2596, 43, 41]
+      },
+      "line50": {
+        "union": ["all"],
+        "rect": [2985, 2637, 15, 3]
+      },
+      "line51": {
+        "union": ["all"],
+        "rect": [245, 2605, 74, 50]
+      },
+      "line52": {
+        "union": ["all"],
+        "rect": [289, 2657, 1, 1]
+      },
+      "line53": {
+        "union": ["all"],
+        "rect": [2938, 2660, 28, 32]
+      },
+      "line54": {
+        "union": ["all"],
+        "rect": [269, 2658, 55, 37]
+      },
+      "line55": {
+        "union": ["all"],
+        "rect": [283, 2695, 54, 21]
+      },
+      "line56": {
+        "union": ["all"],
+        "rect": [2924, 2692, 31, 25]
+      },
+      "line57": {
+        "union": ["all"],
+        "rect": [299, 2716, 41, 6]
+      },
+      "line58": {
+        "union": ["all"],
+        "rect": [323, 2722, 18, 1]
+      },
+      "line59": {
+        "union": ["all"],
+        "rect": [2919, 2717, 26, 6]
+      },
+      "line60": {
+        "union": ["all"],
+        "rect": [324, 2723, 2621, 2]
+      },
+      "line61": {
+        "union": ["all"],
+        "rect": [2929, 2725, 6, 1]
+      },
+      "line62": {
+        "union": ["all"],
+        "rect": [327, 2725, 21, 5]
+      },
+      "line63": {
+        "union": ["all"],
+        "rect": [341, 2730, 2580, 23]
+      },
+      "line64": {
+        "union": ["all"],
+        "rect": [355, 2772, 2562, 66]
+      },
+      "line65": {
+        "union": ["all"],
+        "rect": [2955, 2868, 25, 8]
+      },
+      "line66": {
+        "union": ["all"],
+        "rect": [281, 2869, 26, 8]
+      },
+      "line67": {
+        "union": ["all"],
+        "rect": [2947, 2876, 42, 8]
+      },
+      "line68": {
+        "union": ["all"],
+        "rect": [271, 2877, 46, 9]
+      },
+      "line69": {
+        "union": ["all"],
+        "rect": [2937, 2884, 61, 9]
+      },
+      "line70": {
+        "union": ["all"],
+        "rect": [263, 2886, 63, 8]
+      },
+      "line71": {
+        "union": ["all"],
+        "rect": [2928, 2893, 80, 9]
+      },
+      "line72": {
+        "union": ["all"],
+        "rect": [254, 2894, 81, 9]
+      },
+      "line73": {
+        "union": ["all"],
+        "rect": [354, 2838, 2559, 68]
+      },
+      "line74": {
+        "union": ["all"],
+        "rect": [2925, 2902, 85, 4]
+      },
+      "line75": {
+        "union": ["all"],
+        "rect": [246, 2903, 95, 12]
+      },
+      "line76": {
+        "union": ["all"],
+        "rect": [354, 2906, 2660, 9]
+      },
+      "line77": {
+        "union": ["all"],
+        "rect": [300, 2915, 41, 8]
+      },
+      "line78": {
+        "union": ["all"],
+        "rect": [354, 2915, 2597, 8]
+      },
+      "line79": {
+        "union": ["all"],
+        "rect": [2974, 2915, 40, 8]
+      },
+      "line80": {
+        "union": ["all"],
+        "rect": [246, 2915, 32, 9]
+      },
+      "line81": {
+        "union": ["all"],
+        "rect": [354, 2923, 2588, 3]
+      },
+      "line82": {
+        "union": ["all"],
+        "rect": [251, 2924, 17, 7]
+      },
+      "line83": {
+        "union": ["all"],
+        "rect": [310, 2923, 30, 8]
+      },
+      "line84": {
+        "union": ["all"],
+        "rect": [2925, 2926, 13, 5]
+      },
+      "line85": {
+        "union": ["all"],
+        "rect": [2984, 2923, 28, 9]
+      },
+      "line86": {
+        "union": ["all"],
+        "rect": [319, 2931, 8, 4]
+      },
+      "line87": {
+        "union": ["all"],
+        "rect": [2994, 2932, 10, 5]
+      },
+      "line88": {
+        "union": ["all"],
+        "rect": [290, 3110, 10, 15]
+      },
+      "line89": {
+        "union": ["all"],
+        "rect": [2964, 3110, 8, 15]
+      },
+      "line90": {
+        "union": ["all"],
+        "rect": [284, 3125, 14, 15]
+      },
+      "line91": {
+        "union": ["all"],
+        "rect": [2964, 3125, 14, 15]
+      },
+      "line92": {
+        "union": ["all"],
+        "rect": [278, 3140, 21, 15]
+      },
+      "line93": {
+        "union": ["all"],
+        "rect": [2963, 3140, 21, 15]
+      },
+      "line94": {
+        "union": ["all"],
+        "rect": [272, 3155, 27, 15]
+      },
+      "line95": {
+        "union": ["all"],
+        "rect": [2963, 3155, 27, 15]
+      },
+      "line96": {
+        "union": ["all"],
+        "rect": [2959, 3170, 37, 14]
+      },
+      "line97": {
+        "union": ["all"],
+        "rect": [266, 3170, 37, 15]
+      },
+      "line98": {
+        "union": ["all"],
+        "rect": [2952, 3184, 49, 12]
+      },
+      "line99": {
+        "union": ["all"],
+        "rect": [261, 3185, 49, 12]
+      },
+      "line100": {
+        "union": ["all"],
+        "rect": [2945, 3196, 60, 12]
+      },
+      "line101": {
+        "union": ["all"],
+        "rect": [256, 3197, 62, 13]
+      },
+      "line102": {
+        "union": ["all"],
+        "rect": [2938, 3208, 72, 11]
+      },
+      "line103": {
+        "union": ["all"],
+        "rect": [251, 3210, 74, 11]
+      },
+      "line104": {
+        "union": ["all"],
+        "rect": [2931, 3219, 83, 11]
+      },
+      "line105": {
+        "union": ["all"],
+        "rect": [247, 3221, 86, 12]
+      },
+      "line106": {
+        "union": ["all"],
+        "rect": [353, 2926, 2561, 314]
+      },
+      "line107": {
+        "union": ["all"],
+        "rect": [2924, 3230, 94, 10]
+      },
+      "line108": {
+        "union": ["all"],
+        "rect": [242, 3233, 98, 11]
+      },
+      "line109": {
+        "union": ["all"],
+        "rect": [241, 3244, 101, 2]
+      },
+      "line110": {
+        "union": ["all"],
+        "rect": [353, 3240, 2668, 6]
+      },
+      "line111": {
+        "union": ["all"],
+        "rect": [228, 3246, 2808, 63]
+      },
+      "line112": {
+        "union": ["all"],
+        "rect": [244, 3309, 2775, 11]
+      },
+      "line113": {
+        "union": ["all"],
+        "rect": [251, 3320, 2760, 10]
+      },
+      "line114": {
+        "union": ["all"],
+        "rect": [354, 3330, 2651, 10]
+      },
+      "line115": {
+        "union": ["all"],
+        "rect": [257, 3330, 87, 11]
+      },
+      "line116": {
+        "union": ["all"],
+        "rect": [2922, 3340, 76, 11]
+      },
+      "line117": {
+        "union": ["all"],
+        "rect": [265, 3341, 74, 13]
+      },
+      "line118": {
+        "union": ["all"],
+        "rect": [2927, 3351, 64, 13]
+      },
+      "line119": {
+        "union": ["all"],
+        "rect": [273, 3354, 61, 12]
+      },
+      "line120": {
+        "union": ["all"],
+        "rect": [2932, 3364, 52, 12]
+      },
+      "line121": {
+        "union": ["all"],
+        "rect": [280, 3366, 50, 12]
+      },
+      "line122": {
+        "union": ["all"],
+        "rect": [2936, 3376, 41, 15]
+      },
+      "line123": {
+        "union": ["all"],
+        "rect": [287, 3378, 38, 15]
+      },
+      "line124": {
+        "union": ["all"],
+        "rect": [2942, 3391, 31, 15]
+      },
+      "line125": {
+        "union": ["all"],
+        "rect": [289, 3393, 30, 15]
+      },
+      "line126": {
+        "union": ["all"],
+        "rect": [2948, 3406, 25, 15]
+      },
+      "line127": {
+        "union": ["all"],
+        "rect": [290, 3408, 23, 15]
+      },
+      "line128": {
+        "union": ["all"],
+        "rect": [2954, 3421, 17, 15]
+      },
+      "line129": {
+        "union": ["all"],
+        "rect": [291, 3423, 16, 15]
+      },
+      "line130": {
+        "union": ["all"],
+        "rect": [296, 3438, 5, 3]
+      },
+      "line131": {
+        "union": ["all"],
+        "rect": [2960, 3436, 10, 7]
+      },
+      "line132": {
+        "union": ["all"],
+        "rect": [261, 3765, 18, 9]
+      },
+      "line133": {
+        "union": ["all"],
+        "rect": [2936, 3765, 19, 9]
+      },
+      "line134": {
+        "union": ["all"],
+        "rect": [270, 3774, 18, 8]
+      },
+      "line135": {
+        "union": ["all"],
+        "rect": [2945, 3774, 19, 8]
+      },
+      "line136": {
+        "union": ["all"],
+        "rect": [278, 3782, 18, 9]
+      },
+      "line137": {
+        "union": ["all"],
+        "rect": [2955, 3782, 16, 9]
+      },
+      "line138": {
+        "union": ["all"],
+        "rect": [2964, 3791, 3, 1]
+      },
+      "line139": {
+        "union": ["all"],
+        "rect": [288, 3791, 5, 2]
+      },
+      "line140": {
+        "union": ["all"],
+        "rect": [350, 3340, 2563, 453]
+      },
+      "line141": {
+        "union": ["all"],
+        "rect": [2925, 3789, 10, 4]
+      },
+      "line142": {
+        "union": ["all"],
+        "rect": [2993, 3789, 19, 8]
+      },
+      "line143": {
+        "union": ["all"],
+        "rect": [249, 3789, 19, 9]
+      },
+      "line144": {
+        "union": ["all"],
+        "rect": [320, 3789, 21, 9]
+      },
+      "line145": {
+        "union": ["all"],
+        "rect": [353, 3793, 2592, 9]
+      },
+      "line146": {
+        "union": ["all"],
+        "rect": [2985, 3797, 30, 8]
+      },
+      "line147": {
+        "union": ["all"],
+        "rect": [312, 3798, 30, 8]
+      },
+      "line148": {
+        "union": ["all"],
+        "rect": [245, 3798, 33, 9]
+      },
+      "line149": {
+        "union": ["all"],
+        "rect": [353, 3802, 2602, 8]
+      },
+      "line150": {
+        "union": ["all"],
+        "rect": [2978, 3805, 37, 5]
+      },
+      "line151": {
+        "union": ["all"],
+        "rect": [245, 3807, 38, 4]
+      },
+      "line152": {
+        "union": ["all"],
+        "rect": [305, 3806, 37, 5]
+      },
+      "line153": {
+        "union": ["all"],
+        "rect": [353, 3810, 2662, 11]
+      },
+      "line154": {
+        "union": ["all"],
+        "rect": [244, 3811, 97, 11]
+      },
+      "line155": {
+        "union": ["all"],
+        "rect": [353, 3821, 2654, 4]
+      },
+      "line156": {
+        "union": ["all"],
+        "rect": [248, 3822, 85, 10]
+      },
+      "line157": {
+        "union": ["all"],
+        "rect": [2924, 3825, 79, 9]
+      },
+      "line158": {
+        "union": ["all"],
+        "rect": [257, 3832, 68, 8]
+      },
+      "line159": {
+        "union": ["all"],
+        "rect": [2933, 3834, 62, 6]
+      },
+      "line160": {
+        "union": ["all"],
+        "rect": [349, 3825, 2563, 27]
+      },
+      "line161": {
+        "union": ["all"],
+        "rect": [228, 3845, 17, 14]
+      },
+      "line162": {
+        "union": ["all"],
+        "rect": [3011, 3845, 23, 18]
+      },
+      "line163": {
+        "union": ["all"],
+        "rect": [243, 3859, 7, 5]
+      },
+      "line164": {
+        "union": ["all"],
+        "rect": [247, 3864, 6, 3]
+      },
+      "line165": {
+        "union": ["all"],
+        "rect": [332, 3852, 2597, 16]
+      },
+      "line166": {
+        "union": ["all"],
+        "rect": [250, 3867, 11, 7]
+      },
+      "line167": {
+        "union": ["all"],
+        "rect": [261, 3874, 1, 1]
+      },
+      "line168": {
+        "union": ["all"],
+        "rect": [2993, 3863, 40, 17]
+      },
+      "line169": {
+        "union": ["all"],
+        "rect": [315, 3868, 2631, 16]
+      },
+      "line170": {
+        "union": ["all"],
+        "rect": [311, 3884, 2639, 4]
+      },
+      "line171": {
+        "union": ["all"],
+        "rect": [2985, 3880, 48, 8]
+      },
+      "line172": {
+        "union": ["all"],
+        "rect": [261, 3875, 17, 15]
+      },
+      "line173": {
+        "union": ["all"],
+        "rect": [309, 3888, 2724, 2]
+      },
+      "line174": {
+        "union": ["all"],
+        "rect": [275, 3890, 2758, 145]
+      },
+      "lines": {
+        "union": [
+          "line0",
+          "line1",
+          "line2",
+          "line3",
+          "line4",
+          "line5",
+          "line6",
+          "line7",
+          "line8",
+          "line9",
+          "line10",
+          "line11",
+          "line12",
+          "line13",
+          "line14",
+          "line15",
+          "line16",
+          "line17",
+          "line18",
+          "line19",
+          "line20",
+          "line21",
+          "line22",
+          "line23",
+          "line24",
+          "line25",
+          "line26",
+          "line27",
+          "line28",
+          "line29",
+          "line30",
+          "line31",
+          "line32",
+          "line33",
+          "line34",
+          "line35",
+          "line36",
+          "line37",
+          "line38",
+          "line39",
+          "line40",
+          "line41",
+          "line42",
+          "line43",
+          "line44",
+          "line45",
+          "line46",
+          "line47",
+          "line48",
+          "line49",
+          "line50",
+          "line51",
+          "line52",
+          "line53",
+          "line54",
+          "line55",
+          "line56",
+          "line57",
+          "line58",
+          "line59",
+          "line60",
+          "line61",
+          "line62",
+          "line63",
+          "line64",
+          "line65",
+          "line66",
+          "line67",
+          "line68",
+          "line69",
+          "line70",
+          "line71",
+          "line72",
+          "line73",
+          "line74",
+          "line75",
+          "line76",
+          "line77",
+          "line78",
+          "line79",
+          "line80",
+          "line81",
+          "line82",
+          "line83",
+          "line84",
+          "line85",
+          "line86",
+          "line87",
+          "line88",
+          "line89",
+          "line90",
+          "line91",
+          "line92",
+          "line93",
+          "line94",
+          "line95",
+          "line96",
+          "line97",
+          "line98",
+          "line99",
+          "line100",
+          "line101",
+          "line102",
+          "line103",
+          "line104",
+          "line105",
+          "line106",
+          "line107",
+          "line108",
+          "line109",
+          "line110",
+          "line111",
+          "line112",
+          "line113",
+          "line114",
+          "line115",
+          "line116",
+          "line117",
+          "line118",
+          "line119",
+          "line120",
+          "line121",
+          "line122",
+          "line123",
+          "line124",
+          "line125",
+          "line126",
+          "line127",
+          "line128",
+          "line129",
+          "line130",
+          "line131",
+          "line132",
+          "line133",
+          "line134",
+          "line135",
+          "line136",
+          "line137",
+          "line138",
+          "line139",
+          "line140",
+          "line141",
+          "line142",
+          "line143",
+          "line144",
+          "line145",
+          "line146",
+          "line147",
+          "line148",
+          "line149",
+          "line150",
+          "line151",
+          "line152",
+          "line153",
+          "line154",
+          "line155",
+          "line156",
+          "line157",
+          "line158",
+          "line159",
+          "line160",
+          "line161",
+          "line162",
+          "line163",
+          "line164",
+          "line165",
+          "line166",
+          "line167",
+          "line168",
+          "line169",
+          "line170",
+          "line171",
+          "line172",
+          "line173",
+          "line174"
+        ]
+      },
+      "titleAndType": {
+        "union": ["all"],
+        "minus": ["lines"]
+      },
+      "rules": {
+        "union": ["all"],
+        "rect": [358, 2769, 2566, 1137],
+        "minus": ["titleAndType"]
+      },
+      "pinlines": {
+        "union": ["all"],
+        "minus": ["titleAndType", "rules"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "borderless/masks/pinlines.png",
+      "rules": "borderless/masks/rules.png",
+      "titleAndType": "borderless/masks/titleAndType.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}
