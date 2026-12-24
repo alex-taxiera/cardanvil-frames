@@ -1,0 +1,145 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "chilli-token",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": [
+      "Frame/Non-Legendary/Creature",
+      "Frame/Non-Legendary/Non-Creature",
+      "Frame/Legendary/Creature",
+      "Frame/Legendary/Non-Creature",
+      "Textbox/None",
+      "Textbox/One Line",
+      "Textbox/Full",
+      "Textbox"
+    ],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "BG"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Frame/Non-Legendary/Non-Creature/{C}"]
+    },
+    {
+      "name": "legend/{c}",
+      "each": "colors",
+      "show": ["Frame/Legendary/Non-Creature/{C}"]
+    },
+    {
+      "name": "creature/w",
+      "show": ["Frame/Non-Legendary/Creature/W"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/chilli-token",
+    "artWindow": [320, 900, 2620, 2700],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "art/crown-{c}",
+        "to": "crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      },
+      {
+        "from": "art/foot-first",
+        "to": "lines/foot-first.png",
+        "group": "foot-first"
+      },
+      {
+        "from": "art/foot-second",
+        "to": "lines/foot-second.png",
+        "group": "foot-second"
+      },
+      {
+        "from": "art/plate-fill",
+        "to": "lines/plate-fill.png",
+        "group": "plate-fill"
+      },
+      {
+        "from": "art/plate-line",
+        "to": "lines/plate-line.png",
+        "group": "plate-line"
+      }
+    ],
+    "masks": {
+      "legendary": {
+        "union": ["art/legendary"]
+      }
+    },
+    "writeMasks": {
+      "legendary": "masks/legendary.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "title": {
+        "layer": "Text and Icons/Name Reference Non-Legendary"
+      },
+      "type": {
+        "layer": "Textbox/Full/Typeline"
+      },
+      "rules": {
+        "layer": "Textbox/Full/Rules Text - Creature"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      }
+    }
+  }
+}

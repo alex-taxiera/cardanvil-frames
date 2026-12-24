@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
+  "id": "com.github.alex-taxiera.chilli-token",
+  "entry": "./index.ts",
+  "export": "chilliTokenFrame",
+  "author": {
+    "name": "Caalyx"
+  },
+  "license": "MPL-2.0"
+}
