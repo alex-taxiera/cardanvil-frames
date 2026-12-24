@@ -26,6 +26,10 @@ import * as pt from "./regular/pt";
  * The set symbol sits in the ring at the end of the type bar. There is one
  * P/T plate for every colour. The PSD has no vehicle crown, so a legendary vehicle
  * uses the Artifact one.
+ *
+ * Names and type lines are in Gill Sans capitals, as printed. An app older than
+ * contract 1.22 draws them as written, in Gill Sans's condensed bold, and sets
+ * the symbol against the right of its ring.
  */
 
 const regular: LayoutConfig = {
