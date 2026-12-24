@@ -6,5 +6,6 @@ export { default as g } from "./g.png";
 export { default as m } from "./m.png";
 export { default as a } from "./a.png";
 export { default as c } from "./c.png";
-export { default as l } from "./l.png";
+// A colorless land is stone grey, not the brown of the PSD's land crown.
+export { default as l } from "./c.png";
 export { default as v } from "./v.png";

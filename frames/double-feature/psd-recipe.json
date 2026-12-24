@@ -161,10 +161,27 @@
         "c": "c"
       },
       {
-        "c": "l"
+        "c": "v"
+      }
+    ],
+    "landColors": [
+      {
+        "c": "w"
       },
       {
-        "c": "v"
+        "c": "u"
+      },
+      {
+        "c": "b"
+      },
+      {
+        "c": "r"
+      },
+      {
+        "c": "g"
+      },
+      {
+        "c": "m"
       }
     ]
   },
@@ -212,7 +229,12 @@
         "Legendary Crown/Land",
         "Legendary Crown/Vehicle"
       ],
-      "fill": [{ "layer": "Legendary Crown", "color": "#ff00ff" }]
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
     },
     {
       "name": "crown-only/{c}",
@@ -270,6 +292,16 @@
         "from": "base/m",
         "to": "regular/base/m.png",
         "artWindow": false
+      },
+      {
+        "from": "land/{c}",
+        "to": "regular/land/{c}.png",
+        "each": "landColors",
+        "artWindow": false
+      },
+      {
+        "from": "land/l",
+        "to": "regular/base/l.png"
       }
     ],
     "crops": [
@@ -296,18 +328,22 @@
       "title": {
         "union": ["mask/background-w"],
         "minus": ["rules"],
-        "rect": [340, 378, 2570, 244]
+        "rect": [372, 378, 2524, 180]
       },
       "type": {
         "union": ["mask/background-w"],
         "minus": ["rules"],
-        "rect": [340, 2489, 2570, 263]
+        "rect": [372, 2510, 2524, 212]
       },
       "titleAndType": {
         "union": ["title", "type"]
       },
+      "landLine": {
+        "union": ["land/w"],
+        "rect": [384, 2455, 2501, 34]
+      },
       "pinlines": {
-        "union": ["mask/background-w"],
+        "union": ["mask/background-w", "landLine"],
         "minus": ["rules", "titleAndType"]
       },
       "border": {

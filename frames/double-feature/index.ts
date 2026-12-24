@@ -25,14 +25,15 @@ import * as pt from "./regular/pt";
  * `titleAndType` the bars. Card Anvil blends through its shared `rightHalf`;
  * the frame ships none.
  *
- * Proxyshop picks the background by the card's pinlines, so a land wears its
- * colours' frame (`land` is the colour sheets) and only a colourless land the
- * PSD's Land frame.
+ * Lands have sheets of their own, which `build-lands.ts` draws: the PSD gives
+ * them the same brush strokes, but they were printed with grey stone and a thin
+ * line in their colours (DBL 260-267, 528-534), or no line when colourless. The
+ * edges of the bars are in `pinlines` so that a dual land's line blends whole.
  *
  * The Gold layer's art window is 17 px narrower on each side than the other
  * colours', and carries a few faint stray marks inside it; the sheet keeps
  * both, as Proxyshop prints them. Any card built on the Gold sheet shows them,
- * two-colour cards and dual lands included.
+ * two-colour cards included.
  */
 
 /** Where the crowns and P/T plates were cut from the sheet (see report.json). */
