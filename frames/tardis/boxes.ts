@@ -43,7 +43,7 @@ export const boxes: CardBoxes = {
     color: "white",
   },
   /**
-   * Sized to the printed type lines, like the title. Card Anvil fits a long
+   * Sized to the printed short lines, like the title. Card Anvil fits a long
    * line to the set symbol, so the box runs the bar's whole length.
    */
   type: {
@@ -51,7 +51,7 @@ export const boxes: CardBoxes = {
     y: 2521,
     width: 2502,
     height: 144,
-    fontSize: 77,
+    fontSize: 99,
     ...lettering,
     color: "white",
   },
