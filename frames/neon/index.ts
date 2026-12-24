@@ -1,0 +1,54 @@
+import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
+
+import { boxes } from "./boxes";
+import preview from "./preview.jpeg";
+import * as base from "./regular/base";
+import * as crowns from "./regular/crowns";
+import * as land from "./regular/land";
+import * as masks from "./regular/masks";
+import * as pt from "./regular/pt";
+
+/**
+ * Multiverse Legends' neon Kamigawa showcase frame, converted from
+ * TorresVisuals' Proxyshop template (`TorresNeon.psd`) with `frame-kit psd`,
+ * from `psd-recipe.json`. `build-print.ts` opens up its sheets where the PSD has
+ * a card's art baked in, behind the name and down the sides of the art, and makes
+ * the text box see-through and the tabs under the name lit, as they are printed.
+ *
+ * Every colour is one flat layer: frame, bars and text box together. Only two
+ * cards were printed in this frame (MUL 14, 15), both mono-black, so no print
+ * shows a two-colour one; as in the PSD, a pair is one colour's sheet faded into
+ * the other's, all over. That is why `pinlines` covers the whole frame. Card
+ * Anvil does the blending, through its shared `rightHalf`.
+ *
+ * The PSD has no vehicle sheet, so vehicles use the Artifact one, and no land
+ * P/T plate, so lands without a colour use the Colorless one.
+ */
+const regular: LayoutConfig = {
+  boxes: { ...boxes, ptImage: { x: 2421, y: 3853 } },
+  frameAssets: { base, land, pt, crown: { base: crowns } },
+  masks,
+  /** Where the crowns were cut from the sheet (see the recipe). */
+  crownConfig: { x: 600, y: 205 },
+};
+
+export const neonFrame = {
+  name: "Neon",
+  description:
+    "Multiverse Legends' neon Kamigawa showcase frame, converted from TorresVisuals' Proxyshop template.",
+  previewImage: preview,
+  tags: ["Showcase", "Kamigawa", "Multiverse Legends"],
+  config: {
+    layouts: {
+      normal: regular,
+      /** A token has no cost, so its title centers across the bar. */
+      token: {
+        ...regular,
+        boxes: {
+          ...regular.boxes,
+          title: { ...boxes.title, width: 2524, textAlign: "center" },
+        },
+      },
+    },
+  },
+} as const satisfies Frame;
