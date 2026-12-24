@@ -1,0 +1,40 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "crimson-fang-extended",
+  "tables": {},
+  "baseline": {
+    "clear": [
+      "Text and Icons",
+      "Text and Icons/tf-front",
+      "Text and Icons/tf-back",
+      "Color Indicator",
+      "PT Box",
+      "Background",
+      "Pinlines & Textbox",
+      "Land Pinlines & Textbox",
+      "MDFC Pinlines & Textbox",
+      "Legendary Crown",
+      "Name & Title Boxes"
+    ],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "BG",
+      "Text and Icons/Transform"
+    ],
+    "show": ["Vines", "Reduce Yellow", "Darken", "Border"]
+  },
+  "renders": [
+    {
+      "name": "base/w",
+      "show": ["Background/W", "Pinlines & Textbox/W", "Name & Title Boxes/W"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/crimson-fang",
+    "masks": {}
+  }
+}

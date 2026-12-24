@@ -1,6 +1,7 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import { boxes, transformBackBoxes, transformBoxes } from "./boxes";
+import extendedMask from "./extended/mask.png";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -21,6 +22,12 @@ import * as frontDfcIcons from "./transform/icons/front";
  * banners do, so they all split in one place. The recipe still solves the
  * PSD's own blend from its two-colour layers, to check the art and to carve
  * gold-only ornaments out of the colour masks, but ships no mask of it.
+ *
+ * The `frameVariant` setting picks the style: the regular frame, or the extended
+ * one, whose art runs to the card's sides. That is the same frame with its sides
+ * cut away by one mask, which `build-extended.ts` takes from WarpDandy's Fang
+ * Extended template (`FangExtended.psd`, `psd-recipe.extended.json`). No such card
+ * was printed.
  */
 
 /** Where the crowns and PT plates were cut from the sheet (see report.json). */
@@ -66,29 +73,53 @@ const modalDfc: LayoutConfig = {
   backBoxes: { ...boxes, ptImage },
 };
 
+/** The extended style's art: the sheet's full width, as far down as the type bar. */
+const extendedArt = { x: 0, y: 513, width: 3264, height: 2107 };
+
+/** A layout in the extended style. */
+function extended(card: LayoutConfig): LayoutConfig {
+  const { backBoxes, backMasks } = card;
+  return {
+    ...card,
+    boxes: { ...card.boxes, art: extendedArt },
+    masks: { ...card.masks, extended: extendedMask },
+    ...(backBoxes && { backBoxes: { ...backBoxes, art: extendedArt } }),
+    ...(backMasks && { backMasks: { ...backMasks, extended: extendedMask } }),
+  };
+}
+
+/** A token has no cost, so its title centers across the whole bar. */
+const token: LayoutConfig = {
+  ...regular,
+  boxes: {
+    ...regular.boxes,
+    title: { ...regular.boxes.title, width: 2486, textAlign: "center" },
+  },
+};
+
 export const crimsonFangFrame = {
   name: "Crimson Fang",
   description:
-    "The Crimson Vow showcase frame, adapted from Investigamer's Crimson Fang Proxyshop template.",
+    "The Crimson Vow showcase frame with an optional extended style, adapted from Investigamer's and WarpDandy's Crimson Fang Proxyshop templates.",
   previewImage: preview,
   tags: ["Showcase", "Innistrad Fang"],
   config: {
-    layouts: {
-      normal: regular,
-      /** A token has no cost, so its title centers across the whole bar. */
-      token: {
-        ...regular,
-        boxes: {
-          ...regular.boxes,
-          title: {
-            ...regular.boxes.title,
-            width: 2486,
-            textAlign: "center",
-          },
-        },
+    layouts: { normal: regular, token, transform, modal_dfc: modalDfc },
+    alternateLayouts: {
+      extended: {
+        normal: extended(regular),
+        token: extended(token),
+        transform: extended(transform),
+        modal_dfc: extended(modalDfc),
       },
-      transform,
-      modal_dfc: modalDfc,
+    },
+  },
+  templateSettings: {
+    frameVariant: {
+      type: "select",
+      label: "Style",
+      defaultValue: "normal",
+      options: ["normal", "extended"],
     },
   },
 } as const satisfies Frame;
