@@ -28,7 +28,7 @@
     ]
   },
   "devDependencies": {
-    "@cardanvil/frame-kit": "^0.15.0",
+    "@cardanvil/frame-kit": "^0.16.0",
     "@tanstack/intent": "0.5.7",
     "@types/node": "^24.13.2",
     "husky": "^9.1.7",
