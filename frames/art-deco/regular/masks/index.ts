@@ -1,0 +1,3 @@
+export { default as pinlines } from "./pinlines.png";
+export { default as border } from "./border.png";
+export { default as titleAndType } from "./titleAndType.png";

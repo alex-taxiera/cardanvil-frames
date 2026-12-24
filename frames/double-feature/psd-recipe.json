@@ -229,12 +229,7 @@
         "Legendary Crown/Land",
         "Legendary Crown/Vehicle"
       ],
-      "fill": [
-        {
-          "layer": "Legendary Crown",
-          "color": "#ff00ff"
-        }
-      ]
+      "fill": [{ "layer": "Legendary Crown", "color": "#ff00ff" }]
     },
     {
       "name": "crown-only/{c}",

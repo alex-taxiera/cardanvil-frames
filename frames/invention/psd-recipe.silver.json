@@ -1,0 +1,135 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "invention-silver",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["Legendary Crown", "Background", "Name & Title Boxes"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver"
+      ]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver",
+        "Legendary Crown/{C}",
+        "Border/Legendary Border"
+      ],
+      "hide": ["Border/Normal Border"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": [
+        "Pinlines & Textbox/{C}",
+        "Background/Silver",
+        "Name & Title Boxes/Silver",
+        "Legendary Crown/{C}"
+      ],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
+      "name": "pt/plate",
+      "hide": [
+        "Border",
+        "Name & Title Boxes",
+        "Legendary Crown",
+        "Hollow Crown Shadow",
+        "Pinlines & Textbox",
+        "Shadows",
+        "Background"
+      ],
+      "show": ["PT Box/Silver"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/invention",
+    "artWindow": [399, 625, 2466, 1822],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "silver/base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/plate",
+        "to": "silver/pt/plate.png",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "crownKey/{c}",
+        "to": "silver/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ]
+  }
+}

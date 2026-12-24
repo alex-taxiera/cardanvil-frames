@@ -1,0 +1,904 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "tardis",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      },
+      {
+        "c": "v",
+        "C": "Vehicle"
+      }
+    ],
+    "crownColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["Pinlines", "Legendary Crown"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "PT Box"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines/{C}"]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "crownColors",
+      "show": ["Pinlines/{C}", "Legendary Crown/{C}"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "crownColors",
+      "show": ["Pinlines/{C}", "Legendary Crown/{C}"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
+      "name": "pt/plate",
+      "hide": ["Legendary Crown", "Pinlines", "Border"],
+      "show": ["PT Box"]
+    },
+    {
+      "name": "mask/frame",
+      "hide": ["Legendary Crown", "Border"],
+      "show": ["Pinlines/W"]
+    },
+    {
+      "name": "mask/border",
+      "hide": ["Legendary Crown", "Pinlines"],
+      "show": ["Border"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/tardis",
+    "artWindow": [363, 658, 2538, 1784],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/plate",
+        "to": "regular/pt/plate.png",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "crownKey/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "crownColors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "ring0": {
+        "union": ["base/w"],
+        "rect": [0, 0, 3264, 209]
+      },
+      "ring1": {
+        "union": ["base/w"],
+        "rect": [0, 209, 1444, 1]
+      },
+      "ring2": {
+        "union": ["base/w"],
+        "rect": [0, 210, 1430, 7]
+      },
+      "ring3": {
+        "union": ["base/w"],
+        "rect": [0, 217, 1423, 6]
+      },
+      "ring4": {
+        "union": ["base/w"],
+        "rect": [0, 223, 1416, 9]
+      },
+      "ring5": {
+        "union": ["base/w"],
+        "rect": [0, 232, 1409, 6]
+      },
+      "ring6": {
+        "union": ["base/w"],
+        "rect": [0, 238, 1402, 10]
+      },
+      "ring7": {
+        "union": ["base/w"],
+        "rect": [0, 248, 1840, 1]
+      },
+      "ring8": {
+        "union": ["base/w"],
+        "rect": [0, 249, 3264, 8]
+      },
+      "ring9": {
+        "union": ["base/w"],
+        "rect": [0, 257, 1385, 1]
+      },
+      "ring10": {
+        "union": ["base/w"],
+        "rect": [0, 258, 413, 2]
+      },
+      "ring11": {
+        "union": ["base/w"],
+        "rect": [0, 260, 403, 8]
+      },
+      "ring12": {
+        "union": ["base/w"],
+        "rect": [0, 268, 396, 7]
+      },
+      "ring13": {
+        "union": ["base/w"],
+        "rect": [0, 275, 389, 7]
+      },
+      "ring14": {
+        "union": ["base/w"],
+        "rect": [0, 282, 382, 7]
+      },
+      "ring15": {
+        "union": ["base/w"],
+        "rect": [0, 289, 376, 6]
+      },
+      "ring16": {
+        "union": ["base/w"],
+        "rect": [0, 295, 372, 6]
+      },
+      "ring17": {
+        "union": ["base/w"],
+        "rect": [0, 301, 478, 1]
+      },
+      "ring18": {
+        "union": ["base/w"],
+        "rect": [0, 302, 593, 1]
+      },
+      "ring19": {
+        "union": ["base/w"],
+        "rect": [0, 303, 2875, 1]
+      },
+      "ring20": {
+        "union": ["base/w"],
+        "rect": [0, 304, 3264, 5]
+      },
+      "ring21": {
+        "union": ["base/w"],
+        "rect": [0, 309, 276, 1]
+      },
+      "ring22": {
+        "union": ["base/w"],
+        "rect": [0, 310, 265, 85]
+      },
+      "ring23": {
+        "union": ["base/w"],
+        "rect": [0, 395, 249, 6]
+      },
+      "ring24": {
+        "union": ["base/w"],
+        "rect": [0, 401, 242, 7]
+      },
+      "ring25": {
+        "union": ["base/w"],
+        "rect": [0, 408, 235, 7]
+      },
+      "ring26": {
+        "union": ["base/w"],
+        "rect": [0, 415, 228, 7]
+      },
+      "ring27": {
+        "union": ["base/w"],
+        "rect": [0, 422, 227, 64]
+      },
+      "ring28": {
+        "union": ["base/w"],
+        "rect": [0, 486, 269, 8]
+      },
+      "ring29": {
+        "union": ["base/w"],
+        "rect": [0, 494, 185, 72]
+      },
+      "ring30": {
+        "union": ["base/w"],
+        "rect": [0, 566, 270, 8]
+      },
+      "ring31": {
+        "union": ["base/w"],
+        "rect": [0, 574, 130, 71]
+      },
+      "ring32": {
+        "union": ["base/w"],
+        "rect": [0, 645, 3264, 6]
+      },
+      "ring33": {
+        "union": ["base/w"],
+        "rect": [0, 651, 2980, 1]
+      },
+      "ring34": {
+        "union": ["base/w"],
+        "rect": [0, 652, 2960, 1]
+      },
+      "ring35": {
+        "union": ["base/w"],
+        "rect": [0, 653, 255, 2]
+      },
+      "ring36": {
+        "union": ["base/w"],
+        "rect": [0, 655, 130, 1790]
+      },
+      "ring37": {
+        "union": ["base/w"],
+        "rect": [0, 2445, 188, 1]
+      },
+      "ring38": {
+        "union": ["base/w"],
+        "rect": [0, 2446, 342, 1]
+      },
+      "ring39": {
+        "union": ["base/w"],
+        "rect": [0, 2447, 3264, 4]
+      },
+      "ring40": {
+        "union": ["base/w"],
+        "rect": [0, 2451, 130, 28]
+      },
+      "ring41": {
+        "union": ["base/w"],
+        "rect": [0, 2479, 259, 7]
+      },
+      "ring42": {
+        "union": ["base/w"],
+        "rect": [0, 2486, 130, 236]
+      },
+      "ring43": {
+        "union": ["base/w"],
+        "rect": [0, 2722, 260, 8]
+      },
+      "ring44": {
+        "union": ["base/w"],
+        "rect": [0, 2730, 130, 26]
+      },
+      "ring45": {
+        "union": ["base/w"],
+        "rect": [0, 2756, 232, 1]
+      },
+      "ring46": {
+        "union": ["base/w"],
+        "rect": [0, 2757, 3264, 6]
+      },
+      "ring47": {
+        "union": ["base/w"],
+        "rect": [0, 2763, 295, 1]
+      },
+      "ring48": {
+        "union": ["base/w"],
+        "rect": [0, 2764, 254, 977]
+      },
+      "ring49": {
+        "union": ["base/w"],
+        "rect": [0, 3741, 261, 8]
+      },
+      "ring50": {
+        "union": ["base/w"],
+        "rect": [0, 3749, 268, 7]
+      },
+      "ring51": {
+        "union": ["base/w"],
+        "rect": [0, 3756, 275, 7]
+      },
+      "ring52": {
+        "union": ["base/w"],
+        "rect": [0, 3763, 282, 6]
+      },
+      "ring53": {
+        "union": ["base/w"],
+        "rect": [0, 3769, 289, 8]
+      },
+      "ring54": {
+        "union": ["base/w"],
+        "rect": [0, 3777, 297, 1]
+      },
+      "ring55": {
+        "union": ["base/w"],
+        "rect": [0, 3778, 312, 157]
+      },
+      "ring56": {
+        "union": ["base/w"],
+        "rect": [0, 3935, 512, 8]
+      },
+      "ring57": {
+        "union": ["base/w"],
+        "rect": [0, 3943, 325, 1]
+      },
+      "ring58": {
+        "union": ["base/w"],
+        "rect": [0, 3944, 306, 22]
+      },
+      "ring59": {
+        "union": ["base/w"],
+        "rect": [0, 3966, 314, 1]
+      },
+      "ring60": {
+        "union": ["base/w"],
+        "rect": [0, 3967, 548, 5]
+      },
+      "ring61": {
+        "union": ["base/w"],
+        "rect": [0, 3972, 606, 1]
+      },
+      "ring62": {
+        "union": ["base/w"],
+        "rect": [0, 3973, 668, 2]
+      },
+      "ring63": {
+        "union": ["base/w"],
+        "rect": [0, 3975, 366, 1]
+      },
+      "ring64": {
+        "union": ["base/w"],
+        "rect": [0, 3976, 302, 7]
+      },
+      "ring65": {
+        "union": ["base/w"],
+        "rect": [0, 3983, 295, 10]
+      },
+      "ring66": {
+        "union": ["base/w"],
+        "rect": [0, 3993, 288, 13]
+      },
+      "ring67": {
+        "union": ["base/w"],
+        "rect": [0, 4006, 416, 1]
+      },
+      "ring68": {
+        "union": ["base/w"],
+        "rect": [0, 4007, 664, 1]
+      },
+      "ring69": {
+        "union": ["base/w"],
+        "rect": [0, 4008, 2792, 1]
+      },
+      "ring70": {
+        "union": ["base/w"],
+        "rect": [0, 4009, 3264, 431]
+      },
+      "ring71": {
+        "union": ["base/w"],
+        "rect": [1825, 209, 1439, 2]
+      },
+      "ring72": {
+        "union": ["base/w"],
+        "rect": [1832, 211, 1432, 6]
+      },
+      "ring73": {
+        "union": ["base/w"],
+        "rect": [1840, 217, 1424, 8]
+      },
+      "ring74": {
+        "union": ["base/w"],
+        "rect": [1847, 225, 1417, 6]
+      },
+      "ring75": {
+        "union": ["base/w"],
+        "rect": [1854, 231, 1410, 7]
+      },
+      "ring76": {
+        "union": ["base/w"],
+        "rect": [1859, 238, 1405, 10]
+      },
+      "ring77": {
+        "union": ["base/w"],
+        "rect": [1844, 248, 1420, 1]
+      },
+      "ring78": {
+        "union": ["base/w"],
+        "rect": [2843, 257, 421, 1]
+      },
+      "ring79": {
+        "union": ["base/w"],
+        "rect": [2856, 258, 408, 3]
+      },
+      "ring80": {
+        "union": ["base/w"],
+        "rect": [2864, 261, 400, 8]
+      },
+      "ring81": {
+        "union": ["base/w"],
+        "rect": [2871, 269, 393, 6]
+      },
+      "ring82": {
+        "union": ["base/w"],
+        "rect": [2878, 275, 386, 6]
+      },
+      "ring83": {
+        "union": ["base/w"],
+        "rect": [2885, 281, 379, 9]
+      },
+      "ring84": {
+        "union": ["base/w"],
+        "rect": [2892, 290, 372, 8]
+      },
+      "ring85": {
+        "union": ["base/w"],
+        "rect": [2894, 298, 370, 6]
+      },
+      "ring86": {
+        "union": ["base/w"],
+        "rect": [2994, 309, 270, 84]
+      },
+      "ring87": {
+        "union": ["base/w"],
+        "rect": [3011, 393, 253, 7]
+      },
+      "ring88": {
+        "union": ["base/w"],
+        "rect": [3018, 400, 246, 6]
+      },
+      "ring89": {
+        "union": ["base/w"],
+        "rect": [3025, 406, 239, 7]
+      },
+      "ring90": {
+        "union": ["base/w"],
+        "rect": [3032, 413, 232, 7]
+      },
+      "ring91": {
+        "union": ["base/w"],
+        "rect": [3037, 420, 227, 65]
+      },
+      "ring92": {
+        "union": ["base/w"],
+        "rect": [3013, 485, 251, 1]
+      },
+      "ring93": {
+        "union": ["base/w"],
+        "rect": [2993, 486, 271, 7]
+      },
+      "ring94": {
+        "union": ["base/w"],
+        "rect": [3013, 493, 251, 1]
+      },
+      "ring95": {
+        "union": ["base/w"],
+        "rect": [3079, 494, 185, 71]
+      },
+      "ring96": {
+        "union": ["base/w"],
+        "rect": [3072, 565, 192, 1]
+      },
+      "ring97": {
+        "union": ["base/w"],
+        "rect": [2993, 566, 271, 8]
+      },
+      "ring98": {
+        "union": ["base/w"],
+        "rect": [3103, 574, 161, 1]
+      },
+      "ring99": {
+        "union": ["base/w"],
+        "rect": [3132, 575, 132, 70]
+      },
+      "ring100": {
+        "union": ["base/w"],
+        "rect": [2992, 651, 272, 1]
+      },
+      "ring101": {
+        "union": ["base/w"],
+        "rect": [3003, 652, 261, 1]
+      },
+      "ring102": {
+        "union": ["base/w"],
+        "rect": [3039, 653, 225, 2]
+      },
+      "ring103": {
+        "union": ["base/w"],
+        "rect": [3132, 655, 132, 1790]
+      },
+      "ring104": {
+        "union": ["base/w"],
+        "rect": [3081, 2445, 183, 1]
+      },
+      "ring105": {
+        "union": ["base/w"],
+        "rect": [2919, 2446, 345, 1]
+      },
+      "ring106": {
+        "union": ["base/w"],
+        "rect": [3132, 2451, 132, 28]
+      },
+      "ring107": {
+        "union": ["base/w"],
+        "rect": [3003, 2479, 261, 2]
+      },
+      "ring108": {
+        "union": ["base/w"],
+        "rect": [3114, 2481, 150, 1]
+      },
+      "ring109": {
+        "union": ["base/w"],
+        "rect": [3000, 2482, 264, 4]
+      },
+      "ring110": {
+        "union": ["base/w"],
+        "rect": [3132, 2486, 132, 236]
+      },
+      "ring111": {
+        "union": ["base/w"],
+        "rect": [3005, 2722, 259, 8]
+      },
+      "ring112": {
+        "union": ["base/w"],
+        "rect": [3132, 2730, 132, 26]
+      },
+      "ring113": {
+        "union": ["base/w"],
+        "rect": [234, 2756, 3030, 1]
+      },
+      "ring114": {
+        "union": ["base/w"],
+        "rect": [2936, 2763, 328, 1]
+      },
+      "ring115": {
+        "union": ["base/w"],
+        "rect": [3005, 2764, 259, 3]
+      },
+      "ring116": {
+        "union": ["base/w"],
+        "rect": [3009, 2767, 255, 975]
+      },
+      "ring117": {
+        "union": ["base/w"],
+        "rect": [3002, 3742, 262, 7]
+      },
+      "ring118": {
+        "union": ["base/w"],
+        "rect": [2995, 3749, 269, 8]
+      },
+      "ring119": {
+        "union": ["base/w"],
+        "rect": [2988, 3757, 276, 8]
+      },
+      "ring120": {
+        "union": ["base/w"],
+        "rect": [2981, 3765, 283, 6]
+      },
+      "ring121": {
+        "union": ["base/w"],
+        "rect": [2974, 3771, 290, 6]
+      },
+      "ring122": {
+        "union": ["base/w"],
+        "rect": [2967, 3777, 297, 2]
+      },
+      "ring123": {
+        "union": ["base/w"],
+        "rect": [2952, 3779, 312, 161]
+      },
+      "ring124": {
+        "union": ["base/w"],
+        "rect": [2746, 3940, 518, 3]
+      },
+      "ring125": {
+        "union": ["base/w"],
+        "rect": [2936, 3943, 328, 1]
+      },
+      "ring126": {
+        "union": ["base/w"],
+        "rect": [2956, 3944, 308, 22]
+      },
+      "ring127": {
+        "union": ["base/w"],
+        "rect": [2948, 3966, 316, 1]
+      },
+      "ring128": {
+        "union": ["base/w"],
+        "rect": [2718, 3967, 546, 5]
+      },
+      "ring129": {
+        "union": ["base/w"],
+        "rect": [2710, 3972, 554, 1]
+      },
+      "ring130": {
+        "union": ["base/w"],
+        "rect": [2158, 3973, 1106, 1]
+      },
+      "ring131": {
+        "union": ["base/w"],
+        "rect": [2494, 3974, 770, 1]
+      },
+      "ring132": {
+        "union": ["base/w"],
+        "rect": [2896, 3975, 368, 1]
+      },
+      "ring133": {
+        "union": ["base/w"],
+        "rect": [2961, 3976, 303, 7]
+      },
+      "ring134": {
+        "union": ["base/w"],
+        "rect": [2968, 3983, 296, 10]
+      },
+      "ring135": {
+        "union": ["base/w"],
+        "rect": [2975, 3993, 289, 15]
+      },
+      "ring136": {
+        "union": ["base/w"],
+        "rect": [2802, 4008, 462, 1]
+      },
+      "border": {
+        "union": [
+          "ring0",
+          "ring1",
+          "ring2",
+          "ring3",
+          "ring4",
+          "ring5",
+          "ring6",
+          "ring7",
+          "ring8",
+          "ring9",
+          "ring10",
+          "ring11",
+          "ring12",
+          "ring13",
+          "ring14",
+          "ring15",
+          "ring16",
+          "ring17",
+          "ring18",
+          "ring19",
+          "ring20",
+          "ring21",
+          "ring22",
+          "ring23",
+          "ring24",
+          "ring25",
+          "ring26",
+          "ring27",
+          "ring28",
+          "ring29",
+          "ring30",
+          "ring31",
+          "ring32",
+          "ring33",
+          "ring34",
+          "ring35",
+          "ring36",
+          "ring37",
+          "ring38",
+          "ring39",
+          "ring40",
+          "ring41",
+          "ring42",
+          "ring43",
+          "ring44",
+          "ring45",
+          "ring46",
+          "ring47",
+          "ring48",
+          "ring49",
+          "ring50",
+          "ring51",
+          "ring52",
+          "ring53",
+          "ring54",
+          "ring55",
+          "ring56",
+          "ring57",
+          "ring58",
+          "ring59",
+          "ring60",
+          "ring61",
+          "ring62",
+          "ring63",
+          "ring64",
+          "ring65",
+          "ring66",
+          "ring67",
+          "ring68",
+          "ring69",
+          "ring70",
+          "ring71",
+          "ring72",
+          "ring73",
+          "ring74",
+          "ring75",
+          "ring76",
+          "ring77",
+          "ring78",
+          "ring79",
+          "ring80",
+          "ring81",
+          "ring82",
+          "ring83",
+          "ring84",
+          "ring85",
+          "ring86",
+          "ring87",
+          "ring88",
+          "ring89",
+          "ring90",
+          "ring91",
+          "ring92",
+          "ring93",
+          "ring94",
+          "ring95",
+          "ring96",
+          "ring97",
+          "ring98",
+          "ring99",
+          "ring100",
+          "ring101",
+          "ring102",
+          "ring103",
+          "ring104",
+          "ring105",
+          "ring106",
+          "ring107",
+          "ring108",
+          "ring109",
+          "ring110",
+          "ring111",
+          "ring112",
+          "ring113",
+          "ring114",
+          "ring115",
+          "ring116",
+          "ring117",
+          "ring118",
+          "ring119",
+          "ring120",
+          "ring121",
+          "ring122",
+          "ring123",
+          "ring124",
+          "ring125",
+          "ring126",
+          "ring127",
+          "ring128",
+          "ring129",
+          "ring130",
+          "ring131",
+          "ring132",
+          "ring133",
+          "ring134",
+          "ring135",
+          "ring136"
+        ]
+      },
+      "rules": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "rect": [359, 2793, 2544, 1138],
+        "minus": ["border"]
+      },
+      "pinlines": {
+        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "minus": ["rules", "border"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}

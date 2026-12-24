@@ -1,0 +1,231 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "battle-for-zendikar-expedition",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "ptColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      },
+      {
+        "c": "v",
+        "C": "Vehicle"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["Pinlines & Textbox"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1",
+      "BG"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "ptColors",
+      "hide": [
+        "Optional",
+        "Name & Title Boxes",
+        "Pinlines & Textbox",
+        "Textbox"
+      ],
+      "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "mask/textbox",
+      "hide": [
+        "Optional",
+        "Name & Title Boxes",
+        "Pinlines & Textbox",
+        "Textbox"
+      ],
+      "show": ["Textbox"]
+    },
+    {
+      "name": "mask/optional",
+      "hide": [
+        "Optional",
+        "Name & Title Boxes",
+        "Pinlines & Textbox",
+        "Textbox"
+      ],
+      "show": ["Optional"]
+    },
+    {
+      "name": "mask/frame",
+      "hide": ["Optional", "Name & Title Boxes", "Textbox"],
+      "show": ["Pinlines & Textbox/W"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/battle-for-zendikar-expedition",
+    "artWindow": [482, 601, 2300, 1980],
+    "sheets": [
+      {
+        "from": "print/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "ptColors",
+        "group": "pt"
+      }
+    ],
+    "masks": {
+      "ring0": {
+        "union": ["print/w"],
+        "rect": [0, 0, 3264, 238]
+      },
+      "ring1": {
+        "union": ["print/w"],
+        "rect": [0, 238, 250, 3780]
+      },
+      "ring2": {
+        "union": ["print/w"],
+        "rect": [3014, 238, 250, 3780]
+      },
+      "ring3": {
+        "union": ["print/w"],
+        "rect": [0, 4018, 3264, 422]
+      },
+      "border": {
+        "union": ["ring0", "ring1", "ring2", "ring3"]
+      },
+      "rules": {
+        "union": ["print/w", "print/u", "print/b", "print/r", "print/g"],
+        "rect": [356, 2622, 2552, 902],
+        "minus": ["border"]
+      },
+      "pinlines": {
+        "union": ["print/w", "print/u", "print/b", "print/r", "print/g"],
+        "minus": ["rules", "border"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "rules": "regular/masks/rules.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}

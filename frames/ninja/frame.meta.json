@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/frame-meta.schema.json",
+  "id": "com.github.alex-taxiera.ninja",
+  "entry": "./index.ts",
+  "export": "ninjaFrame",
+  "author": {
+    "name": "Caalyx"
+  },
+  "license": "MPL-2.0"
+}
