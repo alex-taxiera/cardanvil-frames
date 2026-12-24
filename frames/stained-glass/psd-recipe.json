@@ -1,0 +1,263 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "stained-glass",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
+    ],
+    "ptColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "plain": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      }
+    ],
+    "crownColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["PT Box", "Legendary Crown", "Pinlines & Textbox"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "enableMask": ["Border", "Pinlines & Textbox"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "enableMask": ["Border", "Pinlines & Textbox"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "ptColors",
+      "hide": ["Border", "Legendary Crown", "Pinlines & Textbox"],
+      "show": ["PT Box/{C}"]
+    },
+    {
+      "name": "mask/frame",
+      "hide": ["Border", "Legendary Crown"],
+      "show": ["Pinlines & Textbox/W"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/stained-glass",
+    "artWindow": [300, 960, 2660, 1480],
+    "sheets": [
+      {
+        "from": "base/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "plain"
+      },
+      {
+        "from": "print/m",
+        "to": "regular/base/m.png"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "ptColors",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "crownKey/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "crownColors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "all": {
+        "union": ["base/w"],
+        "rect": [1000, 1200, 10, 10],
+        "invert": true
+      },
+      "rules": {
+        "union": ["print/rules"]
+      },
+      "border": {
+        "union": ["all"],
+        "minus": ["print/frame"]
+      }
+    },
+    "writeMasks": {
+      "rules": "regular/masks/rules.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}
