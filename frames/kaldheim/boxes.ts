@@ -54,9 +54,16 @@ export const boxes: CardBoxes = {
   /**
    * Covers the plate, because Card Anvil wraps the rules text around this box
    * rather than around the plate image. Its centre is where Proxyshop centres
-   * the P/T ink.
+   * the P/T ink. White on a vehicle's dark plate, as printed (KHM 315).
    */
-  pt: { x: 2409, y: 3807, width: 638, height: 329, fontSize: 105 },
+  pt: {
+    x: 2409,
+    y: 3807,
+    width: 638,
+    height: 329,
+    fontSize: 105,
+    overrides: [{ when: { frameColor: "v" }, style: { color: "white" } }],
+  },
   /**
    * The PSD's `Legal` group: white, in the black border under the frame.
    */
