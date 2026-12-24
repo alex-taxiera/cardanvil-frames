@@ -18,6 +18,10 @@ import * as pt from "./regular/pt";
  * Anvil does the blending, through its shared `rightHalf`; the frame ships no
  * two-colour art and no `rightHalf` of its own.
  *
+ * The PSD leaves out the black line a printed card has between its pinlines and
+ * the art, and the text box's bevel; `build-print.ts` adds both, and matches the
+ * box's grey and the stone's colour to print.
+ *
  * The type bar is at the bottom, under the text box, and the art runs behind the
  * box. Vehicles use the Artifact sheet, with a P/T plate of their own. The PSD has
  * no legendary crown: Proxyshop draws legendary cards as any other, and so does
