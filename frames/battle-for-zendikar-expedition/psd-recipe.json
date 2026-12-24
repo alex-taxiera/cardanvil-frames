@@ -141,10 +141,10 @@
   ],
   "post": {
     "frameDir": "frames/battle-for-zendikar-expedition",
-    "artWindow": [469, 588, 2326, 2002],
+    "artWindow": [482, 601, 2300, 1980],
     "sheets": [
       {
-        "from": "base/{c}",
+        "from": "print/{c}",
         "to": "regular/base/{c}.png",
         "each": "colors"
       }
@@ -159,31 +159,31 @@
     ],
     "masks": {
       "ring0": {
-        "union": ["base/w"],
+        "union": ["print/w"],
         "rect": [0, 0, 3264, 238]
       },
       "ring1": {
-        "union": ["base/w"],
+        "union": ["print/w"],
         "rect": [0, 238, 250, 3780]
       },
       "ring2": {
-        "union": ["base/w"],
+        "union": ["print/w"],
         "rect": [3014, 238, 250, 3780]
       },
       "ring3": {
-        "union": ["base/w"],
+        "union": ["print/w"],
         "rect": [0, 4018, 3264, 422]
       },
       "border": {
         "union": ["ring0", "ring1", "ring2", "ring3"]
       },
       "rules": {
-        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "union": ["print/w", "print/u", "print/b", "print/r", "print/g"],
         "rect": [356, 2622, 2552, 902],
         "minus": ["border"]
       },
       "pinlines": {
-        "union": ["base/w", "base/u", "base/b", "base/r", "base/g"],
+        "union": ["print/w", "print/u", "print/b", "print/r", "print/g"],
         "minus": ["rules", "border"]
       }
     },
