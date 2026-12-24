@@ -33,11 +33,15 @@ export const boxes: CardBoxes = {
     fontSize: 117,
     color: "white",
   },
-  /** BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. */
+  /**
+   * BelerenProxy Bold 132 px in the PSD. Runs to the set symbol's right edge:
+   * Card Anvil fits a long line to wherever the symbol starts, then cuts off
+   * whatever is past this box, so a narrow symbol needs the room.
+   */
   type: {
     x: 385,
     y: 2559,
-    width: 2288,
+    width: 2513,
     height: 144,
     fontSize: 99,
     color: "white",
