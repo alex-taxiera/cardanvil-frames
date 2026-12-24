@@ -34,13 +34,14 @@ export const boxes: CardBoxes = {
     shadow: true,
   },
   /**
-   * BelerenProxy Bold in the PSD; stops short of the set symbol. Any narrower
-   * and Card Anvil cuts off the end of a long type line rather than fitting it.
+   * BelerenProxy Bold in the PSD. Runs to the set symbol's right edge:
+   * Card Anvil fits a long line to wherever the symbol starts, then cuts off
+   * whatever is past this box, so a narrow symbol needs the room.
    */
   type: {
     x: 385,
     y: 2532,
-    width: 2240,
+    width: 2505,
     height: 144,
     fontSize: 99,
     color: "white",

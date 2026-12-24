@@ -27,11 +27,11 @@ export const boxes: CardBoxes = {
   /** BelerenProxy Bold 156 px in the PSD. */
   title: { x: 386, y: 374, width: 2300, height: 172, fontSize: 117 },
   /**
-   * BelerenProxy Bold 132 px in the PSD; stops short of the set symbol. Any
-   * narrower and Card Anvil cuts off the end of a long type line rather than
-   * fitting it.
+   * BelerenProxy Bold 132 px in the PSD. Runs to the set symbol's right edge:
+   * Card Anvil fits a long line to wherever the symbol starts, then cuts off
+   * whatever is past this box, so a narrow symbol needs the room.
    */
-  type: { x: 373, y: 2534, width: 2252, height: 144, fontSize: 99 },
+  type: { x: 373, y: 2534, width: 2525, height: 144, fontSize: 99 },
 
   /** `Expansion Reference`: the symbol is fitted to its height, right-aligned. */
   setSymbol: { x: 2598, y: 2524, width: 300, height: 172 },
