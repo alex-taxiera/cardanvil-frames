@@ -1,6 +1,16 @@
 import { type CardBoxes } from "@cardanvil/frame-kit";
 
 /**
+ * How the printed cards set names and type lines: Card Anvil's own Gill Sans,
+ * in capitals. Its bold is condensed, so it is drawn in its medium weight.
+ */
+const lettering = {
+  fontFamily: "Gill Sans",
+  fontWeight: "normal",
+  uppercase: true,
+} as const;
+
+/**
  * Where everything sits on the card.
  *
  * Absolute pixels on the 3264 x 4440 canvas — the full printed sheet *including
@@ -21,38 +31,40 @@ export const boxes: CardBoxes = {
    */
   mana: { x: 380, y: 369, width: 2535, height: 177, fontSize: 55 },
   /**
-   * BelerenProxy-Bold 156 px in the PSD.
+   * Sized to the printed names' capitals; the PSD's own font is Beleren.
    */
   title: {
-    x: 357,
-    y: 374,
-    width: 2300,
+    x: 379,
+    y: 364,
+    width: 2278,
     height: 172,
-    fontSize: 117,
+    fontSize: 119,
+    ...lettering,
     color: "white",
   },
   /**
-   * 132 px in the PSD. Card Anvil fits a long line to the set symbol, so
-   * the box runs the bar's whole length.
+   * Sized to the printed type lines, like the title. Card Anvil fits a long
+   * line to the set symbol, so the box runs the bar's whole length.
    */
   type: {
-    x: 337,
-    y: 2535,
-    width: 2546,
+    x: 381,
+    y: 2521,
+    width: 2502,
     height: 144,
-    fontSize: 99,
+    fontSize: 77,
+    ...lettering,
     color: "white",
   },
   /**
-   * The largest square inside the ring. Card Anvil right-aligns a symbol in its
-   * box, so a square keeps most of them centred. The clear outline draws nothing;
-   * it keeps a long type line off the ring.
+   * The largest square inside the ring, with the symbol in its middle. The
+   * clear outline draws nothing; it keeps a long type line off the ring.
    */
   setSymbol: {
     x: 2722,
     y: 2520,
     width: 164,
     height: 164,
+    align: "center",
     outlineColor: "transparent",
     outlineWidth: 90,
   },
