@@ -34,9 +34,9 @@ export const boxes: CardBoxes = {
    */
   setSymbol: { x: 2588, y: 3580, width: 300, height: 170 },
   /**
-   * `Textbox Reference`, inset to the PSD's rules ink.
+   * `Textbox Reference`, inset to the rules ink on printed cards.
    */
-  rules: { x: 375, y: 2652, width: 2514, height: 842, fontSize: 112 },
+  rules: { x: 385, y: 2652, width: 2494, height: 842, fontSize: 112 },
   /**
    * Covers the plate, because Card Anvil wraps the rules text around this box
    * rather than around the plate image. Its centre is where Proxyshop centres
