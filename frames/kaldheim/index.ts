@@ -1,4 +1,8 @@
-import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
+import {
+  type Frame,
+  type LayoutConfig,
+  type TintedImage,
+} from "@cardanvil/frame-kit";
 
 import { boxes } from "./boxes";
 import preview from "./preview.jpeg";
@@ -6,6 +10,7 @@ import * as base from "./regular/base";
 import * as land from "./regular/land";
 import * as masks from "./regular/masks";
 import * as pt from "./regular/pt";
+import * as ptCorners from "./regular/ptCorners";
 
 /**
  * Kaldheim's Viking showcase frame, converted from the Proxyshop template
@@ -20,16 +25,51 @@ import * as pt from "./regular/pt";
  * frame ships no two-colour art. `titleAndType` is the bars, a stack of
  * rectangles in the recipe solved from the same renders, and so is `border`.
  *
+ * The P/T plate splits too, but not in halves: a two-colour card's is gold with
+ * its left corners in the first colour and its right ones in the second, as
+ * printed. `ptCorners` paints them under a Gold plate whose corners are only
+ * wood grain, which `build-pt-corners.ts` makes from the plates.
+ *
  * Hybrid cards get gold bars (`c2` is the Gold sheet), as the PSD's pairs have.
  * Lands have sheets of their own, with a darker text box. The PSD has no legendary
  * crown, and Proxyshop draws legendary cards as any other; so does this frame.
  */
 
+/** The top-left corner of the P/T plate, and of the corners under it. */
+const plate = { x: 2436, y: 3812 };
+
+/**
+ * A side's corners of the Gold P/T plate: the first colour's on the left, the
+ * second's on the right, gold on a card of three or more. Every other plate is
+ * opaque there, so it hides them. `build-pt-corners.ts` prints the palette.
+ */
+const paintCorners = (src: string, part: 0 | 1): TintedImage => ({
+  src,
+  ...plate,
+  color: {
+    palette: {
+      w: "#9f8d7b",
+      u: "#1f4353",
+      b: "#34312b",
+      r: "#941b00",
+      g: "#194c32",
+      m: "#edd074",
+    },
+    maxParts: 2,
+    part,
+  },
+  showWith: "powerToughness",
+});
+
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2436, y: 3812 } },
+  boxes: { ...boxes, ptImage: plate },
   frameAssets: { base, land, pt },
   masks,
   hybridTitleMask: "titleAndType",
+  tintedImages: [
+    paintCorners(ptCorners.left, 0),
+    paintCorners(ptCorners.right, 1),
+  ],
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
   colorArtOverrides: { c: { x: 300, y: 344, width: 2659, height: 3621 } },
   /**
@@ -38,6 +78,8 @@ const regular: LayoutConfig = {
    * the P/T plate, as printed (KHM 315).
    */
   sectionColors: [
+    /** A hybrid's plate is a two-colour one, to go with its gold bars. */
+    { sections: ["pt"], color: "m", when: { frameColor: "m" } },
     {
       sections: ["pinlines", "rules", "titleAndType"],
       color: "v",
