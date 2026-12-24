@@ -21,8 +21,12 @@ export const boxes: CardBoxes = {
   mana: { x: 370, y: 362, width: 2531, height: 177, fontSize: 55 },
   /** BelerenProxy Bold 156 px in the PSD. */
   title: { x: 389, y: 378, width: 2300, height: 172, fontSize: 117 },
-  /** BelerenProxy Bold 132 px in the PSD. */
-  type: { x: 400, y: 2559, width: 2240, height: 144, fontSize: 99 },
+  /**
+   * BelerenProxy Bold 132 px in the PSD. Runs to the set symbol's right edge:
+   * Card Anvil fits a long line to wherever the symbol starts, then cuts off
+   * whatever is past this box, so a narrow symbol needs the room.
+   */
+  type: { x: 400, y: 2559, width: 2459, height: 144, fontSize: 99 },
 
   /** `Expansion Reference`: the symbol is fitted to its height, right-aligned. */
   setSymbol: { x: 2559, y: 2540, width: 300, height: 172 },
