@@ -1,0 +1,200 @@
+{
+  "$schema": "../../node_modules/@cardanvil/frame-kit/schema/psd-recipe.schema.json",
+  "frame": "neon",
+  "tables": {
+    "colors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      },
+      {
+        "c": "l",
+        "C": "Land"
+      }
+    ],
+    "ptColors": [
+      {
+        "c": "w",
+        "C": "W"
+      },
+      {
+        "c": "u",
+        "C": "U"
+      },
+      {
+        "c": "b",
+        "C": "B"
+      },
+      {
+        "c": "r",
+        "C": "R"
+      },
+      {
+        "c": "g",
+        "C": "G"
+      },
+      {
+        "c": "m",
+        "C": "Gold"
+      },
+      {
+        "c": "a",
+        "C": "Artifact"
+      },
+      {
+        "c": "c",
+        "C": "Colorless"
+      }
+    ]
+  },
+  "baseline": {
+    "clear": ["PT Box", "Legendary Crown", "Pinlines & Textbox"],
+    "hide": [
+      "Border Crop",
+      "Legal",
+      "Text and Icons",
+      "Color Indicator",
+      "Art Frame",
+      "Full Art Frame",
+      "Layer 1"
+    ]
+  },
+  "renders": [
+    {
+      "name": "base/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}"]
+    },
+    {
+      "name": "crown/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"]
+    },
+    {
+      "name": "crownKey/{c}",
+      "each": "colors",
+      "show": ["Pinlines & Textbox/{C}", "Legendary Crown/{C}"],
+      "fill": [
+        {
+          "layer": "Legendary Crown",
+          "color": "#ff00ff"
+        }
+      ]
+    },
+    {
+      "name": "pt/{c}",
+      "each": "ptColors",
+      "hide": ["Border", "Legendary Crown", "Pinlines & Textbox"],
+      "show": ["PT Box/{C}"]
+    }
+  ],
+  "post": {
+    "frameDir": "frames/neon",
+    "artWindow": [300, 720, 2660, 1640],
+    "sheets": [
+      {
+        "from": "print/{c}",
+        "to": "regular/base/{c}.png",
+        "each": "colors"
+      }
+    ],
+    "crops": [
+      {
+        "from": "pt/{c}",
+        "to": "regular/pt/{c}.png",
+        "each": "ptColors",
+        "group": "pt"
+      }
+    ],
+    "crowns": [
+      {
+        "with": "crown/{c}",
+        "without": "crownKey/{c}",
+        "to": "regular/crowns/{c}.png",
+        "each": "colors",
+        "group": "crown"
+      }
+    ],
+    "masks": {
+      "all": {
+        "union": ["base/w"],
+        "rect": [1000, 1000, 10, 10],
+        "invert": true
+      },
+      "pinlines": {
+        "union": ["print/frame"]
+      },
+      "border": {
+        "union": ["all"],
+        "minus": ["pinlines"]
+      }
+    },
+    "writeMasks": {
+      "pinlines": "regular/masks/pinlines.png",
+      "border": "regular/masks/border.png"
+    },
+    "boxes": {
+      "art": {
+        "layer": "Art Frame"
+      },
+      "fullArt": {
+        "layer": "Full Art Frame"
+      },
+      "setSymbol": {
+        "layer": "Text and Icons/Expansion Reference"
+      },
+      "rules": {
+        "layer": "Text and Icons/Textbox Reference"
+      },
+      "rulesText": {
+        "layer": "Text and Icons/Rules Text - Creature"
+      },
+      "title": {
+        "layer": "Text and Icons/Card Name"
+      },
+      "mana": {
+        "layer": "Text and Icons/Mana Cost"
+      },
+      "type": {
+        "layer": "Text and Icons/Typeline"
+      },
+      "pt": {
+        "layer": "Text and Icons/Power / Toughness"
+      },
+      "artist": {
+        "layer": "Legal/Artist"
+      },
+      "set": {
+        "layer": "Legal/Set"
+      }
+    }
+  }
+}
