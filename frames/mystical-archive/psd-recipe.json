@@ -86,7 +86,7 @@
     "sheets": [
       {
         "from": "base/{c}",
-        "to": "regular/base/{c}.png",
+        "to": "original/base/{c}.png",
         "each": "colors"
       }
     ],
