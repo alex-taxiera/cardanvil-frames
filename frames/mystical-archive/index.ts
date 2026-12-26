@@ -1,6 +1,8 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, originalBoxes } from "./boxes";
+import * as originalBase from "./original/base";
+import * as originalLand from "./original/land";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as land from "./regular/land";
@@ -12,9 +14,15 @@ import * as pt from "./regular/pt";
  * Proxyshop template (`MysticalArchive.psd`) with `frame-kit psd`, from
  * `psd-recipe.json`.
  *
+ * The `frameVariant` setting picks the printing. The default is the 2026 one
+ * (Secrets of Strixhaven, SOA): see-through dark boxes with white text, and new
+ * shading on white, black and gold. `original` is the 2021 one (STA), on
+ * parchment, which is what the PSD has. `build-regular.ts` draws the first from
+ * the second. They have the same shapes, so they share their masks and P/T plate.
+ *
  * Every colour is one flat layer, so a one-colour card is its colour's sheet
  * whole and uses no mask. The masks are for two-colour cards, which the printed
- * ones (STA 60, 61) don't draw as two halves: only the bracket round the title,
+ * ones (STA 60, 61, and SOA 61-65) don't draw as two halves: only the bracket round the title,
  * the crossing lines, and the type line's and text box's edge take the colours.
  * `pinlines` is those, as rectangles in the recipe that stay clear of the parts
  * that turn gold, and `titleAndType` is everything else, drawn from the gold
@@ -49,6 +57,12 @@ const regular: LayoutConfig = {
   sectionColors,
 };
 
+const original: LayoutConfig = {
+  ...regular,
+  boxes: { ...originalBoxes, ptImage: regular.boxes.ptImage },
+  frameAssets: { base: originalBase, land: originalLand, pt },
+};
+
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
 function withToken(card: LayoutConfig) {
   return {
@@ -66,10 +80,21 @@ function withToken(card: LayoutConfig) {
 export const mysticalArchiveFrame = {
   name: "Mystical Archive",
   description:
-    "Strixhaven's Mystical Archive showcase frame, converted from WarpDandy's Proxyshop template.",
+    "Strixhaven's Mystical Archive showcase frame, as printed in 2026 or 2021, converted from WarpDandy's Proxyshop template.",
   previewImage: preview,
   tags: ["Showcase", "Strixhaven", "Mystical Archive"],
   config: {
     layouts: withToken(regular),
+    alternateLayouts: { original: withToken(original) },
+  },
+  templateSettings: {
+    frameVariant: {
+      type: "select",
+      label: "Style",
+      helperText:
+        "Normal is the 2026 printing, with see-through boxes. Original is the 2021 one, on parchment.",
+      defaultValue: "normal",
+      options: ["normal", "original"],
+    },
   },
 } as const satisfies Frame;
