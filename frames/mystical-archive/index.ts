@@ -4,6 +4,7 @@ import { boxes, originalBoxes } from "./boxes";
 import * as originalBase from "./original/base";
 import * as originalLand from "./original/land";
 import preview from "./preview.jpeg";
+import originalPreview from "./preview.original.jpeg";
 import * as base from "./regular/base";
 import * as land from "./regular/land";
 import * as masks from "./regular/masks";
@@ -86,6 +87,14 @@ export const mysticalArchiveFrame = {
   config: {
     layouts: withToken(regular),
     alternateLayouts: { original: withToken(original) },
+  },
+  variants: {
+    original: {
+      name: "Mystical Archive Original",
+      description:
+        "Strixhaven's Mystical Archive showcase frame as printed in 2021, on parchment, converted from WarpDandy's Proxyshop template.",
+      previewImage: originalPreview,
+    },
   },
   templateSettings: {
     frameVariant: {

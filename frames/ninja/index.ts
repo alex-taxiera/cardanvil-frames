@@ -10,6 +10,8 @@ import * as glitchCrowns from "./glitch/crowns";
 import * as glitchLand from "./glitch/land";
 import * as glitchMasks from "./glitch/masks";
 import * as glitchPt from "./glitch/pt";
+import borderlessPreview from "./preview.borderless.jpeg";
+import glitchPreview from "./preview.glitch.jpeg";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -132,6 +134,21 @@ export const ninjaFrame = {
     alternateLayouts: {
       glitch: withToken(glitch),
       borderless: withToken(borderless),
+    },
+  },
+  variants: {
+    glitch: {
+      name: "Ninja Glitch",
+      description:
+        "Kamigawa: Neon Dynasty's Ninja showcase frame with broken-up edges and art that runs to the card's sides, converted from WarpDandy's Proxyshop template.",
+      previewImage: glitchPreview,
+    },
+    borderless: {
+      name: "Ninja Borderless",
+      description:
+        "Kamigawa: Neon Dynasty's Ninja showcase frame with see-through bars and text box over art that fills the card, converted from TorresVisuals' Proxyshop template.",
+      previewImage: borderlessPreview,
+      tags: ["Showcase", "Kamigawa", "Neon Dynasty", "Borderless"],
     },
   },
   templateSettings: {

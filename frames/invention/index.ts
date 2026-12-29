@@ -2,6 +2,7 @@ import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import { boxes } from "./boxes";
 import preview from "./preview.jpeg";
+import silverPreview from "./preview.silver.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
 import * as land from "./regular/land";
@@ -77,6 +78,14 @@ export const inventionFrame = {
   config: {
     layouts: withToken(bronze),
     alternateLayouts: { silver: withToken(silver) },
+  },
+  variants: {
+    silver: {
+      name: "Invention Silver",
+      description:
+        "Kaladesh's Masterpiece Series: Inventions frame in silver, converted from the Proxyshop template.",
+      previewImage: silverPreview,
+    },
   },
   templateSettings: {
     frameVariant: {
