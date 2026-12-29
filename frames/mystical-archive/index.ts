@@ -58,8 +58,24 @@ const regular: LayoutConfig = {
   sectionColors,
 };
 
+/**
+ * The 2021 cards' mana cost: a ring with the glyph in it, both in one dark ink.
+ * Measured on scans of the whole set (STA 1-63), corrected so that their black
+ * text is black. A frame's symbols have one style throughout, so the rules
+ * text's are hollow here too, where the printed ones are the usual filled pips.
+ */
+const inks = {
+  W: "#573c2b",
+  U: "#2758b5",
+  B: "#1e1030",
+  R: "#b83123",
+  G: "#3f6a36",
+  C: "#000000",
+} as const;
+
 const original: LayoutConfig = {
   ...regular,
+  manaSymbols: { style: "hollow", colors: inks, glyphColors: inks },
   boxes: { ...originalBoxes, ptImage: regular.boxes.ptImage },
   frameAssets: { base: originalBase, land: originalLand, pt },
 };

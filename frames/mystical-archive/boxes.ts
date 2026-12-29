@@ -98,6 +98,8 @@ export const boxes = {
 export const originalBoxes: CardBoxes = {
   ...boxes,
   art: { x: 0, y: 560, width: 3264, height: 3500 },
+  /** Its symbols are rings of ink, printed without a shadow (see `index.ts`). */
+  mana: { ...boxes.mana, shadow: false },
   title: { ...boxes.title, color: "black" },
   type: { ...boxes.type, color: "black" },
   rules: { ...boxes.rules, color: "black" },
