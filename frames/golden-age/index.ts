@@ -6,6 +6,7 @@ import * as fullArtCrowns from "./full-art/crowns";
 import * as fullArtLand from "./full-art/land";
 import * as fullArtMasks from "./full-art/masks";
 import * as fullArtPt from "./full-art/pt";
+import fullArtPreview from "./preview.full-art.jpeg";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -80,6 +81,14 @@ export const goldenAgeFrame = {
   config: {
     layouts: withToken(regular),
     alternateLayouts: { "full-art": withToken(fullArt) },
+  },
+  variants: {
+    "full-art": {
+      name: "Golden Age Full Art",
+      description:
+        "A gilded Art Deco showcase frame with see-through bars and text box over full art, converted from WarpDandy's Proxyshop template.",
+      previewImage: fullArtPreview,
+    },
   },
   templateSettings: {
     frameVariant: {

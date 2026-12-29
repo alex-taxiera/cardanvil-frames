@@ -2,6 +2,7 @@ import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
 import { boxes, transformBackBoxes, transformBoxes } from "./boxes";
 import extendedMask from "./extended/mask.png";
+import extendedPreview from "./preview.extended.jpeg";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -112,6 +113,15 @@ export const crimsonFangFrame = {
         transform: extended(transform),
         modal_dfc: extended(modalDfc),
       },
+    },
+  },
+  variants: {
+    extended: {
+      name: "Crimson Fang Extended",
+      description:
+        "The Crimson Vow showcase frame with art that runs to the card's sides, adapted from Investigamer's and WarpDandy's Crimson Fang Proxyshop templates.",
+      previewImage: extendedPreview,
+      tags: ["Showcase", "Innistrad Fang", "Extended Art"],
     },
   },
   templateSettings: {
