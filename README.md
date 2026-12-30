@@ -1,8 +1,9 @@
 # Card Anvil frames
 
-A starting point for building and publishing your own [Card Anvil](https://cardanvil.com) card frames.
+Custom [Card Anvil](https://cardanvil.com) card frames, listed in Card Anvil's Frame Gallery.
 
-Click **Use this template** to make your own copy, then follow along below.
+To make frames of your own, get [Frame Studio](https://cardanvil.com/frame-studio): it makes a
+repository like this one and publishes it. The rest of this README covers authoring a frame here.
 
 ---
 
