@@ -20,8 +20,9 @@ Before editing files for a substantial task:
 
 ## What this is
 
-A repository of custom [Card Anvil](https://github.com/Card-Anvil) card frames, made from
-[the frame template](https://github.com/Card-Anvil/frame-template). Frames are authored against
+A repository of custom [Card Anvil](https://github.com/Card-Anvil) card frames, kept with
+[Frame Studio](https://cardanvil.com/frame-studio). It began as a copy of the retired
+Card-Anvil/frame-template. Frames are authored against
 `@cardanvil/frame-kit` and published to GitHub releases as `.cardframe` bundles.
 
 | Task         | Command                          |
