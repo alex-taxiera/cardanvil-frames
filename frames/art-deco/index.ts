@@ -1,6 +1,11 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, tallBoxes, twoAbilityBoxes, walkerBoxes } from "./boxes";
+import * as badges from "./planeswalker/badges";
+import * as walkerMasks from "./planeswalker/masks";
+import * as walker from "./planeswalker/regular";
+import * as walkerTall from "./planeswalker/tall";
+import * as walkerTallMasks from "./planeswalker/tallMasks";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -50,6 +55,29 @@ const regular: LayoutConfig = {
   crownConfig: { x: 215, y: 201 },
 };
 
+/**
+ * Planeswalkers, as on Elspeth, Vivien and Ob Nixilis (SNC 341, 347, 348), in two heights: for up to three
+ * abilities, and for four. Their sheets come from Magic: The Gathering Arena's art
+ * for this frame, enlarged and laid over print. The crown is part of the sheet, as
+ * every printed planeswalker is legendary, and the art runs down behind the abilities.
+ */
+const planeswalker: LayoutConfig = {
+  boxes: walkerBoxes,
+  twoAbilityBoxes,
+  tallBoxes,
+  frameAssets: { base: walker, tall: walkerTall, planeswalker: badges },
+  masks: walkerMasks,
+  tallMasks: walkerTallMasks,
+  sectionColors,
+  planeswalkerConfig: {
+    abilitySpacing: 0.005,
+    separatorHeight: 0,
+    textPaddingX: 188,
+    staticTextPaddingX: 60,
+    textPaddingRight: 40,
+  },
+};
+
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
 function withToken(card: LayoutConfig) {
   return {
@@ -73,6 +101,7 @@ export const artDecoFrame = {
   config: {
     layouts: {
       ...withToken(regular),
+      normal_planeswalker: planeswalker,
     },
   },
 } as const satisfies Frame;

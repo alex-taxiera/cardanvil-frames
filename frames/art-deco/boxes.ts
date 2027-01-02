@@ -89,3 +89,78 @@ export const boxes: CardBoxes = {
     textAlign: "right",
   },
 };
+
+/** A planeswalker's art runs down behind its abilities. */
+const walkerArt = { x: 261, y: 480, width: 2744, height: 3500 };
+
+/** A planeswalker's boxes, with its bars where the printed Elspeth has them. */
+export const walkerBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 379, y: 362, width: 2532, height: 177, fontSize: 55 },
+  title: {
+    x: 395,
+    y: 377,
+    width: 2291,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 393,
+    y: 2525,
+    width: 2504,
+    height: 144,
+    fontSize: 101.5,
+    color: "white",
+  },
+  setSymbol: { x: 2613, y: 2510, width: 300, height: 167 },
+  abilities: { x: 503, y: 2722, width: 2380, height: 1238, fontSize: 106.25 },
+  startingLoyalty: {
+    x: 2528,
+    y: 3800,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
+
+/** Two abilities are set larger. */
+export const twoAbilityBoxes: CardBoxes = {
+  ...walkerBoxes,
+  abilities: { x: 503, y: 2722, width: 2380, height: 1238, fontSize: 112.5 },
+};
+
+/** Four abilities have a taller box, its type bar 280 px higher. */
+export const tallBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 379, y: 362, width: 2532, height: 177, fontSize: 55 },
+  title: {
+    x: 395,
+    y: 377,
+    width: 2291,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 393,
+    y: 2245,
+    width: 2504,
+    height: 144,
+    fontSize: 101.5,
+    color: "white",
+  },
+  setSymbol: { x: 2613, y: 2230, width: 300, height: 167 },
+  abilities: { x: 503, y: 2442, width: 2380, height: 1518, fontSize: 84.375 },
+  startingLoyalty: {
+    x: 2528,
+    y: 3800,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
