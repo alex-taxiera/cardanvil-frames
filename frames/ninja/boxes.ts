@@ -277,8 +277,8 @@ export const walkerBoxes: CardBoxes = {
     color: "white",
   },
   startingLoyalty: {
-    x: 2531,
-    y: 3806,
+    x: 2528,
+    y: 3814,
     width: 460,
     height: 293,
     fontSize: 150,
@@ -330,8 +330,8 @@ export const tallBoxes: CardBoxes = {
     color: "white",
   },
   startingLoyalty: {
-    x: 2531,
-    y: 3806,
+    x: 2528,
+    y: 3814,
     width: 460,
     height: 293,
     fontSize: 150,

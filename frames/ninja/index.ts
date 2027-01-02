@@ -61,6 +61,9 @@ import * as pt from "./regular/pt";
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet and P/T plate. The glitch PSD's Colorless crown
  * is empty, so colorless legends use the Artifact one there.
+ *
+ * `build-stampless.ts` fills the hole the PSD leaves for the holofoil stamp in the
+ * regular style, as print's commons have it.
  */
 
 /**
@@ -79,7 +82,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2451, y: 3813 } },
+  boxes: { ...boxes, ptImage: { x: 2428, y: 3822 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
