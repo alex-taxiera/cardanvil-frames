@@ -22,6 +22,8 @@ import * as pt from "./regular/pt";
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet, with a P/T plate of their own.
+ *
+ * `build-print.ts` turns the PSD's teal to print's blue, and its cream less yellow.
  */
 
 /** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
@@ -35,7 +37,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2441, y: 3851 } },
+  boxes: { ...boxes, ptImage: { x: 2429, y: 3837 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
@@ -68,5 +70,9 @@ export const artDecoFrame = {
     "A clean Art Deco showcase frame, converted from WarpDandy's Proxyshop template.",
   previewImage: preview,
   tags: ["Showcase", "Art Deco"],
-  config: { layouts: withToken(regular) },
+  config: {
+    layouts: {
+      ...withToken(regular),
+    },
+  },
 } as const satisfies Frame;

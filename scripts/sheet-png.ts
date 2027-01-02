@@ -12,8 +12,11 @@ export const HEIGHT = 4440;
 /** A value that is always there, as far as the caller knows. */
 export const at = (values: ArrayLike<number>, i: number) => values[i] ?? 0;
 
-/** The RGBA pixels of an 8-bit RGBA PNG the size of the sheet. */
-export function readSheet(path: URL): Uint8Array {
+/** The RGBA pixels of an 8-bit RGBA PNG: a full sheet, unless given a size. */
+export function readSheet(
+  path: URL,
+  { width = WIDTH, height = HEIGHT } = {},
+): Uint8Array {
   const file = readFileSync(path);
   const data: Buffer[] = [];
   for (let start = 8; start < file.length;) {
@@ -22,13 +25,13 @@ export function readSheet(path: URL): Uint8Array {
     const body = file.subarray(start + 8, start + 8 + length);
     if (type === "IHDR") {
       const isSheet =
-        body.readUInt32BE(0) === WIDTH &&
-        body.readUInt32BE(4) === HEIGHT &&
+        body.readUInt32BE(0) === width &&
+        body.readUInt32BE(4) === height &&
         body[8] === 8 &&
         body[9] === 6 &&
         body[12] === 0;
       if (!isSheet) {
-        throw new Error(`${path.pathname}: not an 8-bit RGBA sheet`);
+        throw new Error(`${path.pathname}: not an 8-bit RGBA PNG of that size`);
       }
     } else if (type === "IDAT") {
       data.push(body);
@@ -36,9 +39,9 @@ export function readSheet(path: URL): Uint8Array {
     start += length + 12;
   }
   const lines = inflateSync(Buffer.concat(data));
-  const stride = WIDTH * 4;
-  const out = new Uint8Array(HEIGHT * stride);
-  for (let y = 0; y < HEIGHT; y++) {
+  const stride = width * 4;
+  const out = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
     const start = y * (stride + 1);
     const filter = at(lines, start);
     for (let i = 0; i < stride; i++) {
