@@ -243,3 +243,99 @@ export const borderlessBoxes: CardBoxes = {
     textAlign: "right",
   },
 };
+
+/** A planeswalker's art runs down behind its abilities. */
+const walkerArt = { x: 249, y: 480, width: 2768, height: 3500 };
+
+/** A planeswalker's boxes, with its bars where the printed Kaito Shizuki has them. */
+export const walkerBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 386, y: 356, width: 2528, height: 177, fontSize: 55 },
+  title: {
+    x: 390,
+    y: 365,
+    width: 2276,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 392,
+    y: 2504,
+    width: 2511,
+    height: 144,
+    fontSize: 101,
+    color: "white",
+  },
+  setSymbol: { x: 2612, y: 2484, width: 300, height: 173 },
+  abilities: {
+    x: 496,
+    y: 2745,
+    width: 2406,
+    height: 1150,
+    fontSize: 106.25,
+    color: "white",
+  },
+  startingLoyalty: {
+    x: 2531,
+    y: 3806,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
+
+/** Two abilities are set larger. */
+export const twoAbilityBoxes: CardBoxes = {
+  ...walkerBoxes,
+  abilities: {
+    x: 496,
+    y: 2745,
+    width: 2406,
+    height: 1150,
+    fontSize: 112.5,
+    color: "white",
+  },
+};
+
+/** Four abilities have a taller box, its type bar 280 px higher. */
+export const tallBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 386, y: 356, width: 2528, height: 177, fontSize: 55 },
+  title: {
+    x: 390,
+    y: 365,
+    width: 2276,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 392,
+    y: 2224,
+    width: 2511,
+    height: 144,
+    fontSize: 101,
+    color: "white",
+  },
+  setSymbol: { x: 2612, y: 2204, width: 300, height: 173 },
+  abilities: {
+    x: 496,
+    y: 2465,
+    width: 2406,
+    height: 1430,
+    fontSize: 84.375,
+    color: "white",
+  },
+  startingLoyalty: {
+    x: 2531,
+    y: 3806,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
