@@ -97,6 +97,12 @@ export const boxes: CardBoxes = {
   },
 };
 
+/** The translucent style's art runs behind the bars and the text box, to the frame's edges. */
+export const translucentBoxes: CardBoxes = {
+  ...boxes,
+  art: { x: 290, y: 320, width: 2684, height: 3680 },
+};
+
 /** The full-art style, whose type bar is under the text box. */
 export const fullArtBoxes: CardBoxes = {
   /**
