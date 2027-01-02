@@ -20,24 +20,24 @@ export const boxes: CardBoxes = {
   mana: { x: 372, y: 380, width: 2528, height: 177, fontSize: 55 },
   /** BelerenProxy-Bold 156 px in the PSD. */
   title: {
-    x: 370,
+    x: 386,
     y: 391,
-    width: 2300,
+    width: 2284,
     height: 172,
-    fontSize: 117,
+    fontSize: 119,
     color: "white",
   },
   /** 132 px in the PSD. */
   type: {
-    x: 374,
+    x: 388,
     y: 2551,
-    width: 2512,
+    width: 2498,
     height: 144,
-    fontSize: 99,
+    fontSize: 100,
     color: "white",
   },
   /** `Expansion Reference`: the symbol is fitted to its height, right-aligned. */
-  setSymbol: { x: 2586, y: 2534, width: 300, height: 159 },
+  setSymbol: { x: 2574, y: 2534, width: 300, height: 159 },
   /** `Textbox Reference`, inset to the PSD's rules ink. */
   rules: {
     x: 382,
