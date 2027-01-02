@@ -44,9 +44,10 @@ export const boxes: CardBoxes = {
     color: "white",
   },
   /**
-   * `Expansion Reference`: the symbol is fitted to its height, right-aligned.
+   * The symbol is fitted to its height, right-aligned. Larger than the PSD's
+   * `Expansion Reference` and further from the bar's end, as printed.
    */
-  setSymbol: { x: 2628, y: 2591, width: 300, height: 159 },
+  setSymbol: { x: 2572, y: 2585, width: 318, height: 169 },
   /**
    * `Textbox Reference`, inset to the PSD's rules ink.
    */
@@ -89,3 +90,57 @@ export const boxes: CardBoxes = {
     textAlign: "right",
   },
 };
+
+/**
+ * The tab at the foot of a modal card's face, which names the other side: its type
+ * at the left, and its cost, or what its land taps for, at the right.
+ */
+const tab = (color: "white" | "black") =>
+  ({
+    flipsideType: {
+      x: 322,
+      y: 3862,
+      width: 700,
+      height: 166,
+      fontSize: 70,
+      color,
+    },
+    flipsideManaCost: {
+      x: 380,
+      y: 3890,
+      width: 1010,
+      height: 110,
+      fontSize: 24,
+      textAlign: "right",
+      shadow: false,
+    },
+    flipsideRules: {
+      x: 380,
+      y: 3890,
+      width: 1010,
+      height: 110,
+      fontSize: 70,
+      color,
+      textAlign: "right",
+    },
+  }) satisfies Partial<CardBoxes>;
+
+/** A modal card's name starts past its icon, and its rules end above the tab. */
+const modal = {
+  ...boxes,
+  title: {
+    x: 516,
+    y: 389,
+    width: 2116,
+    height: 172,
+    fontSize: 118,
+    color: "white",
+  },
+  rules: { x: 383, y: 2878, width: 2496, height: 960, fontSize: 113 },
+} satisfies CardBoxes;
+
+/** The front of a modal double-faced card, whose tab is dark (KHM 299). */
+export const modalBoxes: CardBoxes = { ...modal, ...tab("white") };
+
+/** Its back, whose tab is pale. */
+export const modalBackBoxes: CardBoxes = { ...modal, ...tab("black") };
