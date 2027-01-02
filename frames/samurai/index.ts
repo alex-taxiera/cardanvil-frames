@@ -1,6 +1,11 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, tallBoxes, twoAbilityBoxes, walkerBoxes } from "./boxes";
+import * as badges from "./planeswalker/badges";
+import * as walkerMasks from "./planeswalker/masks";
+import * as walker from "./planeswalker/regular";
+import * as walkerTall from "./planeswalker/tall";
+import * as walkerTallMasks from "./planeswalker/tallMasks";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -24,6 +29,9 @@ import * as pt from "./regular/pt";
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet, with a P/T plate of their own.
+ *
+ * `build-print.ts` turns the PSD's red, green and gold to print's, and fills the
+ * hole the PSD leaves for the holofoil stamp, as print's commons have it.
  */
 
 /**
@@ -42,7 +50,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2423, y: 3850 } },
+  boxes: { ...boxes, ptImage: { x: 2418, y: 3812 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
@@ -50,6 +58,29 @@ const regular: LayoutConfig = {
   crownConfig: { x: 219, y: 198 },
   /** The colorless sheet's text box is see-through, so its art runs down behind it. */
   colorArtOverrides: { c: { x: 250, y: 374, width: 2764, height: 3564 } },
+};
+
+/**
+ * Planeswalkers, as on The Wandering Emperor (NEO 316), in two heights: for up to three
+ * abilities, and for four. Their sheets come from Magic: The Gathering Arena's art
+ * for this frame, enlarged and laid over print. The crown is part of the sheet, as
+ * every printed planeswalker is legendary, and the art runs down behind the abilities.
+ */
+const planeswalker: LayoutConfig = {
+  boxes: walkerBoxes,
+  twoAbilityBoxes,
+  tallBoxes,
+  frameAssets: { base: walker, tall: walkerTall, planeswalker: badges },
+  masks: walkerMasks,
+  tallMasks: walkerTallMasks,
+  sectionColors,
+  planeswalkerConfig: {
+    abilitySpacing: 0.005,
+    separatorHeight: 0,
+    textPaddingX: 188,
+    staticTextPaddingX: 60,
+    textPaddingRight: 40,
+  },
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
@@ -73,6 +104,9 @@ export const samuraiFrame = {
   previewImage: preview,
   tags: ["Showcase", "Kamigawa", "Neon Dynasty"],
   config: {
-    layouts: withToken(regular),
+    layouts: {
+      ...withToken(regular),
+      normal_planeswalker: planeswalker,
+    },
   },
 } as const satisfies Frame;
