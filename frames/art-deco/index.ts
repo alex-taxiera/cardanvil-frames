@@ -1,6 +1,11 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, tallBoxes, twoAbilityBoxes, walkerBoxes } from "./boxes";
+import * as badges from "./planeswalker/badges";
+import * as walkerMasks from "./planeswalker/masks";
+import * as walker from "./planeswalker/regular";
+import * as walkerTall from "./planeswalker/tall";
+import * as walkerTallMasks from "./planeswalker/tallMasks";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as crowns from "./regular/crowns";
@@ -22,6 +27,8 @@ import * as pt from "./regular/pt";
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet, with a P/T plate of their own.
+ *
+ * `build-print.ts` turns the PSD's teal to print's blue, and its cream less yellow.
  */
 
 /** The gold parts are gold on any pair, dual lands and artifacts too; otherwise the card is one colour throughout. */
@@ -35,7 +42,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2441, y: 3851 } },
+  boxes: { ...boxes, ptImage: { x: 2429, y: 3837 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
@@ -46,6 +53,29 @@ const regular: LayoutConfig = {
    * `psd assets`, cut them again.
    */
   crownConfig: { x: 215, y: 201 },
+};
+
+/**
+ * Planeswalkers, as on Elspeth, Vivien and Ob Nixilis (SNC 341, 347, 348), in two heights: for up to three
+ * abilities, and for four. Their sheets come from Magic: The Gathering Arena's art
+ * for this frame, enlarged and laid over print. The crown is part of the sheet, as
+ * every printed planeswalker is legendary, and the art runs down behind the abilities.
+ */
+const planeswalker: LayoutConfig = {
+  boxes: walkerBoxes,
+  twoAbilityBoxes,
+  tallBoxes,
+  frameAssets: { base: walker, tall: walkerTall, planeswalker: badges },
+  masks: walkerMasks,
+  tallMasks: walkerTallMasks,
+  sectionColors,
+  planeswalkerConfig: {
+    abilitySpacing: 0.005,
+    separatorHeight: 0,
+    textPaddingX: 188,
+    staticTextPaddingX: 60,
+    textPaddingRight: 40,
+  },
 };
 
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
@@ -68,5 +98,10 @@ export const artDecoFrame = {
     "A clean Art Deco showcase frame, converted from WarpDandy's Proxyshop template.",
   previewImage: preview,
   tags: ["Showcase", "Art Deco"],
-  config: { layouts: withToken(regular) },
+  config: {
+    layouts: {
+      ...withToken(regular),
+      normal_planeswalker: planeswalker,
+    },
+  },
 } as const satisfies Frame;
