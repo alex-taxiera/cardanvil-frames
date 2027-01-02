@@ -19,16 +19,16 @@ export const boxes: CardBoxes = {
   /**
    * Right-aligned; its right edge is the PSD's `Mana Cost` layer's.
    */
-  mana: { x: 380, y: 354, width: 2528, height: 177, fontSize: 55 },
+  mana: { x: 386, y: 348, width: 2528, height: 177, fontSize: 55 },
   /**
    * BelerenProxy-Bold 156 px in the PSD.
    */
   title: {
-    x: 366,
-    y: 365,
-    width: 2300,
+    x: 390,
+    y: 367,
+    width: 2276,
     height: 172,
-    fontSize: 117,
+    fontSize: 119.5,
     color: "white",
   },
   /**
@@ -36,17 +36,17 @@ export const boxes: CardBoxes = {
    * the box runs the bar's whole length.
    */
   type: {
-    x: 366,
-    y: 2534,
-    width: 2537,
+    x: 392,
+    y: 2529,
+    width: 2511,
     height: 144,
-    fontSize: 99,
+    fontSize: 101,
     color: "white",
   },
   /**
    * `Expansion Reference`: the symbol is fitted to its height, right-aligned.
    */
-  setSymbol: { x: 2604, y: 2516, width: 300, height: 173 },
+  setSymbol: { x: 2612, y: 2503, width: 300, height: 173 },
   /**
    * `Textbox Reference`, inset to the PSD's rules ink.
    */
@@ -64,8 +64,8 @@ export const boxes: CardBoxes = {
    * the P/T ink.
    */
   pt: {
-    x: 2446,
-    y: 3814,
+    x: 2423,
+    y: 3824,
     width: 585,
     height: 281,
     fontSize: 119,
