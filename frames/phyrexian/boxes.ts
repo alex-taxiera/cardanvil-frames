@@ -76,3 +76,50 @@ export const boxes: CardBoxes = {
     textAlign: "right",
   },
 };
+
+/** A planeswalker's art runs down behind its abilities. */
+const walkerArt = { x: 365, y: 480, width: 2535, height: 3500 };
+
+/** A planeswalker's boxes, with its bars where the printed Ajani has them. */
+export const walkerBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 390, y: 297, width: 2532, height: 177, fontSize: 55 },
+  title: { x: 393, y: 309, width: 2293, height: 172, fontSize: 117 },
+  type: { x: 394, y: 2523, width: 2504, height: 144, fontSize: 99 },
+  setSymbol: { x: 2598, y: 2504, width: 300, height: 172 },
+  abilities: { x: 499, y: 2734, width: 2403, height: 1206, fontSize: 106.25 },
+  startingLoyalty: {
+    x: 2528,
+    y: 3814,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
+
+/** Two abilities are set larger. */
+export const twoAbilityBoxes: CardBoxes = {
+  ...walkerBoxes,
+  abilities: { x: 499, y: 2734, width: 2403, height: 1206, fontSize: 112.5 },
+};
+
+/** Four abilities have a taller box, its type bar 280 px higher. */
+export const tallBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 390, y: 297, width: 2532, height: 177, fontSize: 55 },
+  title: { x: 393, y: 309, width: 2293, height: 172, fontSize: 117 },
+  type: { x: 394, y: 2243, width: 2504, height: 144, fontSize: 99 },
+  setSymbol: { x: 2598, y: 2224, width: 300, height: 172 },
+  abilities: { x: 499, y: 2454, width: 2403, height: 1486, fontSize: 84.375 },
+  startingLoyalty: {
+    x: 2528,
+    y: 3814,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
