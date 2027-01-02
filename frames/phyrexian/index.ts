@@ -1,6 +1,11 @@
 import { type Frame, type LayoutConfig } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, tallBoxes, twoAbilityBoxes, walkerBoxes } from "./boxes";
+import * as badges from "./planeswalker/badges";
+import * as walkerMasks from "./planeswalker/masks";
+import * as walker from "./planeswalker/regular";
+import * as walkerTall from "./planeswalker/tall";
+import * as walkerTallMasks from "./planeswalker/tallMasks";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as land from "./regular/land";
@@ -43,6 +48,29 @@ const regular: LayoutConfig = {
   hybridTitleMask: "titleAndType",
 };
 
+/**
+ * Planeswalkers, as on Ajani, Jace, Vraska and Nissa (DMU 370, ONE 325-327), in two heights: for up to three
+ * abilities, and for four. Their sheets come from Magic: The Gathering Arena's art
+ * for this frame, enlarged and laid over print. The crown is part of the sheet, as
+ * every printed planeswalker is legendary, and the art runs down behind the abilities.
+ */
+const planeswalker: LayoutConfig = {
+  boxes: walkerBoxes,
+  twoAbilityBoxes,
+  tallBoxes,
+  frameAssets: { base: walker, tall: walkerTall, planeswalker: badges },
+  masks: walkerMasks,
+  tallMasks: walkerTallMasks,
+  hybridTitleMask: "titleAndType",
+  planeswalkerConfig: {
+    abilitySpacing: 0.005,
+    separatorHeight: 0,
+    textPaddingX: 188,
+    staticTextPaddingX: 60,
+    textPaddingRight: 40,
+  },
+};
+
 export const phyrexianFrame = {
   name: "Phyrexian",
   description:
@@ -52,6 +80,7 @@ export const phyrexianFrame = {
   config: {
     layouts: {
       normal: regular,
+      normal_planeswalker: planeswalker,
       /** A token has no cost, so its title centers across the whole bar. */
       token: {
         ...regular,
