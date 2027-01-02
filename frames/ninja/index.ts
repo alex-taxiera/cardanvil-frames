@@ -4,12 +4,24 @@ import * as borderlessBase from "./borderless/base";
 import * as borderlessCrowns from "./borderless/crowns";
 import * as borderlessLand from "./borderless/land";
 import * as borderlessMasks from "./borderless/masks";
-import { boxes, borderlessBoxes, glitchBoxes } from "./boxes";
+import {
+  boxes,
+  borderlessBoxes,
+  glitchBoxes,
+  tallBoxes,
+  twoAbilityBoxes,
+  walkerBoxes,
+} from "./boxes";
 import * as glitchBase from "./glitch/base";
 import * as glitchCrowns from "./glitch/crowns";
 import * as glitchLand from "./glitch/land";
 import * as glitchMasks from "./glitch/masks";
 import * as glitchPt from "./glitch/pt";
+import * as badges from "./planeswalker/badges";
+import * as walkerMasks from "./planeswalker/masks";
+import * as walker from "./planeswalker/regular";
+import * as walkerTall from "./planeswalker/tall";
+import * as walkerTallMasks from "./planeswalker/tallMasks";
 import borderlessPreview from "./preview.borderless.jpeg";
 import glitchPreview from "./preview.glitch.jpeg";
 import preview from "./preview.jpeg";
@@ -49,6 +61,9 @@ import * as pt from "./regular/pt";
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet and P/T plate. The glitch PSD's Colorless crown
  * is empty, so colorless legends use the Artifact one there.
+ *
+ * `build-stampless.ts` fills the hole the PSD leaves for the holofoil stamp in the
+ * regular style, as print's commons have it.
  */
 
 /**
@@ -67,7 +82,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2451, y: 3813 } },
+  boxes: { ...boxes, ptImage: { x: 2428, y: 3822 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
@@ -109,6 +124,29 @@ const borderless: LayoutConfig = {
   crownConfig: { x: 242, y: 235 },
 };
 
+/**
+ * Planeswalkers, as on Kaito Shizuki (NEO 350), in two heights: for up to three
+ * abilities, and for four. Their sheets come from Magic: The Gathering Arena's art
+ * for this frame, enlarged and laid over print. The crown is part of the sheet, as
+ * every printed planeswalker is legendary, and the art runs down behind the abilities.
+ */
+const planeswalker: LayoutConfig = {
+  boxes: walkerBoxes,
+  twoAbilityBoxes,
+  tallBoxes,
+  frameAssets: { base: walker, tall: walkerTall, planeswalker: badges },
+  masks: walkerMasks,
+  tallMasks: walkerTallMasks,
+  sectionColors,
+  planeswalkerConfig: {
+    abilitySpacing: 0.005,
+    separatorHeight: 0,
+    textPaddingX: 188,
+    staticTextPaddingX: 60,
+    textPaddingRight: 40,
+  },
+};
+
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
 function withToken(card: LayoutConfig) {
   return {
@@ -130,7 +168,10 @@ export const ninjaFrame = {
   previewImage: preview,
   tags: ["Showcase", "Kamigawa", "Neon Dynasty"],
   config: {
-    layouts: withToken(regular),
+    layouts: {
+      ...withToken(regular),
+      normal_planeswalker: planeswalker,
+    },
     alternateLayouts: {
       glitch: withToken(glitch),
       borderless: withToken(borderless),

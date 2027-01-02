@@ -19,16 +19,16 @@ export const boxes: CardBoxes = {
   /**
    * Right-aligned; its right edge is the PSD's `Mana Cost` layer's.
    */
-  mana: { x: 380, y: 354, width: 2528, height: 177, fontSize: 55 },
+  mana: { x: 386, y: 348, width: 2528, height: 177, fontSize: 55 },
   /**
    * BelerenProxy-Bold 156 px in the PSD.
    */
   title: {
-    x: 366,
-    y: 365,
-    width: 2300,
+    x: 390,
+    y: 367,
+    width: 2276,
     height: 172,
-    fontSize: 117,
+    fontSize: 119.5,
     color: "white",
   },
   /**
@@ -36,17 +36,17 @@ export const boxes: CardBoxes = {
    * the box runs the bar's whole length.
    */
   type: {
-    x: 366,
-    y: 2534,
-    width: 2537,
+    x: 392,
+    y: 2529,
+    width: 2511,
     height: 144,
-    fontSize: 99,
+    fontSize: 101,
     color: "white",
   },
   /**
    * `Expansion Reference`: the symbol is fitted to its height, right-aligned.
    */
-  setSymbol: { x: 2604, y: 2516, width: 300, height: 173 },
+  setSymbol: { x: 2612, y: 2503, width: 300, height: 173 },
   /**
    * `Textbox Reference`, inset to the PSD's rules ink.
    */
@@ -64,8 +64,8 @@ export const boxes: CardBoxes = {
    * the P/T ink.
    */
   pt: {
-    x: 2446,
-    y: 3814,
+    x: 2423,
+    y: 3824,
     width: 585,
     height: 281,
     fontSize: 119,
@@ -242,4 +242,100 @@ export const borderlessBoxes: CardBoxes = {
     color: "white",
     textAlign: "right",
   },
+};
+
+/** A planeswalker's art runs down behind its abilities. */
+const walkerArt = { x: 249, y: 480, width: 2768, height: 3500 };
+
+/** A planeswalker's boxes, with its bars where the printed Kaito Shizuki has them. */
+export const walkerBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 386, y: 356, width: 2528, height: 177, fontSize: 55 },
+  title: {
+    x: 390,
+    y: 365,
+    width: 2276,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 392,
+    y: 2504,
+    width: 2511,
+    height: 144,
+    fontSize: 101,
+    color: "white",
+  },
+  setSymbol: { x: 2612, y: 2484, width: 300, height: 173 },
+  abilities: {
+    x: 496,
+    y: 2745,
+    width: 2406,
+    height: 1150,
+    fontSize: 106.25,
+    color: "white",
+  },
+  startingLoyalty: {
+    x: 2528,
+    y: 3814,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
+};
+
+/** Two abilities are set larger. */
+export const twoAbilityBoxes: CardBoxes = {
+  ...walkerBoxes,
+  abilities: {
+    x: 496,
+    y: 2745,
+    width: 2406,
+    height: 1150,
+    fontSize: 112.5,
+    color: "white",
+  },
+};
+
+/** Four abilities have a taller box, its type bar 280 px higher. */
+export const tallBoxes: CardBoxes = {
+  art: walkerArt,
+  mana: { x: 386, y: 356, width: 2528, height: 177, fontSize: 55 },
+  title: {
+    x: 390,
+    y: 365,
+    width: 2276,
+    height: 172,
+    fontSize: 119.5,
+    color: "white",
+  },
+  type: {
+    x: 392,
+    y: 2224,
+    width: 2511,
+    height: 144,
+    fontSize: 101,
+    color: "white",
+  },
+  setSymbol: { x: 2612, y: 2204, width: 300, height: 173 },
+  abilities: {
+    x: 496,
+    y: 2465,
+    width: 2406,
+    height: 1430,
+    fontSize: 84.375,
+    color: "white",
+  },
+  startingLoyalty: {
+    x: 2528,
+    y: 3814,
+    width: 460,
+    height: 293,
+    fontSize: 150,
+    color: "white",
+  },
+  collectorInfo: boxes.collectorInfo,
 };
