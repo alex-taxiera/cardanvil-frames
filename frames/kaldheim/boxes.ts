@@ -44,9 +44,10 @@ export const boxes: CardBoxes = {
     color: "white",
   },
   /**
-   * `Expansion Reference`: the symbol is fitted to its height, right-aligned.
+   * The symbol is fitted to its height, right-aligned. Larger than the PSD's
+   * `Expansion Reference` and further from the bar's end, as printed.
    */
-  setSymbol: { x: 2628, y: 2591, width: 300, height: 159 },
+  setSymbol: { x: 2572, y: 2585, width: 318, height: 169 },
   /**
    * `Textbox Reference`, inset to the PSD's rules ink.
    */

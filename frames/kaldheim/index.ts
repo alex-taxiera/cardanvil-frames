@@ -33,6 +33,8 @@ import * as ptCorners from "./regular/ptCorners";
  * Hybrid cards get gold bars (`c2` is the Gold sheet), as the PSD's pairs have.
  * Lands have sheets of their own, with a darker text box. The PSD has no legendary
  * crown, and Proxyshop draws legendary cards as any other; so does this frame.
+ *
+ * `build-print.ts` turns the PSD's blue and green to print's.
  */
 
 /** The top-left corner of the P/T plate, and of the corners under it. */
