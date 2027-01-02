@@ -24,6 +24,9 @@ import * as pt from "./regular/pt";
  * The `border` mask is a stack of rectangles in the recipe, solved from
  * where every sheet is black in from the card's edge.
  * Vehicles use the Artifact sheet, with a P/T plate of their own.
+ *
+ * `build-print.ts` turns the PSD's red, green and gold to print's, and fills the
+ * hole the PSD leaves for the holofoil stamp, as print's commons have it.
  */
 
 /**
@@ -42,7 +45,7 @@ const sectionColors: LayoutConfig["sectionColors"] = [
 ];
 
 const regular: LayoutConfig = {
-  boxes: { ...boxes, ptImage: { x: 2423, y: 3850 } },
+  boxes: { ...boxes, ptImage: { x: 2418, y: 3812 } },
   frameAssets: { base, land, pt, crown: { base: crowns } },
   masks,
   sectionColors,
@@ -73,6 +76,8 @@ export const samuraiFrame = {
   previewImage: preview,
   tags: ["Showcase", "Kamigawa", "Neon Dynasty"],
   config: {
-    layouts: withToken(regular),
+    layouts: {
+      ...withToken(regular),
+    },
   },
 } as const satisfies Frame;
