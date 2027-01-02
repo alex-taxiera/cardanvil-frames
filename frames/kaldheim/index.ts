@@ -4,7 +4,11 @@ import {
   type TintedImage,
 } from "@cardanvil/frame-kit";
 
-import { boxes } from "./boxes";
+import { boxes, modalBackBoxes, modalBoxes } from "./boxes";
+import * as iconBack from "./modal/iconBack";
+import * as iconFront from "./modal/iconFront";
+import * as tabBack from "./modal/tabBack";
+import * as tabFront from "./modal/tabFront";
 import preview from "./preview.jpeg";
 import * as base from "./regular/base";
 import * as land from "./regular/land";
@@ -90,6 +94,28 @@ const regular: LayoutConfig = {
   ],
 };
 
+/**
+ * The gods of Kaldheim (KHM 299-318): each face has an icon before its name, and a tab
+ * at its foot that names the other side, dark on the front and pale on the back. Both
+ * are drawn to match the printed cards, with the grain of the frame's own wood.
+ */
+const modalDfc: LayoutConfig = {
+  ...regular,
+  boxes: { ...modalBoxes, ptImage: plate },
+  frameAssets: {
+    ...regular.frameAssets,
+    dfcIconColorSet: iconFront,
+    flipside: tabFront,
+  },
+  backBoxes: { ...modalBackBoxes, ptImage: plate },
+  backFrameAssets: {
+    ...regular.frameAssets,
+    dfcIconColorSet: iconBack,
+    flipside: tabBack,
+  },
+  backMasks: masks,
+};
+
 /** The layouts a card uses. A token has no cost, so its title centers across the bar. */
 function withToken(card: LayoutConfig) {
   return {
@@ -111,6 +137,6 @@ export const kaldheimFrame = {
   previewImage: preview,
   tags: ["Showcase", "Kaldheim"],
   config: {
-    layouts: withToken(regular),
+    layouts: { ...withToken(regular), modal_dfc: modalDfc },
   },
 } as const satisfies Frame;
